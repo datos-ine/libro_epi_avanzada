@@ -1,0 +1,278 @@
+---
+title: Introducción a `tidyverse`
+---
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+#| id: setup
+# ---- Opciones globales ----
+knitr::opts_chunk$set(
+  fig.align = "center",
+  out.width = "85%",
+  dpi = 300
+)
+
+# ---- Paquetes ----
+library(tidyverse)
+```
+
+![](/bg_images/tidyverse.svg){fig-align="center" width="25%"}
+
+Tidyverse es el nombre que recibe el conjunto de paquetes desarrollados y/o promovidos por [**Hadley Wickham**](https://en.wikipedia.org/wiki/Hadley_Wickham) (jefe científico en Posit/RStudio) y su equipo, orientado al trabajo de ciencia de datos con R [@tidyverse]. Estos paquetes están diseñados para integrarse de manera coherente, compartiendo una misma filosofía de diseño conocida como [***The tidy tools manifesto***](https://cran.r-project.org/web/packages/tidyverse/vignettes/manifesto.html).
+
+Los cuatro principios básicos sobre los que se construye *tidyverse* son:
+
+- Reutilización de estructuras de datos
+
+- Resolución de problemas complejos combinando varias piezas sencillas
+
+- Uso de programación funcional
+
+- Diseño orientado a las personas
+
+Los paquetes incluidos cubren todas las etapas del análisis de datos dentro de R: importación y ordenamiento de los datos (*tidy data*), transformación, visualización, modelado y la posterior comunicación de resultados.
+
+La palabra *tidy* se traduce como “ordenado”, y hace referencia a una estructura específica que deben cumplir los datos:
+
+- Cada ***variable*** es una *columna* de la tabla de datos.
+- Cada ***observación*** es una *fila* de la tabla de datos.
+- Cada ***tabla*** responde a una *unidad de observación o* análisis.
+
+```{dot}
+//| echo: false
+//| id: fig1
+digraph G{
+  label = <<b>Estructura de datos ordenados</b>>
+  labelloc=t
+  fontname="Calibri"
+  node[
+    shape=record
+    style="filled"
+    fillcolor="grey80"
+  ]
+
+  subgraph cluster_1{
+    label="Cada variable tiene su propia columna"
+    color=none
+    a[label="{pais||||}|{anio||||}|{casos||||}|{poblacion||||}"]
+  }
+
+  subgraph cluster_2{
+    label="Cada observación tiene su propia fila"
+    color=none    
+    b[label="{pais|Argentina|||}|{anio|2022|||}|{casos|500|||}|{poblacion|45892285|||}"]
+  }
+
+  subgraph cluster_3{
+    label="Cada valor tiene su propia celda"
+    color=none
+    c[label="{pais|Argentina|Brasil||}|{anio|2022|2000||}|{casos|500|80488||}|{poblacion|45892285|174504898||}"]
+  }
+}
+```
+
+Además de los paquetes principales, al instalar `tidyverse` se incluyen otros que permiten trabajar con fechas, cadenas de caracteres o factores, también siguiendo los mismos principios.
+
+Uno de los objetivos de los desarrolladores fue dotar a la sintaxis de estos paquetes de una **gramática** clara: funciones cuyos nombres y argumentos permiten construir “*frases*” que sean semánticamente comprensibles. Un ejemplo de esto se ve en el paquete `dplyr`, donde la mayoría de las funciones son verbos en inglés como `filter()`, `mutate()`, `summarise()`, lo que facilita su lectura y comprensión.
+
+El paquete `tidyverse` puede instalarse desde el repositorio oficial CRAN mediante el menú *Packages* de RStudio, o ejecutando el siguiente código:
+
+```{r}
+#| eval: false
+#| id: cod1
+install.packages("tidyverse")
+```
+
+Una vez instalado, se activa mediante:
+
+```{r}
+#| message: true
+#| warning: true
+#| id: cod2
+library(tidyverse)
+```
+
+Al activarlo, se muestra un mensaje con la versión instalada, la lista de paquetes que se cargan automáticamente y posibles conflictos de nombres entre funciones. Esto es habitual cuando se utilizan múltiples paquetes, ya que algunas funciones pueden llamarse igual. Por ejemplo, la función `filter()` existe tanto en el paquete `stats` como en `dplyr`. Al cargar `tidyverse`, R avisa de esta superposición:
+
+`✖️dplyr::filter() masks stats::filter()`
+
+Cuando necesitamos asegurarnos de que estamos usando la función de un paquete específico, se recomienda usar la notación `::`, por ejemplo:
+
+```{r}
+#| eval: false
+#| id: cod3
+# Función filter() del paquete stats
+stats::filter()
+
+# Función filter() del paquete tidyverse
+dplyr::filter()
+```
+
+Una estrategia útil cuando trabajamos con varios paquetes es cargar `tidyverse` al final de la lista de paquetes, para que sus funciones sobrescriban las de otros paquetes si fuese necesario:
+
+```{r}
+#| eval: false
+#| id: cod4
+library(stats)
+library(tidyverse)
+```
+
+Los paquetes que se instalan con la versión actual de `tidyverse` pueden consultarse ejecutando:
+
+```{r}
+#| id: cod5
+tidyverse_packages()
+```
+
+Además, existen muchos otros paquetes que siguen la misma filosofía pero no están incluidos por defecto. En esos casos, deben instalarse y activarse individualmente.
+
+::: {.callout-warning appearance="simple"}
+Para profundizar el uso de `tidyverse`, se recomienda consultar:
+
+Sitio oficial: https://www.tidyverse.org/
+
+Libro *R para Ciencia de Datos*: https://es.r4ds.hadley.nz/
+
+Nueva versión (*r4ds 2e*): https://r4ds.hadley.nz/
+
+EpiRhandbook en español: https://www.epirhandbook.com/es/index.es.html
+:::
+
+## *Dataframes* con `tibble`
+
+![](/bg_images/tibble.png){fig-align="center" width="20%"}
+
+Uno de los paquetes que forman parte del núcleo básico de *tidyverse* es `tibble` [@tibble], que introduce una versión moderna del objeto `data.frame`. Todas las funciones que generan tablas de datos en *tidyverse* devuelven objetos *tibble* (`tbl_df`), los cuales son más eficientes y amigables para el flujo de trabajo.
+
+Las principales ventajas de trabajar con `tibble` son:
+
+- Impresión en consola más legible y controlada (muestran un número limitado de filas y columnas).
+
+- No cambian automáticamente el tipo de datos.
+
+- Permiten nombres de columnas con espacios o caracteres especiales si se encierran entre comillas invertidas `` ` `` (aunque **no se recomienda**).
+
+Para crear un objeto *tibble* manualmente usamos el siguiente código:
+
+```{r}
+#| id: tibble1
+datos <- tibble(
+  nombre = c("Ana", "Luis", "María"),
+  edad = c(34, 28, 45),
+  altura = c(1.65, 1.80, 1.70)
+)
+```
+
+Opcionalmente, podemos crear el mismo dataframe fila por fila usando la función `tribble()`:
+
+```{r}
+#| id: tibble2
+datos <- tribble(
+  ~nombre , ~edad , ~altura ,
+  "Ana"   ,    34 , 1.65    ,
+  "Luis"  ,    28 , 1.80    ,
+  "María" ,    45 , 1.70
+)
+```
+
+## Tuberías con `magrittr`
+
+![](/bg_images/magrittr.png){fig-align="center" width="20%"}
+
+Una de las incorporaciones más útiles y transversales del ecosistema *tidyverse* es el uso de "*tuberías"* o *pipe operators*. Una tubería conecta un bloque de código con otro, permitiendo encadenar operaciones de manera legible. El operador `%>%`, proveniente del paquete `magrittr` [@magrittr], transforma llamadas de funciones anidadas (con múltiples paréntesis) en una secuencia de pasos más simple de leer y escribir.
+
+A partir de la versión 4.1.0 de R, también se incorporó una **tubería nativa** (`|>`), con un comportamiento muy similar. Ambas opciones son válidas y su uso es prácticamente equivalente.
+
+Este enfoque refleja el principio de que *cada función representa un paso en una secuencia lógica de transformación de datos*. La forma de trabajar se puede ver en el siguiente esquema general:
+
+```{dot}
+//| echo: false
+//| id: fig2
+digraph G{
+  fontname="Calibri"
+node[
+  shape=plain
+  // style="filled"
+  color="grey70"
+  fontname="Calibri"
+  fontcolor=black
+  ]
+
+  subgraph cluster_1{
+    label=<<b>Formato clásico</b>>
+    labelloc=b
+    color=none
+    a1[label="función(datos, argumentos)"]
+
+    a2[label="función_1(función_2(función_3(datos)))"]
+  }
+
+  subgraph cluster_2{
+    label=<<b>Operador <i>pipe</i></b>>
+    labelloc=b
+    color=none
+
+    b1[label="datos"]
+    b2[label="%>%"]
+    b3[label="función(__, argumentos)"]
+
+    c1[label="datos"]
+    c2[label="%>%"]
+    c3[label="función_1( )"]
+    c4[label="%>%"]
+    c5[label="función_2( )"]
+    c6[label="%>%"]
+    c7[label="función_3( )"]
+
+{ rank=same; b1 b2 b3};
+{ rank=same; c1 c2 c3 c4 c5 c6 c7 };
+    }
+
+    
+    a1 -> a2 [style="invis"]
+    b1 -> b2 -> b3 [style="invis"]
+    b1 -> b3 [color="#BBDF27BF" penwidth=7]
+    b1 -> c1 [style="invis"]
+    c1 -> c2 -> c3 -> c4 -> c5 -> c6 -> c7 [style="invis"]
+    c1 -> c3 -> c5 -> c7 [color="#BBDF27BF" penwidth=7]
+}
+
+```
+
+A continuación, mostramos un ejemplo comparativo de cómo cambia la sintaxis usando el dataset incorporado en R `mtcars`, que contiene datos sobre autos:
+
+```{r}
+#| id: magg1
+head(sqrt(mtcars))
+```
+
+En la línea de código anterior estamos pidiendo mostrar la cabecera (6 primeras observaciones de la tabla de datos) de la raíz cuadrada de los valores de la tabla `mtcars`, en formato del lenguaje clásico (anidado).
+
+Ahora activamos `magrittr` y ejecutamos la línea anterior en formato tubería:
+
+```{r}
+#| id: magg2
+# Activa paquete
+library(magrittr)
+
+# Formato tubería
+mtcars %>%
+  sqrt() %>%
+  head()
+```
+
+Podemos hacer lo mismo con la tubería nativa de R sin activar ningún paquete (revisar que esté activada desde `Tools > Global Options`):
+
+```{r}
+#| id: magg3
+# Tubería nativa
+mtcars |>
+  sqrt() |>
+  head()
+```
+
+Las tuberías le dan mucha mas claridad al código separándolo en partes, como si fuesen oraciones de un párrafo.
+
+## Referencias {.unnumbered}

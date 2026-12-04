@@ -1,0 +1,121 @@
+---
+title: Hojas de cálculo con `readxl`
+---
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+#| id: setup
+# ---- Opciones globales ----
+knitr::opts_chunk$set(
+  fig.align = "center",
+  out.width = "85%",
+  dpi = 300
+)
+
+# ---- Paquetes ----
+library(tidyverse)
+```
+
+![](/bg_images/readxl.png){fig-align="center" width="20%"}
+
+Uno de los formatos más comunes para almacenar datos son las hojas de cálculo, en particular las creadas con Microsoft Excel. El paquete `readxl` [@readxl], parte del ecosistema `tidyverse`, permite leer este tipo de archivos.
+
+`readxl` es compatible con hojas de cálculo de Excel 97-2003, con extensión `.xls`, y con versiones más recientes, con extensión `.xlsx`.
+
+Una primera función útil es `excel_sheets()`, que permite conocer y listar los nombres de las hojas contenidas en un archivo Excel (también llamado libro o *workbook*).
+
+Por ejemplo, supongamos que tenemos un archivo denominado "`datos.xlsx`**"** y queremos saber por cuantas hojas está compuesto y que nombre tienen:
+
+```{r}
+#| id: readxl1
+library(readxl) # Hay que activarlo independientemente de tidyverse
+
+excel_sheets("datos/datos.xlsx")
+```
+
+Esto devuelve, por ejemplo, tres hojas: `"diabetes"`, `"vigilancia"` y `"mortalidad"`.
+
+Para leer una de estas hojas utilizamos la función `read_excel()`, cuyos argumentos principales son:
+
+```{r}
+#| id: readxl2
+args(read_excel)
+```
+
+Entre los más relevantes encontramos:
+
+- `path`: nombre del archivo y su ubicación (entre comillas)
+
+- `sheet`: nombre de la hoja o su número de orden
+
+- `col_names`: si es `TRUE`, toma la primera fila como nombres de las columnas
+
+- `skip`: permite saltear un número determinado de filas antes de comenzar la lectura
+
+Al ejecutar `read_excel()`, internamente se utiliza la función `excel_format()` para detectar si el archivo es `.xls` o `.xlsx`, y luego se aplica la función específica para cada caso: `read_xls()` o `read_xlsx()`. Estas funciones también pueden usarse directamente si se desea.
+
+Supongamos ahora que queremos leer la hoja llamada `"diabetes"`:
+
+```{r}
+#| id: readxl3
+diabetes <- read_excel(
+  path = "datos/datos.xlsx",
+  sheet = "diabetes",
+  col_names = TRUE
+)
+
+# mostramos las 6 primeras observaciones
+head(diabetes)
+```
+
+Observemos que en los argumentos escribimos el nombre del archivo que se encuentra en nuestro proyecto y por lo tanto en nuestra carpeta activa, el nombre de la hoja y nos aseguramos que la primer fila representa a la cabecera de la tabla (sus nombres de variables).
+
+Como `readxl` forma parte del ecosistema `tidyverse` el formato de salida es un *tibble*. En este caso de 23 observaciones por 8 variables.
+
+Ahora leamos la segunda hoja de nombre `"vigilancia"`:
+
+```{r}
+#| id: readxl4
+vigilancia <- read_excel(
+  path = "datos/datos.xlsx",
+  sheet = 2,
+  col_names = FALSE
+)
+
+# mostramos las 6 primeras observaciones
+head(vigilancia)
+```
+
+En este caso, en lugar del nombre de la hoja usamos un `2` que es su ubicación y especificamos `col_names = FALSE` porque el conjunto de datos no tiene cabecera. `readxl` asignará nombres genéricos como `...1`, `...2`, etc.
+
+Finalmente leamos la última hoja disponible del archivo:
+
+```{r}
+#| id: readxl5
+mortalidad <- read_excel(
+  path = "datos/datos.xlsx",
+  sheet = "mortalidad",
+  col_names = TRUE,
+  skip = 1
+)
+
+# mostramos las 6 primeras observaciones
+head(mortalidad)
+```
+
+Lo novedoso de esta lectura es el argumento `skip = 1` que debimos incorporar dado que, en este caso, la hoja de Excel comienza con una línea de título que no pertenece al conjunto de datos. También que el argumento `sheet` permite el nombre de la hoja elegida entre comillas.
+
+Además de los argumentos generales de `read_xl()`, podemos mencionar estos otros:
+
+- `n_max`: número máximo de filas a leer.
+
+- `range`: rango de celdas a importar (como en Excel, por ejemplo `"B3:D87"`).
+
+- `col_types`: define el tipo de datos de cada columna. Valores posibles: `"numeric"`, `"logical"`, `"text"`, `"date"`, `"skip"` (no leer la columna), `"guess"` (modo predeterminado: la función decide automáticamente el tipo).
+
+- `na`: carácter o vector de caracteres que se deben interpretar como valores perdidos (`NA`). Por defecto, las celdas vacías se interpretan así.
+
+
+## Referencias {.unnumbered}

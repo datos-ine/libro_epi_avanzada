@@ -1,0 +1,258 @@
+---
+title: Archivos de texto plano con `readr`
+---
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+#| id: setup
+# ---- Opciones globales ----
+knitr::opts_chunk$set(
+  fig.align = "center",
+  out.width = "85%",
+  dpi = 300
+)
+
+# ---- Paquetes ----
+pacman::p_load(
+  flextable,
+  tidyverse
+)
+
+# ---- Formato tablas ----
+tab_fmt <- function(x) {
+  flextable(x) |>
+    font(fontname = "Calibri", part = "all") |>
+    bg(bg = "#2f2e4e", part = "header") |>
+    color(color = "white", part = "header") |>
+    color(j = 1, color = "purple", part = "body") |>
+    autofit()
+}
+```
+
+![](/bg_images/readr.png){fig-align="center" width="20%"}
+
+El paquete `readr` [@readr] contiene funciones similares a las de la familia `read.table()` de R base, pero desarrollados bajo el ecosistema `tidyverse`.
+
+Los archivos de texto plano (ASCII u otras codificaciones) son universalmente utilizados por la mayoría de los gestores de bases de datos y planillas de cálculo. Generalmente se encuentran con extensiones `.txt` o `.csv` (*comma-separated values*) y son el tipo de archivo de datos más habitual en R.
+
+Estos datos planos tienen dos características principales:
+
+- La cabecera (en inglés *header*).
+- El carácter o símbolo separador que indica la separación de columnas: pueden estar separadas por comas, punto y coma, tabulación, etc.
+
+La presencia o no de una cabecera se maneja con los argumentos `col_names` y `skip`:
+
+- `col_names = TRUE` indica que la primera fila contiene los nombres de las columnas (cabecera).
+
+- `col_names = FALSE` indica que no hay cabecera y las columnas se nombran automáticamente (`X1`, `X2`, etc).
+
+- `skip = 0` (valor por defecto) lee los datos desde la primera fila, pero si hay encabezados complejos (por ejemplo, títulos y subtítulos ), se puede indicar cuántas filas deben omitirse. Ejemplo: `skip = 5` omite las primeras 5 filas del archivo.
+
+Otro aspecto a considerar es el carácter **separador** utilizado para indicar la separación entre columnas. Los separadores más comunes son:
+
+```{r}
+#| echo: false
+#| id: tab1
+# --- Datos ---
+tribble(
+  ~Separador              , ~Descripción   ,
+  ","                     , "Coma"         ,
+  ";"                     , "Punto y coma" ,
+  "\\t"                   , "Tabulación"   ,
+  '" "'                   , "Espacio"      ,
+  "|"                     , "Barra vertical (pipe)"
+) |>
+
+  # --- Tabla ---
+  tab_fmt() 
+```
+
+
+## Funciones de lectura
+
+Algunas de las funciones del paquete asumen un separador particular. Por caso `read_csv()` lee separados por coma y `read_tsv()` separado por tabulaciones, pero la función `read_delim()` permite que definamos el separador a través del argumento `delim`.
+
+En forma detallada el paquete `readr` soporta siete formatos de archivo a partir de siete funciones:
+
+```{r}
+#| echo: false
+#| id: tab2
+# --- Datos ---
+tribble(
+  ~Función       , ~Descripción                                                 ,
+  "read_csv()"   , "Archivos separados por comas (CSV)"                         ,
+  "read_tsv()"   , "Archivos separados por tabulaciones"                        ,
+  "read_delim()" , "Archivos separados con delimitadores generales"             ,
+  "read_fwf()"   , "Archivos con columnas de ancho fijo"                        ,
+  "read_table()" , "Archivos formato tabla con columnas separadas por espacios" ,
+  "read_log()"   , "Archivos log web"
+)|>
+
+  # --- Tabla ---
+  tab_fmt() |>
+  color(j = 1, color = "purple", part = "body")
+```
+
+En comparación con las funciones R `base`, las funciones de `readr`:
+
+- Usan un esquema de nombres consistente de parámetros.
+
+- Son más rápidas.
+
+- Analizan eficientemente los formatos de datos comunes (especialmente fechas y horas).
+
+- Muestra una barra de progreso para archivos grandes.
+
+- Vienen incluidas dentro de `tidyverse` pero también pueden usarse de forma independiente:
+
+
+```{r}
+#| echo: false
+#| id: datos-ej
+datos <- tribble(
+  ~X1 , ~X2        , ~X3        , ~X4 , ~X5          ,
+    9 , "Leone"    , "Fernando" , "M" , "1958-12-24" ,
+   26 , "Garcia"   , "Esteban"  , "M" , "1954-01-21" ,
+   35 , "Salamone" , "Nicolas"  , "M" , "1993-06-27" ,
+   48 , "Gonzalez" , "Viviana"  , "F" , "1965-06-21" ,
+) |>
+  mutate(X5 = as.Date(X5))
+
+info <- datos |>
+  rename(
+    id = X1,
+    apellido = X2,
+    nombre = X3,
+    sexo = X4,
+    fecha_nacimiento = X5
+  )
+```
+
+```{r}
+#| eval: false
+#| id: readr1
+library(readr)
+```
+
+A modo de ejemplo, leeremos "ejemplo_datos.csv" un archivo sin cabecera separado por comas:
+
+```{r}
+#| eval: false
+#| id: readr2
+datos <- read_csv("datos/ejemplo-datos.csv", col_names = FALSE)
+
+datos
+```
+
+```{r}
+#| echo: false
+#| id: readr2.1
+datos
+```
+
+Leemos el mismo archivo con cabecera y separado por punto y comas, bajo el nombre `info`:
+
+```{r}
+#| eval: false
+#| id: readr3
+info <- read_csv2("datos/ejemplo-datos-header.csv", col_names = TRUE)
+
+info
+```
+
+```{r}
+#| echo: false
+#| id: readr3.1
+info
+```
+
+En estos ejemplos:
+
+- `read_csv()` espera comas como separador
+
+- `read_csv2()` espera punto y coma como separador
+
+Al leer un archivo, `readr` intenta adivinar automáticamente el tipo de dato de cada columna (*parse*). Si no hay cabecera, los nombres de columna serán `X1`, `X2`, etc.
+
+Podemos inspeccionar la estructura de un *dataframe* con `glimpse()`:
+
+```{r}
+#| id: readr4
+glimpse(info)
+```
+
+Los tipos de datos posibles son:
+
+- `character` (`<chr>`)
+
+- `integer`, `double` o `numeric` (`<int>`, `<dbl>`)
+
+- `logical` (`<lgl>`)
+
+- `date`, `datetime`, etc.
+
+Por ejemplo, columnas con enteros pueden aparecer como `<dbl>` si se interpretan como `double`, y las fechas como `<date>`.
+
+Agregamos unos argumentos más y ejemplificamos la sintaxis con `read_delim()` para leer un archivo con cabecera compleja (la tabla comienza en la fila 9) separado por caracteres `|` (*pipes*).
+
+```{r}
+#| eval: false
+#| id: readr5
+read_delim(
+  "ejemplo-datos-header-skip.txt",
+  col_names = TRUE,
+  skip = 8,
+  delim = "|"
+)
+```
+
+> **Importante:** No olvides asignar la lectura a un nombre para guardar el *dataframe* dentro del entorno de trabajo (por ejemplo: `datos <-`).
+
+## Funciones de escritura
+
+El paquete también incluye funciones para escribir archivos de texto plano, con formatos espejo de las funciones de lectura más comunes:
+
+```{r}
+#| echo: false
+#| id: tab3
+# --- Datos ---
+tribble(
+  ~Función       , ~Descripción                                                                     ,
+  "write_csv()"  , "Escribe archivos separados por comas (CSV)"                                     ,
+  "write_csv2()" , "Escribe archivos separados por punto y coma (CSV)"                              ,
+  "read_tsv()"   , "Escribe archivos separados por tabulaciones"                                    ,
+  "read_delim()" , "Escribe archivos archivos separados con delimitadores definidos por el usuario"
+)|>
+
+  # --- Tabla ---
+  tab_fmt() |>
+  color(j = 1, color = "purple", part = "body") 
+```
+
+
+Los argumentos son generales y para el caso del último más extensos, dado que hay que definir cual es el separador que deseamos en el archivo. Podemos consultarlos con el siguiente código:
+
+```{r}
+#| id: readr6
+args(write_delim)
+```
+
+Por ejemplo para exportar un conjunto de datos en texto plano al que denominaremos "`ejemplo.csv`**"** con separador **punto y coma** y **cabecera incluida** podemos hacer:
+
+```{r}
+#| eval: false
+#| id: readr7
+write_delim(x = datos, file = "ejemplo.csv", delim = ";")
+```
+
+o más sencillo, usando la función específica `write_csv2()`:
+
+```{r}
+#| eval: false
+#| id: readr8
+write_csv2(datos, "ejemplo.csv") # define cabecera y separador ;
+```
+
+## Referencias {.unnumbered}

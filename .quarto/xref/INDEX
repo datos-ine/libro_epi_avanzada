@@ -1,0 +1,29 @@
+{
+  "index.qmd": {
+    "index.html": "5dbed9ac"
+  },
+  "unidad_1/01_intro_R.qmd": {
+    "01_intro_R.html": "ac88f197"
+  },
+  "unidad_1/02_intro_RStudio.qmd": {
+    "02_intro_RStudio.html": "9ed8cb49"
+  },
+  "unidad_1/03_intro_tidyverse.qmd": {
+    "03_intro_tidyverse.html": "76f675b9"
+  },
+  "unidad_1/04_intro_readr.qmd": {
+    "04_intro_readr.html": "4015b0df"
+  },
+  "unidad_1/05_intro_readxl.qmd": {
+    "05_intro_readxl.html": "110cfc82"
+  },
+  "unidad_1/06_intro_dplyr.qmd": {
+    "06_intro_dplyr.html": "b80992ef"
+  },
+  "unidad_1/07_intro_ggplot.qmd": {
+    "07_intro_ggplot.html": "3514744e"
+  },
+  "unidad_1/08_analisis_exploratorio.qmd": {
+    "08_analisis_exploratorio.html": "7f9d861d"
+  }
+}
