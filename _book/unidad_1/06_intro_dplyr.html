@@ -463,6 +463,18 @@ div.csl-indent {
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Gráficos estadísticos con <code>ggplot2</code></span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../unidad_1/08_analisis_exploratorio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Análisis exploratorio de datos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../unidad_1/09_hoja_estilo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Hoja de Estilo del lenguaje R</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -476,22 +488,20 @@ div.csl-indent {
    
   <ul>
   <li><a href="#argumentos-comunes" id="toc-argumentos-comunes" class="nav-link active" data-scroll-target="#argumentos-comunes"><span class="header-section-number">6.1</span> Argumentos comunes</a></li>
-  <li><a href="#activación-del-paquete" id="toc-activación-del-paquete" class="nav-link" data-scroll-target="#activación-del-paquete"><span class="header-section-number">6.2</span> Activación del paquete</a>
-  <ul class="collapse">
-  <li><a href="#conjunto-de-datos-para-ejemplo" id="toc-conjunto-de-datos-para-ejemplo" class="nav-link" data-scroll-target="#conjunto-de-datos-para-ejemplo">Conjunto de datos para ejemplo</a></li>
-  </ul></li>
-  <li><a href="#función-select" id="toc-función-select" class="nav-link" data-scroll-target="#función-select"><span class="header-section-number">6.3</span> Función <code>select()</code></a></li>
-  <li><a href="#función-rename" id="toc-función-rename" class="nav-link" data-scroll-target="#función-rename"><span class="header-section-number">6.4</span> Función <code>rename()</code></a></li>
-  <li><a href="#función-filter" id="toc-función-filter" class="nav-link" data-scroll-target="#función-filter"><span class="header-section-number">6.5</span> Función <code>filter()</code></a></li>
-  <li><a href="#función-arrange" id="toc-función-arrange" class="nav-link" data-scroll-target="#función-arrange"><span class="header-section-number">6.6</span> Función <code>arrange()</code></a></li>
-  <li><a href="#función-mutate" id="toc-función-mutate" class="nav-link" data-scroll-target="#función-mutate"><span class="header-section-number">6.7</span> Función <code>mutate()</code></a></li>
-  <li><a href="#funciones-group_by-y-summarise" id="toc-funciones-group_by-y-summarise" class="nav-link" data-scroll-target="#funciones-group_by-y-summarise"><span class="header-section-number">6.8</span> Funciones <code>group_by()</code> y <code>summarise()</code></a>
+  <li><a href="#activación-del-paquete" id="toc-activación-del-paquete" class="nav-link" data-scroll-target="#activación-del-paquete"><span class="header-section-number">6.2</span> Activación del paquete</a></li>
+  <li><a href="#ejemplo-con-datos" id="toc-ejemplo-con-datos" class="nav-link" data-scroll-target="#ejemplo-con-datos"><span class="header-section-number">6.3</span> Ejemplo con datos</a></li>
+  <li><a href="#función-select" id="toc-función-select" class="nav-link" data-scroll-target="#función-select"><span class="header-section-number">6.4</span> Función <code>select()</code></a></li>
+  <li><a href="#función-rename" id="toc-función-rename" class="nav-link" data-scroll-target="#función-rename"><span class="header-section-number">6.5</span> Función <code>rename()</code></a></li>
+  <li><a href="#función-filter" id="toc-función-filter" class="nav-link" data-scroll-target="#función-filter"><span class="header-section-number">6.6</span> Función <code>filter()</code></a></li>
+  <li><a href="#función-arrange" id="toc-función-arrange" class="nav-link" data-scroll-target="#función-arrange"><span class="header-section-number">6.7</span> Función <code>arrange()</code></a></li>
+  <li><a href="#función-mutate" id="toc-función-mutate" class="nav-link" data-scroll-target="#función-mutate"><span class="header-section-number">6.8</span> Función <code>mutate()</code></a></li>
+  <li><a href="#funciones-group_by-y-summarise" id="toc-funciones-group_by-y-summarise" class="nav-link" data-scroll-target="#funciones-group_by-y-summarise"><span class="header-section-number">6.9</span> Funciones <code>group_by()</code> y <code>summarise()</code></a>
   <ul class="collapse">
   <li><a href="#funciones-de-resumen-más-frecuentes" id="toc-funciones-de-resumen-más-frecuentes" class="nav-link" data-scroll-target="#funciones-de-resumen-más-frecuentes">Funciones de resumen más frecuentes</a></li>
   <li><a href="#combinaciones" id="toc-combinaciones" class="nav-link" data-scroll-target="#combinaciones">Combinaciones</a></li>
   </ul></li>
-  <li><a href="#función-count" id="toc-función-count" class="nav-link" data-scroll-target="#función-count"><span class="header-section-number">6.9</span> Función <code>count()</code></a></li>
-  <li><a href="#función-across" id="toc-función-across" class="nav-link" data-scroll-target="#función-across"><span class="header-section-number">6.10</span> Función <code>across()</code></a></li>
+  <li><a href="#función-count" id="toc-función-count" class="nav-link" data-scroll-target="#función-count"><span class="header-section-number">6.10</span> Función <code>count()</code></a></li>
+  <li><a href="#función-across" id="toc-función-across" class="nav-link" data-scroll-target="#función-across"><span class="header-section-number">6.11</span> Función <code>across()</code></a></li>
   <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">Referencias</a></li>
   </ul>
 </nav>
@@ -509,6 +519,13 @@ div.csl-indent {
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Autores/as</div>
+    <div class="quarto-title-meta-contents">
+             <p>Christian Ballejo <a href="https://orcid.org/0000-0002-7346-5701" class="quarto-title-author-orcid" aria-label="ORCID profile for Christian Ballejo"> <img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+             <p>Tamara Ricardo <a href="https://orcid.org/0000-0002-0921-2611" class="quarto-title-author-orcid" aria-label="ORCID profile for Tamara Ricardo"> <img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+          </div>
+  </div>
     
   
     
@@ -529,7 +546,7 @@ div.csl-indent {
 <p>Las funciones principales del paquete permiten realizar las siguientes acciones (verbos):</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div class="tabwid"><style>.cl-d8bad469{}.cl-10d765b6{font-family:'Calibri';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(255, 255, 255, 1.00);background-color:transparent;}.cl-f7e228c2{font-family:'Calibri';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-20f05747{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.221;background-color:transparent;}.cl-968743d4{width:1.094in;background-color:rgba(47, 46, 78, 1.00);vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-fe93cafd{width:6.929in;background-color:rgba(47, 46, 78, 1.00);vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-425a89ac{width:1.094in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-d0431cee{width:6.929in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-ffe28579{width:1.094in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b3f9e823{width:6.929in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-625dbcd0{width:1.094in;background-color:transparent;vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b80ca9eb{width:6.929in;background-color:transparent;vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-968743d4"><p class="cl-20f05747"><span class="cl-10d765b6">Función</span></p></th><th class="cl-fe93cafd"><p class="cl-20f05747"><span class="cl-10d765b6">Descripción</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-425a89ac"><p class="cl-20f05747"><span class="cl-f7e228c2">select()</span></p></td><td class="cl-d0431cee"><p class="cl-20f05747"><span class="cl-f7e228c2">Selecciona un conjunto de columnas (variables)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-425a89ac"><p class="cl-20f05747"><span class="cl-f7e228c2">rename()</span></p></td><td class="cl-d0431cee"><p class="cl-20f05747"><span class="cl-f7e228c2">Renombra variables en un conjunto de datos</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-425a89ac"><p class="cl-20f05747"><span class="cl-f7e228c2">filter()</span></p></td><td class="cl-d0431cee"><p class="cl-20f05747"><span class="cl-f7e228c2">Selecciona un conjunto de filas (observaciones) según una o varias condiciones lógicas</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-425a89ac"><p class="cl-20f05747"><span class="cl-f7e228c2">arrange()</span></p></td><td class="cl-d0431cee"><p class="cl-20f05747"><span class="cl-f7e228c2">Reordena las filas de un conjunto de datos</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-425a89ac"><p class="cl-20f05747"><span class="cl-f7e228c2">mutate()</span></p></td><td class="cl-d0431cee"><p class="cl-20f05747"><span class="cl-f7e228c2">Añade nuevas variables/columnas o transforma variables existentes</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-425a89ac"><p class="cl-20f05747"><span class="cl-f7e228c2">group_by()</span></p></td><td class="cl-d0431cee"><p class="cl-20f05747"><span class="cl-f7e228c2">Agrupa las observaciones en función de una o más variables, lo que permite realizar operaciones por grupo</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-ffe28579"><p class="cl-20f05747"><span class="cl-f7e228c2">summarise() </span><br><span class="cl-f7e228c2"> summarize()</span></p></td><td class="cl-b3f9e823"><p class="cl-20f05747"><span class="cl-f7e228c2">Genera resúmenes estadísticos de diferentes variables en el conjunto de datos</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-625dbcd0"><p class="cl-20f05747"><span class="cl-f7e228c2">count()</span></p></td><td class="cl-b80ca9eb"><p class="cl-20f05747"><span class="cl-f7e228c2">Contabiliza valores que se repiten, generando una tabla de frecuencias</span></p></td></tr></tbody></table></div>
+<div class="tabwid"><style>.cl-d8bad469{}.cl-10d765b6{font-family:'Calibri';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(255, 255, 255, 1.00);background-color:transparent;}.cl-f4155212{font-family:'Calibri';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(160, 32, 240, 1.00);background-color:transparent;}.cl-f7e228c2{font-family:'Calibri';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-20f05747{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.221;background-color:transparent;}.cl-968743d4{width:1.094in;background-color:rgba(47, 46, 78, 1.00);vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-fe93cafd{width:6.929in;background-color:rgba(47, 46, 78, 1.00);vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-425a89ac{width:1.094in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-d0431cee{width:6.929in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-ffe28579{width:1.094in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b3f9e823{width:6.929in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-625dbcd0{width:1.094in;background-color:transparent;vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b80ca9eb{width:6.929in;background-color:transparent;vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-968743d4"><p class="cl-20f05747"><span class="cl-10d765b6">Función</span></p></th><th class="cl-fe93cafd"><p class="cl-20f05747"><span class="cl-10d765b6">Descripción</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-425a89ac"><p class="cl-20f05747"><span class="cl-f4155212">select()</span></p></td><td class="cl-d0431cee"><p class="cl-20f05747"><span class="cl-f7e228c2">Selecciona un conjunto de columnas (variables)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-425a89ac"><p class="cl-20f05747"><span class="cl-f4155212">rename()</span></p></td><td class="cl-d0431cee"><p class="cl-20f05747"><span class="cl-f7e228c2">Renombra variables en un conjunto de datos</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-425a89ac"><p class="cl-20f05747"><span class="cl-f4155212">filter()</span></p></td><td class="cl-d0431cee"><p class="cl-20f05747"><span class="cl-f7e228c2">Selecciona un conjunto de filas (observaciones) según una o varias condiciones lógicas</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-425a89ac"><p class="cl-20f05747"><span class="cl-f4155212">arrange()</span></p></td><td class="cl-d0431cee"><p class="cl-20f05747"><span class="cl-f7e228c2">Reordena las filas de un conjunto de datos</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-425a89ac"><p class="cl-20f05747"><span class="cl-f4155212">mutate()</span></p></td><td class="cl-d0431cee"><p class="cl-20f05747"><span class="cl-f7e228c2">Añade nuevas variables/columnas o transforma variables existentes</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-425a89ac"><p class="cl-20f05747"><span class="cl-f4155212">group_by()</span></p></td><td class="cl-d0431cee"><p class="cl-20f05747"><span class="cl-f7e228c2">Agrupa las observaciones en función de una o más variables, lo que permite realizar operaciones por grupo</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-ffe28579"><p class="cl-20f05747"><span class="cl-f4155212">summarise() </span><br><span class="cl-f4155212"> summarize()</span></p></td><td class="cl-b3f9e823"><p class="cl-20f05747"><span class="cl-f7e228c2">Genera resúmenes estadísticos de diferentes variables en el conjunto de datos</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-625dbcd0"><p class="cl-20f05747"><span class="cl-f4155212">count()</span></p></td><td class="cl-b80ca9eb"><p class="cl-20f05747"><span class="cl-f7e228c2">Contabiliza valores que se repiten, generando una tabla de frecuencias</span></p></td></tr></tbody></table></div>
 </div>
 </div>
 <p>Además, al ser parte del ecosistema <em>tidyverse</em>, <code>dplyr</code> integra al operador <em>pipe</em> (<code>%&gt;%</code> o )<code>|&gt;</code> formando una única secuencia de procesamiento o <em>pipeline</em>.</p>
@@ -550,9 +567,10 @@ div.csl-indent {
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="conjunto-de-datos-para-ejemplo" class="level3">
-<h3 class="anchored" data-anchor-id="conjunto-de-datos-para-ejemplo">Conjunto de datos para ejemplo</h3>
-<p>Para visualizar y comprender mejor el funcionamiento de estos “verbos” de manipulación, resulta útil trabajar con ejemplos concretos. Para ello, vamos a generar un set de datos de ejemplo utilizando el siguiente código:</p>
+</section>
+<section id="ejemplo-con-datos" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="ejemplo-con-datos"><span class="header-section-number">6.3</span> Ejemplo con datos</h2>
+<p>Para comprender mejor el uso de los “verbos” de manipulación de datos de <code>dplyr</code> vamos a trabajar con el conjunto de datos de ejemplo <code>datos_vih</code>, que contiene información sobre notificaciones de VIH por jurisdicción y año en Argentina. El código para simular los datos y reproducir el análisis se encuentra disponible en el siguiente bloque de código: <a href="#lst-dplyr" class="quarto-xref">Script ejemplo completo&nbsp;<span>6.1</span></a></p>
 <p>Podemos obtener un resumen rápido de las variables incluídas en el dataset usando la función <code>glimpse()</code>:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(datos_vih)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
@@ -560,15 +578,14 @@ div.csl-indent {
 <pre><code>Rows: 48
 Columns: 4
 $ jurisdiccion &lt;chr&gt; "Buenos Aires", "Buenos Aires", "CABA", "CABA", "Catamarc…
-$ anio         &lt;dbl&gt; 2015, 2016, 2015, 2016, 2015, 2016, 2015, 2016, 2015, 201…
-$ casos        &lt;dbl&gt; 1513, 957, 901, 427, 69, 51, 15, 9, 110, 89, 468, 368, 11…
-$ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575, 115…</code></pre>
+$ anio         &lt;dbl&gt; 2017, 2018, 2017, 2018, 2017, 2018, 2017, 2018, 2017, 201…
+$ casos        &lt;dbl&gt; 1084, 962, 548, 419, 56, 52, 11, 10, 92, 98, 398, 375, 10…
+$ poblacion    &lt;dbl&gt; 16954200, 17120600, 3046000, 3042000, 406660, 411810, 109…</code></pre>
 </div>
 </div>
 </section>
-</section>
-<section id="función-select" class="level2" data-number="6.3">
-<h2 data-number="6.3" class="anchored" data-anchor-id="función-select"><span class="header-section-number">6.3</span> Función <code>select()</code></h2>
+<section id="función-select" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="función-select"><span class="header-section-number">6.4</span> Función <code>select()</code></h2>
 <p>La función <code>select()</code> permite elegir columnas específicas de un conjunto de datos, devolviendo una versión “recortada por columnas” del mismo. A continuación, exploraremos algunas formas útiles de seleccionar variables.</p>
 <p>Seleccionar todas las variables excepto <code>poblacion</code>:</p>
 <div class="cell" data-layout-align="center">
@@ -578,16 +595,16 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 48 × 3
    jurisdiccion  anio casos
    &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;
- 1 Buenos Aires  2015  1513
- 2 Buenos Aires  2016   957
- 3 CABA          2015   901
- 4 CABA          2016   427
- 5 Catamarca     2015    69
- 6 Catamarca     2016    51
- 7 Chaco         2015    15
- 8 Chaco         2016     9
- 9 Chubut        2015   110
-10 Chubut        2016    89
+ 1 Buenos Aires  2017  1084
+ 2 Buenos Aires  2018   962
+ 3 CABA          2017   548
+ 4 CABA          2018   419
+ 5 Catamarca     2017    56
+ 6 Catamarca     2018    52
+ 7 Chaco         2017    11
+ 8 Chaco         2018    10
+ 9 Chubut        2017    92
+10 Chubut        2018    98
 # ℹ 38 more rows</code></pre>
 </div>
 </div>
@@ -599,16 +616,16 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 48 × 3
    jurisdiccion  anio casos
    &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;
- 1 Buenos Aires  2015  1513
- 2 Buenos Aires  2016   957
- 3 CABA          2015   901
- 4 CABA          2016   427
- 5 Catamarca     2015    69
- 6 Catamarca     2016    51
- 7 Chaco         2015    15
- 8 Chaco         2016     9
- 9 Chubut        2015   110
-10 Chubut        2016    89
+ 1 Buenos Aires  2017  1084
+ 2 Buenos Aires  2018   962
+ 3 CABA          2017   548
+ 4 CABA          2018   419
+ 5 Catamarca     2017    56
+ 6 Catamarca     2018    52
+ 7 Chaco         2017    11
+ 8 Chaco         2018    10
+ 9 Chubut        2017    92
+10 Chubut        2018    98
 # ℹ 38 more rows</code></pre>
 </div>
 </div>
@@ -620,16 +637,16 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 48 × 2
    jurisdiccion casos
    &lt;chr&gt;        &lt;dbl&gt;
- 1 Buenos Aires  1513
- 2 Buenos Aires   957
- 3 CABA           901
- 4 CABA           427
- 5 Catamarca       69
- 6 Catamarca       51
- 7 Chaco           15
- 8 Chaco            9
- 9 Chubut         110
-10 Chubut          89
+ 1 Buenos Aires  1084
+ 2 Buenos Aires   962
+ 3 CABA           548
+ 4 CABA           419
+ 5 Catamarca       56
+ 6 Catamarca       52
+ 7 Chaco           11
+ 8 Chaco           10
+ 9 Chubut          92
+10 Chubut          98
 # ℹ 38 more rows</code></pre>
 </div>
 </div>
@@ -641,16 +658,16 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 48 × 2
    jurisdiccion casos
    &lt;chr&gt;        &lt;dbl&gt;
- 1 Buenos Aires  1513
- 2 Buenos Aires   957
- 3 CABA           901
- 4 CABA           427
- 5 Catamarca       69
- 6 Catamarca       51
- 7 Chaco           15
- 8 Chaco            9
- 9 Chubut         110
-10 Chubut          89
+ 1 Buenos Aires  1084
+ 2 Buenos Aires   962
+ 3 CABA           548
+ 4 CABA           419
+ 5 Catamarca       56
+ 6 Catamarca       52
+ 7 Chaco           11
+ 8 Chaco           10
+ 9 Chubut          92
+10 Chubut          98
 # ℹ 38 more rows</code></pre>
 </div>
 </div>
@@ -662,16 +679,16 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 48 × 4
     anio jurisdiccion casos poblacion
    &lt;dbl&gt; &lt;chr&gt;        &lt;dbl&gt;     &lt;dbl&gt;
- 1  2015 Buenos Aires  1513  16626374
- 2  2016 Buenos Aires   957  16789474
- 3  2015 CABA           901   3054237
- 4  2016 CABA           427   3050000
- 5  2015 Catamarca       69    396552
- 6  2016 Catamarca       51    401575
- 7  2015 Chaco           15   1153846
- 8  2016 Chaco            9   1125000
- 9  2015 Chubut         110    567010
-10  2016 Chubut          89    577922
+ 1  2017 Buenos Aires  1084  16954200
+ 2  2018 Buenos Aires   962  17120600
+ 3  2017 CABA           548   3046000
+ 4  2018 CABA           419   3042000
+ 5  2017 Catamarca       56    406660
+ 6  2018 Catamarca       52    411810
+ 7  2017 Chaco           11   1096900
+ 8  2018 Chaco           10   1069500
+ 9  2017 Chubut          92    589040
+10  2018 Chubut          98    600380
 # ℹ 38 more rows</code></pre>
 </div>
 </div>
@@ -683,16 +700,16 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 48 × 4
     anio jurisdiccion casos poblacion
    &lt;dbl&gt; &lt;chr&gt;        &lt;dbl&gt;     &lt;dbl&gt;
- 1  2015 Buenos Aires  1513  16626374
- 2  2016 Buenos Aires   957  16789474
- 3  2015 CABA           901   3054237
- 4  2016 CABA           427   3050000
- 5  2015 Catamarca       69    396552
- 6  2016 Catamarca       51    401575
- 7  2015 Chaco           15   1153846
- 8  2016 Chaco            9   1125000
- 9  2015 Chubut         110    567010
-10  2016 Chubut          89    577922
+ 1  2017 Buenos Aires  1084  16954200
+ 2  2018 Buenos Aires   962  17120600
+ 3  2017 CABA           548   3046000
+ 4  2018 CABA           419   3042000
+ 5  2017 Catamarca       56    406660
+ 6  2018 Catamarca       52    411810
+ 7  2017 Chaco           11   1096900
+ 8  2018 Chaco           10   1069500
+ 9  2017 Chubut          92    589040
+10  2018 Chubut          98    600380
 # ℹ 38 more rows</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Otras formas de mover la columna al principio</span></span>
@@ -702,16 +719,16 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 48 × 4
     anio jurisdiccion casos poblacion
    &lt;dbl&gt; &lt;chr&gt;        &lt;dbl&gt;     &lt;dbl&gt;
- 1  2015 Buenos Aires  1513  16626374
- 2  2016 Buenos Aires   957  16789474
- 3  2015 CABA           901   3054237
- 4  2016 CABA           427   3050000
- 5  2015 Catamarca       69    396552
- 6  2016 Catamarca       51    401575
- 7  2015 Chaco           15   1153846
- 8  2016 Chaco            9   1125000
- 9  2015 Chubut         110    567010
-10  2016 Chubut          89    577922
+ 1  2017 Buenos Aires  1084  16954200
+ 2  2018 Buenos Aires   962  17120600
+ 3  2017 CABA           548   3046000
+ 4  2018 CABA           419   3042000
+ 5  2017 Catamarca       56    406660
+ 6  2018 Catamarca       52    411810
+ 7  2017 Chaco           11   1096900
+ 8  2018 Chaco           10   1069500
+ 9  2017 Chubut          92    589040
+10  2018 Chubut          98    600380
 # ℹ 38 more rows</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
@@ -720,16 +737,16 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 48 × 4
     anio jurisdiccion casos poblacion
    &lt;dbl&gt; &lt;chr&gt;        &lt;dbl&gt;     &lt;dbl&gt;
- 1  2015 Buenos Aires  1513  16626374
- 2  2016 Buenos Aires   957  16789474
- 3  2015 CABA           901   3054237
- 4  2016 CABA           427   3050000
- 5  2015 Catamarca       69    396552
- 6  2016 Catamarca       51    401575
- 7  2015 Chaco           15   1153846
- 8  2016 Chaco            9   1125000
- 9  2015 Chubut         110    567010
-10  2016 Chubut          89    577922
+ 1  2017 Buenos Aires  1084  16954200
+ 2  2018 Buenos Aires   962  17120600
+ 3  2017 CABA           548   3046000
+ 4  2018 CABA           419   3042000
+ 5  2017 Catamarca       56    406660
+ 6  2018 Catamarca       52    411810
+ 7  2017 Chaco           11   1096900
+ 8  2018 Chaco           10   1069500
+ 9  2017 Chubut          92    589040
+10  2018 Chubut          98    600380
 # ℹ 38 more rows</code></pre>
 </div>
 </div>
@@ -741,16 +758,16 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 48 × 4
      año jurisdiccion casos poblacion
    &lt;dbl&gt; &lt;chr&gt;        &lt;dbl&gt;     &lt;dbl&gt;
- 1  2015 Buenos Aires  1513  16626374
- 2  2016 Buenos Aires   957  16789474
- 3  2015 CABA           901   3054237
- 4  2016 CABA           427   3050000
- 5  2015 Catamarca       69    396552
- 6  2016 Catamarca       51    401575
- 7  2015 Chaco           15   1153846
- 8  2016 Chaco            9   1125000
- 9  2015 Chubut         110    567010
-10  2016 Chubut          89    577922
+ 1  2017 Buenos Aires  1084  16954200
+ 2  2018 Buenos Aires   962  17120600
+ 3  2017 CABA           548   3046000
+ 4  2018 CABA           419   3042000
+ 5  2017 Catamarca       56    406660
+ 6  2018 Catamarca       52    411810
+ 7  2017 Chaco           11   1096900
+ 8  2018 Chaco           10   1069500
+ 9  2017 Chubut          92    589040
+10  2018 Chubut          98    600380
 # ℹ 38 more rows</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ídem con relocate()</span></span>
@@ -760,16 +777,16 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 48 × 4
      año jurisdiccion casos poblacion
    &lt;dbl&gt; &lt;chr&gt;        &lt;dbl&gt;     &lt;dbl&gt;
- 1  2015 Buenos Aires  1513  16626374
- 2  2016 Buenos Aires   957  16789474
- 3  2015 CABA           901   3054237
- 4  2016 CABA           427   3050000
- 5  2015 Catamarca       69    396552
- 6  2016 Catamarca       51    401575
- 7  2015 Chaco           15   1153846
- 8  2016 Chaco            9   1125000
- 9  2015 Chubut         110    567010
-10  2016 Chubut          89    577922
+ 1  2017 Buenos Aires  1084  16954200
+ 2  2018 Buenos Aires   962  17120600
+ 3  2017 CABA           548   3046000
+ 4  2018 CABA           419   3042000
+ 5  2017 Catamarca       56    406660
+ 6  2018 Catamarca       52    411810
+ 7  2017 Chaco           11   1096900
+ 8  2018 Chaco           10   1069500
+ 9  2017 Chubut          92    589040
+10  2018 Chubut          98    600380
 # ℹ 38 more rows</code></pre>
 </div>
 </div>
@@ -780,8 +797,8 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 </div>
 </div>
 </section>
-<section id="función-rename" class="level2" data-number="6.4">
-<h2 data-number="6.4" class="anchored" data-anchor-id="función-rename"><span class="header-section-number">6.4</span> Función <code>rename()</code></h2>
+<section id="función-rename" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="función-rename"><span class="header-section-number">6.5</span> Función <code>rename()</code></h2>
 <p>La función <code>rename()</code> puede considerarse una extensión de <code>select()</code>. Si bien <code>select()</code> también permite renombrar variables, no resulta muy útil para este fin, ya que descarta todas las variables que no se mencionan explícitamente.</p>
 <p>En cambio, <code>rename()</code> permite cambiar el nombre de una o más variables sin eliminar las demás. Solo se modifican los nombres indicados, y el resto del conjunto de datos permanece sin cambios.</p>
 <p>Ejemplo: renombrar la variable <code>pob</code> como <code>población</code>:</p>
@@ -792,16 +809,16 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 48 × 4
    jurisdiccion  anio casos población
    &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;
- 1 Buenos Aires  2015  1513  16626374
- 2 Buenos Aires  2016   957  16789474
- 3 CABA          2015   901   3054237
- 4 CABA          2016   427   3050000
- 5 Catamarca     2015    69    396552
- 6 Catamarca     2016    51    401575
- 7 Chaco         2015    15   1153846
- 8 Chaco         2016     9   1125000
- 9 Chubut        2015   110    567010
-10 Chubut        2016    89    577922
+ 1 Buenos Aires  2017  1084  16954200
+ 2 Buenos Aires  2018   962  17120600
+ 3 CABA          2017   548   3046000
+ 4 CABA          2018   419   3042000
+ 5 Catamarca     2017    56    406660
+ 6 Catamarca     2018    52    411810
+ 7 Chaco         2017    11   1096900
+ 8 Chaco         2018    10   1069500
+ 9 Chubut        2017    92    589040
+10 Chubut        2018    98    600380
 # ℹ 38 more rows</code></pre>
 </div>
 </div>
@@ -816,22 +833,22 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 48 × 4
    jurisdiccion  anio n_casos n_poblacion
    &lt;chr&gt;        &lt;dbl&gt;   &lt;dbl&gt;       &lt;dbl&gt;
- 1 Buenos Aires  2015    1513    16626374
- 2 Buenos Aires  2016     957    16789474
- 3 CABA          2015     901     3054237
- 4 CABA          2016     427     3050000
- 5 Catamarca     2015      69      396552
- 6 Catamarca     2016      51      401575
- 7 Chaco         2015      15     1153846
- 8 Chaco         2016       9     1125000
- 9 Chubut        2015     110      567010
-10 Chubut        2016      89      577922
+ 1 Buenos Aires  2017    1084    16954200
+ 2 Buenos Aires  2018     962    17120600
+ 3 CABA          2017     548     3046000
+ 4 CABA          2018     419     3042000
+ 5 Catamarca     2017      56      406660
+ 6 Catamarca     2018      52      411810
+ 7 Chaco         2017      11     1096900
+ 8 Chaco         2018      10     1069500
+ 9 Chubut        2017      92      589040
+10 Chubut        2018      98      600380
 # ℹ 38 more rows</code></pre>
 </div>
 </div>
 </section>
-<section id="función-filter" class="level2" data-number="6.5">
-<h2 data-number="6.5" class="anchored" data-anchor-id="función-filter"><span class="header-section-number">6.5</span> Función <code>filter()</code></h2>
+<section id="función-filter" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="función-filter"><span class="header-section-number">6.6</span> Función <code>filter()</code></h2>
 <p>La función <code>filter()</code> permite seleccionar filas de un conjunto de datos, produciendo un subconjunto de observaciones.</p>
 <p>Veamos un ejemplo sencillo con nuestros datos:</p>
 <div class="cell" data-layout-align="center">
@@ -841,14 +858,14 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 2 × 4
   jurisdiccion  anio casos poblacion
   &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;
-1 Tucumán       2015   258   1592593
-2 Tucumán       2016   246   1618421</code></pre>
+1 Tucumán       2017   242   1644660
+2 Tucumán       2018   235   1671320</code></pre>
 </div>
 </div>
 <p>Utiliza los mismos operadores de comparación propios del lenguaje R:</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div class="tabwid"><style>.cl-d8bad469{}.cl-10d765b6{font-family:'Calibri';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(255, 255, 255, 1.00);background-color:transparent;}.cl-f7e228c2{font-family:'Calibri';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-20f05747{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.221;background-color:transparent;}.cl-4a8066f6{width:0.883in;background-color:rgba(47, 46, 78, 1.00);vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-e6335cb9{width:1.707in;background-color:rgba(47, 46, 78, 1.00);vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-a29014dc{width:0.883in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-adde4efb{width:1.707in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-f2b80440{width:0.883in;background-color:transparent;vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-9b428c75{width:1.707in;background-color:transparent;vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-4a8066f6"><p class="cl-20f05747"><span class="cl-10d765b6">Operador</span></p></th><th class="cl-e6335cb9"><p class="cl-20f05747"><span class="cl-10d765b6">Descripción</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f7e228c2">&lt;</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">Menor que</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f7e228c2">&gt;</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">Mayor que</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f7e228c2">&lt;=</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">Menor o igual que</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f7e228c2">&gt;=</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">Mayor o igual que</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f7e228c2">==</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">Igual que</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f7e228c2">!=</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">No igual que</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f7e228c2">%in%</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">Es parte de</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f7e228c2">is.na()</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">Es un valor ausente</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f7e228c2">!is.na()</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">No es un valor ausente</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f7e228c2">&amp;</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">AND booleano</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f7e228c2">|</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">OR booleano</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f7e228c2">xor()</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">OR exclusivo</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f7e228c2">!</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">NOT</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f7e228c2">any()</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">Cualquier TRUE</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-f2b80440"><p class="cl-20f05747"><span class="cl-f7e228c2">all()</span></p></td><td class="cl-9b428c75"><p class="cl-20f05747"><span class="cl-f7e228c2">Todos TRUE</span></p></td></tr></tbody></table></div>
+<div class="tabwid"><style>.cl-d8bad469{}.cl-10d765b6{font-family:'Calibri';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(255, 255, 255, 1.00);background-color:transparent;}.cl-f4155212{font-family:'Calibri';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(160, 32, 240, 1.00);background-color:transparent;}.cl-f7e228c2{font-family:'Calibri';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-20f05747{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.221;background-color:transparent;}.cl-4a8066f6{width:0.883in;background-color:rgba(47, 46, 78, 1.00);vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-e6335cb9{width:1.707in;background-color:rgba(47, 46, 78, 1.00);vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-a29014dc{width:0.883in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-adde4efb{width:1.707in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-f2b80440{width:0.883in;background-color:transparent;vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-9b428c75{width:1.707in;background-color:transparent;vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-4a8066f6"><p class="cl-20f05747"><span class="cl-10d765b6">Operador</span></p></th><th class="cl-e6335cb9"><p class="cl-20f05747"><span class="cl-10d765b6">Descripción</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f4155212">&lt;</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">Menor que</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f4155212">&gt;</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">Mayor que</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f4155212">&lt;=</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">Menor o igual que</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f4155212">&gt;=</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">Mayor o igual que</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f4155212">==</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">Igual que</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f4155212">!=</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">No igual que</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f4155212">%in%</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">Es parte de</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f4155212">is.na()</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">Es un valor ausente</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f4155212">!is.na()</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">No es un valor ausente</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f4155212">&amp;</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">AND booleano</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f4155212">|</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">OR booleano</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f4155212">xor()</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">OR exclusivo</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f4155212">!</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">NOT</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-a29014dc"><p class="cl-20f05747"><span class="cl-f4155212">any()</span></p></td><td class="cl-adde4efb"><p class="cl-20f05747"><span class="cl-f7e228c2">Cualquier TRUE</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-f2b80440"><p class="cl-20f05747"><span class="cl-f4155212">all()</span></p></td><td class="cl-9b428c75"><p class="cl-20f05747"><span class="cl-f7e228c2">Todos TRUE</span></p></td></tr></tbody></table></div>
 </div>
 </div>
 <p>Cuando usamos múltiples argumentos separados por coma dentro de <code>filter()</code>, estas se combinan con un operador <strong>AND</strong> implícito, es decir, cada expresión debe ser verdadera para que la fila sea incluida en la salida.</p>
@@ -870,10 +887,10 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 4 × 4
   jurisdiccion  anio casos poblacion
   &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;
-1 Buenos Aires  2015  1513  16626374
-2 Buenos Aires  2016   957  16789474
-3 La Pampa      2015    57    343373
-4 La Pampa      2016    67    345361</code></pre>
+1 Buenos Aires  2017  1084  16954200
+2 Buenos Aires  2018   962  17120600
+3 La Pampa      2017    64    347360
+4 La Pampa      2018    69    349370</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Con %in%</span></span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
@@ -882,10 +899,10 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 4 × 4
   jurisdiccion  anio casos poblacion
   &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;
-1 Buenos Aires  2015  1513  16626374
-2 Buenos Aires  2016   957  16789474
-3 La Pampa      2015    57    343373
-4 La Pampa      2016    67    345361</code></pre>
+1 Buenos Aires  2017  1084  16954200
+2 Buenos Aires  2018   962  17120600
+3 La Pampa      2017    64    347360
+4 La Pampa      2018    69    349370</code></pre>
 </div>
 </div>
 <p>En el siguiente ejemplo, filtramos observaciones del año 2016 con más de 200 casos. El uso de <code>&amp;</code> es equivalente al uso de coma:</p>
@@ -893,35 +910,28 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(anio <span class="sc">==</span> <span class="st">"2016"</span> <span class="sc">&amp;</span> casos <span class="sc">&gt;</span> <span class="dv">200</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 4
-  jurisdiccion  anio casos poblacion
-  &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;
-1 Buenos Aires  2016   957  16789474
-2 CABA          2016   427   3050000
-3 Córdoba       2016   368   3607843
-4 Mendoza       2016   254   1909774
-5 Salta         2016   230   1352941
-6 Tucumán       2016   246   1618421</code></pre>
+<pre><code># A tibble: 0 × 4
+# ℹ 4 variables: jurisdiccion &lt;chr&gt;, anio &lt;dbl&gt;, casos &lt;dbl&gt;, poblacion &lt;dbl&gt;</code></pre>
 </div>
 </div>
 <p>Por último, podemos usar <code>xor()</code> para seleccionar observaciones que cumplan <strong>solo una</strong> de las condiciones, pero no ambas. Por ejemplo, el siguiente filtro selecciona registros donde el año sea 2016 ó los casos sean mayores a 200, pero no ambos al mismo tiempo (es decir que no se den ambos en <code>TRUE</code>):</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">xor</span>(anio <span class="sc">==</span> <span class="st">"2016"</span>, casos <span class="sc">&gt;</span> <span class="dv">200</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">xor</span>(anio <span class="sc">==</span> <span class="st">"2018"</span>, casos <span class="sc">&gt;</span> <span class="dv">200</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 25 × 4
    jurisdiccion  anio casos poblacion
    &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;
- 1 Buenos Aires  2015  1513  16626374
- 2 CABA          2015   901   3054237
- 3 Catamarca     2016    51    401575
- 4 Chaco         2016     9   1125000
- 5 Chubut        2016    89    577922
- 6 Córdoba       2015   468   3572519
- 7 Corrientes    2016    99   1076087
- 8 Entre Ríos    2016   109   1329268
- 9 Formosa       2016    60    582524
-10 Jujuy         2016   133    734807
+ 1 Buenos Aires  2017  1084  16954200
+ 2 CABA          2017   548   3046000
+ 3 Catamarca     2018    52    411810
+ 4 Chaco         2018    10   1069500
+ 5 Chubut        2018    98    600380
+ 6 Córdoba       2017   398   3643540
+ 7 Corrientes    2018   107   1097730
+ 8 Entre Ríos    2018   112   1345760
+ 9 Formosa       2018    58    583940
+10 Jujuy         2018   129    750110
 # ℹ 15 more rows</code></pre>
 </div>
 </div>
@@ -934,15 +944,15 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 9 × 4
   jurisdiccion  anio casos poblacion
   &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;
-1 Chubut        2015   110    567010
-2 Corrientes    2015   114   1065421
-3 Entre Ríos    2015   144   1321101
-4 Entre Ríos    2016   109   1329268
-5 Jujuy         2016   133    734807
-6 Neuquén       2015   109    619318
-7 Neuquén       2016   101    627329
-8 Río Negro     2015   112    700000
-9 Río Negro     2016   105    709459</code></pre>
+1 Corrientes    2017   101   1086860
+2 Corrientes    2018   107   1097730
+3 Entre Ríos    2017   118   1337490
+4 Entre Ríos    2018   112   1345760
+5 Jujuy         2017   141    742420
+6 Jujuy         2018   129    750110
+7 Neuquén       2017   104    635440
+8 Río Negro     2017   108    719040
+9 Río Negro     2018   103    728760</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filtrar obsevaciones de San Juan, San Luis y Santa Cruz</span></span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
@@ -951,12 +961,12 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 6 × 4
   jurisdiccion  anio casos poblacion
   &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;
-1 San Juan      2015    96    738462
-2 San Juan      2016    94    746032
-3 San Luis      2015    68    475524
-4 San Luis      2016    76    484076
-5 Santa Cruz    2015    65    320197
-6 Santa Cruz    2016    59    329609</code></pre>
+1 San Juan      2017    95    753680
+2 San Juan      2018    91    761410
+3 San Luis      2017    79    492780
+4 San Luis      2018    82    501640
+5 Santa Cruz    2017    62    339300
+6 Santa Cruz    2018    57    349290</code></pre>
 </div>
 </div>
 <p>La función <code>filter_out()</code> equivale a usar el operador <code>!</code> para negar una condición. Por ejemplo, si quisiéramos excluir todos los datos de la provincia de Mendoza:</p>
@@ -967,22 +977,22 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 46 × 4
    jurisdiccion  anio casos poblacion
    &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;
- 1 Buenos Aires  2015  1513  16626374
- 2 Buenos Aires  2016   957  16789474
- 3 CABA          2015   901   3054237
- 4 CABA          2016   427   3050000
- 5 Catamarca     2015    69    396552
- 6 Catamarca     2016    51    401575
- 7 Chaco         2015    15   1153846
- 8 Chaco         2016     9   1125000
- 9 Chubut        2015   110    567010
-10 Chubut        2016    89    577922
+ 1 Buenos Aires  2017  1084  16954200
+ 2 Buenos Aires  2018   962  17120600
+ 3 CABA          2017   548   3046000
+ 4 CABA          2018   419   3042000
+ 5 Catamarca     2017    56    406660
+ 6 Catamarca     2018    52    411810
+ 7 Chaco         2017    11   1096900
+ 8 Chaco         2018    10   1069500
+ 9 Chubut        2017    92    589040
+10 Chubut        2018    98    600380
 # ℹ 36 more rows</code></pre>
 </div>
 </div>
 </section>
-<section id="función-arrange" class="level2" data-number="6.6">
-<h2 data-number="6.6" class="anchored" data-anchor-id="función-arrange"><span class="header-section-number">6.6</span> Función <code>arrange()</code></h2>
+<section id="función-arrange" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="función-arrange"><span class="header-section-number">6.7</span> Función <code>arrange()</code></h2>
 <p>La función <code>arrange()</code> se utiliza para ordenar las filas de un conjunto de datos de acuerdo a una o varias columnas/variables. Por defecto, el ordenamiento es ascendente alfanumérico.</p>
 <p>Ordenamos la tabla por la variable <code>pob</code> (forma ascendente predeterminada):</p>
 <div class="cell" data-layout-align="center">
@@ -992,16 +1002,16 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 48 × 4
    jurisdiccion      anio casos poblacion
    &lt;chr&gt;            &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;
- 1 Tierra del Fuego  2015    36    152542
- 2 Tierra del Fuego  2016    34    156682
- 3 Santa Cruz        2015    65    320197
- 4 Santa Cruz        2016    59    329609
- 5 La Pampa          2015    57    343373
- 6 La Pampa          2016    67    345361
- 7 La Rioja          2015    41    369369
- 8 La Rioja          2016     6    375000
- 9 Catamarca         2015    69    396552
-10 Catamarca         2016    51    401575
+ 1 Tierra del Fuego  2017    37    160930
+ 2 Tierra del Fuego  2018    33    165300
+ 3 Santa Cruz        2017    62    339300
+ 4 La Pampa          2017    64    347360
+ 5 Santa Cruz        2018    57    349290
+ 6 La Pampa          2018    69    349370
+ 7 La Rioja          2017    14    380720
+ 8 La Rioja          2018    11    386530
+ 9 Catamarca         2017    56    406660
+10 Catamarca         2018    52    411810
 # ℹ 38 more rows</code></pre>
 </div>
 </div>
@@ -1013,16 +1023,16 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 48 × 4
    jurisdiccion  anio casos poblacion
    &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;
- 1 Buenos Aires  2016   957  16789474
- 2 Buenos Aires  2015  1513  16626374
- 3 Córdoba       2016   368   3607843
- 4 Córdoba       2015   468   3572519
- 5 Santa Fe      2016   170   3400000
- 6 Santa Fe      2015   301   3382022
- 7 CABA          2015   901   3054237
- 8 CABA          2016   427   3050000
- 9 Mendoza       2016   254   1909774
-10 Mendoza       2015   316   1880952
+ 1 Buenos Aires  2018   962  17120600
+ 2 Buenos Aires  2017  1084  16954200
+ 3 Córdoba       2018   375   3679590
+ 4 Córdoba       2017   398   3643540
+ 5 Santa Fe      2018   198   3436260
+ 6 Santa Fe      2017   212   3418080
+ 7 CABA          2017   548   3046000
+ 8 CABA          2018   419   3042000
+ 9 Mendoza       2018   261   1968740
+10 Mendoza       2017   276   1939030
 # ℹ 38 more rows</code></pre>
 </div>
 </div>
@@ -1034,16 +1044,16 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 48 × 4
    jurisdiccion  anio casos poblacion
    &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;
- 1 Buenos Aires  2016   957  16789474
- 2 Buenos Aires  2015  1513  16626374
- 3 Córdoba       2016   368   3607843
- 4 Córdoba       2015   468   3572519
- 5 Santa Fe      2016   170   3400000
- 6 Santa Fe      2015   301   3382022
- 7 CABA          2015   901   3054237
- 8 CABA          2016   427   3050000
- 9 Mendoza       2016   254   1909774
-10 Mendoza       2015   316   1880952
+ 1 Buenos Aires  2018   962  17120600
+ 2 Buenos Aires  2017  1084  16954200
+ 3 Córdoba       2018   375   3679590
+ 4 Córdoba       2017   398   3643540
+ 5 Santa Fe      2018   198   3436260
+ 6 Santa Fe      2017   212   3418080
+ 7 CABA          2017   548   3046000
+ 8 CABA          2018   419   3042000
+ 9 Mendoza       2018   261   1968740
+10 Mendoza       2017   276   1939030
 # ℹ 38 more rows</code></pre>
 </div>
 </div>
@@ -1055,22 +1065,22 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 48 × 4
    jurisdiccion  anio casos poblacion
    &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;
- 1 Buenos Aires  2015  1513  16626374
- 2 Buenos Aires  2016   957  16789474
- 3 CABA          2015   901   3054237
- 4 CABA          2016   427   3050000
- 5 Catamarca     2015    69    396552
- 6 Catamarca     2016    51    401575
- 7 Chaco         2015    15   1153846
- 8 Chaco         2016     9   1125000
- 9 Chubut        2015   110    567010
-10 Chubut        2016    89    577922
+ 1 Buenos Aires  2017  1084  16954200
+ 2 Buenos Aires  2018   962  17120600
+ 3 CABA          2017   548   3046000
+ 4 CABA          2018   419   3042000
+ 5 Catamarca     2017    56    406660
+ 6 Catamarca     2018    52    411810
+ 7 Chaco         2017    11   1096900
+ 8 Chaco         2018    10   1069500
+ 9 Chubut        2018    98    600380
+10 Chubut        2017    92    589040
 # ℹ 38 more rows</code></pre>
 </div>
 </div>
 </section>
-<section id="función-mutate" class="level2" data-number="6.7">
-<h2 data-number="6.7" class="anchored" data-anchor-id="función-mutate"><span class="header-section-number">6.7</span> Función <code>mutate()</code></h2>
+<section id="función-mutate" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="función-mutate"><span class="header-section-number">6.8</span> Función <code>mutate()</code></h2>
 <p>Esta función nos permite transformar variables dentro de un conjunto de datos. A menudo tendremos la necesidad de modificar variables existentes o crear nuevas variables a partir de las ya disponibles. La función <code>mutate()</code> nos ofrece una forma clara y eficiente de realizar este tipo de operaciones.</p>
 <p>Por ejemplo, podríamos querer calcular tasas crudas para cada jurisdicción y año, en función del número de casos y de la población total:</p>
 <div class="cell" data-layout-align="center">
@@ -1078,18 +1088,18 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">tasa =</span> casos <span class="sc">/</span> poblacion <span class="sc">*</span> <span class="fl">1e5</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 48 × 5
-   jurisdiccion  anio casos poblacion  tasa
-   &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt; &lt;dbl&gt;
- 1 Buenos Aires  2015  1513  16626374  9.10
- 2 Buenos Aires  2016   957  16789474  5.70
- 3 CABA          2015   901   3054237 29.5 
- 4 CABA          2016   427   3050000 14   
- 5 Catamarca     2015    69    396552 17.4 
- 6 Catamarca     2016    51    401575 12.7 
- 7 Chaco         2015    15   1153846  1.30
- 8 Chaco         2016     9   1125000  0.8 
- 9 Chubut        2015   110    567010 19.4 
-10 Chubut        2016    89    577922 15.4 
+   jurisdiccion  anio casos poblacion   tasa
+   &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;  &lt;dbl&gt;
+ 1 Buenos Aires  2017  1084  16954200  6.39 
+ 2 Buenos Aires  2018   962  17120600  5.62 
+ 3 CABA          2017   548   3046000 18.0  
+ 4 CABA          2018   419   3042000 13.8  
+ 5 Catamarca     2017    56    406660 13.8  
+ 6 Catamarca     2018    52    411810 12.6  
+ 7 Chaco         2017    11   1096900  1.00 
+ 8 Chaco         2018    10   1069500  0.935
+ 9 Chubut        2017    92    589040 15.6  
+10 Chubut        2018    98    600380 16.3  
 # ℹ 38 more rows</code></pre>
 </div>
 </div>
@@ -1105,16 +1115,16 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 48 × 6
    jurisdiccion  anio casos poblacion tasa_cien_mil tasa_diez_mil
    &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;         &lt;dbl&gt;         &lt;dbl&gt;
- 1 Buenos Aires  2015  1513  16626374          9.10         0.910
- 2 Buenos Aires  2016   957  16789474          5.70         0.570
- 3 CABA          2015   901   3054237         29.5          2.95 
- 4 CABA          2016   427   3050000         14            1.4  
- 5 Catamarca     2015    69    396552         17.4          1.74 
- 6 Catamarca     2016    51    401575         12.7          1.27 
- 7 Chaco         2015    15   1153846          1.30         0.130
- 8 Chaco         2016     9   1125000          0.8          0.08 
- 9 Chubut        2015   110    567010         19.4          1.94 
-10 Chubut        2016    89    577922         15.4          1.54 
+ 1 Buenos Aires  2017  1084  16954200         6.39         0.639 
+ 2 Buenos Aires  2018   962  17120600         5.62         0.562 
+ 3 CABA          2017   548   3046000        18.0          1.80  
+ 4 CABA          2018   419   3042000        13.8          1.38  
+ 5 Catamarca     2017    56    406660        13.8          1.38  
+ 6 Catamarca     2018    52    411810        12.6          1.26  
+ 7 Chaco         2017    11   1096900         1.00         0.100 
+ 8 Chaco         2018    10   1069500         0.935        0.0935
+ 9 Chubut        2017    92    589040        15.6          1.56  
+10 Chubut        2018    98    600380        16.3          1.63  
 # ℹ 38 more rows</code></pre>
 </div>
 </div>
@@ -1130,7 +1140,7 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <p>Existen muchas funciones que se pueden utilizar dentro de <code>mutate()</code>. A continuación se presentan algunas útiles:</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div class="tabwid"><style>.cl-d8bad469{}.cl-10d765b6{font-family:'Calibri';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(255, 255, 255, 1.00);background-color:transparent;}.cl-f7e228c2{font-family:'Calibri';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-20f05747{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.221;background-color:transparent;}.cl-c0319cce{width:1.609in;background-color:rgba(47, 46, 78, 1.00);vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-bebf67e4{width:1.755in;background-color:rgba(47, 46, 78, 1.00);vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-d710c05b{width:1.609in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-a72b89e4{width:1.755in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-4c582b01{width:1.755in;background-color:transparent;vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-c75a5fed{width:1.609in;background-color:transparent;vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-505ad772{width:1.755in;background-color:transparent;vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-c0319cce"><p class="cl-20f05747"><span class="cl-10d765b6">Función</span></p></th><th class="cl-bebf67e4"><p class="cl-20f05747"><span class="cl-10d765b6">Descripción</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f7e228c2">+</span></p></td><td rowspan="5" class="cl-a72b89e4"><p class="cl-20f05747"><span class="cl-f7e228c2">Operadores aritméticos</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f7e228c2">-</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f7e228c2">*</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f7e228c2">/</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f7e228c2">^</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f7e228c2">%/% (división entera)</span></p></td><td rowspan="2" class="cl-a72b89e4"><p class="cl-20f05747"><span class="cl-f7e228c2">Aritmética modular</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f7e228c2">%% (resto)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f7e228c2">log()</span></p></td><td rowspan="6" class="cl-a72b89e4"><p class="cl-20f05747"><span class="cl-f7e228c2">Funciones matemáticas</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f7e228c2">log2()</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f7e228c2">log10()</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f7e228c2">exp()</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f7e228c2">sqrt()</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f7e228c2">abs()</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f7e228c2">cumsum()</span></p></td><td rowspan="5" class="cl-4c582b01"><p class="cl-20f05747"><span class="cl-f7e228c2">Valores acumulados</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f7e228c2">cumprod()</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f7e228c2">cummin()</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f7e228c2">cummax()</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-c75a5fed"><p class="cl-20f05747"><span class="cl-f7e228c2">cummean()</span></p></td></tr></tbody></table></div>
+<div class="tabwid"><style>.cl-d8bad469{}.cl-10d765b6{font-family:'Calibri';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(255, 255, 255, 1.00);background-color:transparent;}.cl-f4155212{font-family:'Calibri';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(160, 32, 240, 1.00);background-color:transparent;}.cl-f7e228c2{font-family:'Calibri';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-20f05747{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.221;background-color:transparent;}.cl-c0319cce{width:1.609in;background-color:rgba(47, 46, 78, 1.00);vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-bebf67e4{width:1.755in;background-color:rgba(47, 46, 78, 1.00);vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-d710c05b{width:1.609in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-a72b89e4{width:1.755in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-4c582b01{width:1.755in;background-color:transparent;vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-c75a5fed{width:1.609in;background-color:transparent;vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-505ad772{width:1.755in;background-color:transparent;vertical-align: top;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-c0319cce"><p class="cl-20f05747"><span class="cl-10d765b6">Función</span></p></th><th class="cl-bebf67e4"><p class="cl-20f05747"><span class="cl-10d765b6">Descripción</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f4155212">+</span></p></td><td rowspan="5" class="cl-a72b89e4"><p class="cl-20f05747"><span class="cl-f7e228c2">Operadores aritméticos</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f4155212">-</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f4155212">*</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f4155212">/</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f4155212">^</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f4155212">%/% (división entera)</span></p></td><td rowspan="2" class="cl-a72b89e4"><p class="cl-20f05747"><span class="cl-f7e228c2">Aritmética modular</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f4155212">%% (resto)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f4155212">log()</span></p></td><td rowspan="6" class="cl-a72b89e4"><p class="cl-20f05747"><span class="cl-f7e228c2">Funciones matemáticas</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f4155212">log2()</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f4155212">log10()</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f4155212">exp()</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f4155212">sqrt()</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f4155212">abs()</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f4155212">cumsum()</span></p></td><td rowspan="5" class="cl-4c582b01"><p class="cl-20f05747"><span class="cl-f7e228c2">Valores acumulados</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f4155212">cumprod()</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f4155212">cummin()</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-d710c05b"><p class="cl-20f05747"><span class="cl-f4155212">cummax()</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-c75a5fed"><p class="cl-20f05747"><span class="cl-f4155212">cummean()</span></p></td></tr></tbody></table></div>
 </div>
 </div>
 <p>Adicionalmente, funciones como <code>min_rank()</code> permiten asignar rangos (1º, 2º, etc.). Por defecto, los valores más pequeños reciben rangos más bajos. Si se desea invertir el orden, puede utilizarse <code>desc(x)</code>.</p>
@@ -1141,8 +1151,8 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 </ul>
 <p>Finalmente, si se utiliza en <code>mutate()</code> el mismo nombre de una variable que ya existe en la tabla, dicha variable será sobrescrita (por ejemplo, al cambiarle el tipo de <code>character</code> a <code>factor</code>). Si se desea crear una variable nueva, se debe utilizar un nombre que no esté previamente en el conjunto de datos.</p>
 </section>
-<section id="funciones-group_by-y-summarise" class="level2" data-number="6.8">
-<h2 data-number="6.8" class="anchored" data-anchor-id="funciones-group_by-y-summarise"><span class="header-section-number">6.8</span> Funciones <code>group_by()</code> y <code>summarise()</code></h2>
+<section id="funciones-group_by-y-summarise" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="funciones-group_by-y-summarise"><span class="header-section-number">6.9</span> Funciones <code>group_by()</code> y <code>summarise()</code></h2>
 <p>Estas dos funciones suelen utilizan en conjunto para calcular <strong>resúmenes estadísticos por grupos</strong>. En el caso de <code>summarise()</code> / <code>summarize()</code>, podemos reducir un conjunto de datos a uno o más valores resumen.</p>
 <p>Por ejemplo:</p>
 <div class="cell" data-layout-align="center">
@@ -1155,7 +1165,7 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 1 × 2
   promedio_casos casos_totales
            &lt;dbl&gt;         &lt;dbl&gt;
-1           192.          9211</code></pre>
+1           169.          8127</code></pre>
 </div>
 </div>
 <p>Así, se obtiene una tabla con una sola fila que contiene el promedio y el total de casos en todo el conjunto de datos.</p>
@@ -1172,8 +1182,8 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 2 × 3
    anio promedio_casos casos_totales
   &lt;dbl&gt;          &lt;dbl&gt;         &lt;dbl&gt;
-1  2015           224.          5369
-2  2016           160.          3842</code></pre>
+1  2017           177.          4239
+2  2018           162           3888</code></pre>
 </div>
 </div>
 <p>El resultado es una tabla con una fila por cada año, mostrando los valores correspondientes a cada grupo.</p>
@@ -1187,18 +1197,18 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 48 × 3
 # Groups:   jurisdiccion [24]
-   jurisdiccion  anio  tasa
-   &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;
- 1 Buenos Aires  2015  9.10
- 2 Buenos Aires  2016  5.70
- 3 CABA          2015 29.5 
- 4 CABA          2016 14   
- 5 Catamarca     2015 17.4 
- 6 Catamarca     2016 12.7 
- 7 Chaco         2015  1.30
- 8 Chaco         2016  0.8 
- 9 Chubut        2015 19.4 
-10 Chubut        2016 15.4 
+   jurisdiccion  anio   tasa
+   &lt;chr&gt;        &lt;dbl&gt;  &lt;dbl&gt;
+ 1 Buenos Aires  2017  6.39 
+ 2 Buenos Aires  2018  5.62 
+ 3 CABA          2017 18.0  
+ 4 CABA          2018 13.8  
+ 5 Catamarca     2017 13.8  
+ 6 Catamarca     2018 12.6  
+ 7 Chaco         2017  1.00 
+ 8 Chaco         2018  0.935
+ 9 Chubut        2017 15.6  
+10 Chubut        2018 16.3  
 # ℹ 38 more rows</code></pre>
 </div>
 </div>
@@ -1213,18 +1223,18 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <span id="cb65-7"><a href="#cb65-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 48 × 3
-   jurisdiccion  anio  tasa
-   &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;
- 1 Buenos Aires  2015  9.10
- 2 Buenos Aires  2016  5.70
- 3 CABA          2015 29.5 
- 4 CABA          2016 14   
- 5 Catamarca     2015 17.4 
- 6 Catamarca     2016 12.7 
- 7 Chaco         2015  1.30
- 8 Chaco         2016  0.8 
- 9 Chubut        2015 19.4 
-10 Chubut        2016 15.4 
+   jurisdiccion  anio   tasa
+   &lt;chr&gt;        &lt;dbl&gt;  &lt;dbl&gt;
+ 1 Buenos Aires  2017  6.39 
+ 2 Buenos Aires  2018  5.62 
+ 3 CABA          2017 18.0  
+ 4 CABA          2018 13.8  
+ 5 Catamarca     2017 13.8  
+ 6 Catamarca     2018 12.6  
+ 7 Chaco         2017  1.00 
+ 8 Chaco         2018  0.935
+ 9 Chubut        2017 15.6  
+10 Chubut        2018 16.3  
 # ℹ 38 more rows</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Descartar grupos dentro de summarise()</span></span>
@@ -1236,18 +1246,18 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <span id="cb67-7"><a href="#cb67-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 48 × 3
-   jurisdiccion  anio  tasa
-   &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;
- 1 Buenos Aires  2015  9.10
- 2 Buenos Aires  2016  5.70
- 3 CABA          2015 29.5 
- 4 CABA          2016 14   
- 5 Catamarca     2015 17.4 
- 6 Catamarca     2016 12.7 
- 7 Chaco         2015  1.30
- 8 Chaco         2016  0.8 
- 9 Chubut        2015 19.4 
-10 Chubut        2016 15.4 
+   jurisdiccion  anio   tasa
+   &lt;chr&gt;        &lt;dbl&gt;  &lt;dbl&gt;
+ 1 Buenos Aires  2017  6.39 
+ 2 Buenos Aires  2018  5.62 
+ 3 CABA          2017 18.0  
+ 4 CABA          2018 13.8  
+ 5 Catamarca     2017 13.8  
+ 6 Catamarca     2018 12.6  
+ 7 Chaco         2017  1.00 
+ 8 Chaco         2018  0.935
+ 9 Chubut        2017 15.6  
+10 Chubut        2018 16.3  
 # ℹ 38 more rows</code></pre>
 </div>
 </div>
@@ -1274,23 +1284,19 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <span id="cb69-4"><a href="#cb69-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(tasa <span class="sc">&gt;</span> <span class="dv">20</span>) <span class="sc">|&gt;</span> <span class="co"># filtramos</span></span>
 <span id="cb69-5"><a href="#cb69-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(tasa)) <span class="co"># ordenamos</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5 × 3
-# Groups:   anio [2]
+<pre><code># A tibble: 1 × 3
+# Groups:   anio [1]
    anio jurisdiccion      tasa
   &lt;dbl&gt; &lt;chr&gt;            &lt;dbl&gt;
-1  2015 CABA              29.5
-2  2015 Tierra del Fuego  23.6
-3  2015 Jujuy             22.0
-4  2016 Tierra del Fuego  21.7
-5  2015 Santa Cruz        20.3</code></pre>
+1  2017 Tierra del Fuego  23.0</code></pre>
 </div>
 </div>
 <p>Una buena práctica para construir este tipo de código es escribir cada paso de la operación <strong>en una línea separada</strong>. Esto no solo mejora la legibilidad, sino que facilita la identificación de errores o la modificación de pasos específicos.</p>
 <p>Este ejemplo muestra claramente el poder y la claridad que se logran al combinar funciones como <code>group_by()</code>, <code>summarise()</code>, <code>filter()</code> y <code>arrange()</code> en una misma operación fluida y coherente.</p>
 </section>
 </section>
-<section id="función-count" class="level2" data-number="6.9">
-<h2 data-number="6.9" class="anchored" data-anchor-id="función-count"><span class="header-section-number">6.9</span> Función <code>count()</code></h2>
+<section id="función-count" class="level2" data-number="6.10">
+<h2 data-number="6.10" class="anchored" data-anchor-id="función-count"><span class="header-section-number">6.10</span> Función <code>count()</code></h2>
 <p>Esta función permite contar rápidamente los valores únicos de una o más variables en un conjunto de datos. Es especialmente útil para crear tablas de frecuencias absolutas, que posteriormente pueden ser usadas para calcular frecuencias relativas.</p>
 <p>Tiene un par de argumentos opcionales:</p>
 <ul>
@@ -1327,16 +1333,16 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 24 × 2
    jurisdiccion     n
    &lt;chr&gt;        &lt;dbl&gt;
- 1 Buenos Aires  2470
- 2 CABA          1328
- 3 Catamarca      120
- 4 Chaco           24
- 5 Chubut         199
- 6 Corrientes     213
- 7 Córdoba        836
- 8 Entre Ríos     253
- 9 Formosa        124
-10 Jujuy          293
+ 1 Buenos Aires  2046
+ 2 CABA           967
+ 3 Catamarca      108
+ 4 Chaco           21
+ 5 Chubut         190
+ 6 Corrientes     208
+ 7 Córdoba        773
+ 8 Entre Ríos     230
+ 9 Formosa        121
+10 Jujuy          270
 # ℹ 14 more rows</code></pre>
 </div>
 </div>
@@ -1352,22 +1358,22 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 24 × 2
    jurisdiccion     n
    &lt;chr&gt;        &lt;dbl&gt;
- 1 Buenos Aires  2470
- 2 CABA          1328
- 3 Catamarca      120
- 4 Chaco           24
- 5 Chubut         199
- 6 Corrientes     213
- 7 Córdoba        836
- 8 Entre Ríos     253
- 9 Formosa        124
-10 Jujuy          293
+ 1 Buenos Aires  2046
+ 2 CABA           967
+ 3 Catamarca      108
+ 4 Chaco           21
+ 5 Chubut         190
+ 6 Corrientes     208
+ 7 Córdoba        773
+ 8 Entre Ríos     230
+ 9 Formosa        121
+10 Jujuy          270
 # ℹ 14 more rows</code></pre>
 </div>
 </div>
 </section>
-<section id="función-across" class="level2" data-number="6.10">
-<h2 data-number="6.10" class="anchored" data-anchor-id="función-across"><span class="header-section-number">6.10</span> Función <code>across()</code></h2>
+<section id="función-across" class="level2" data-number="6.11">
+<h2 data-number="6.11" class="anchored" data-anchor-id="función-across"><span class="header-section-number">6.11</span> Función <code>across()</code></h2>
 <p>Permite aplicar una misma función a varias columnas dentro de <code>mutate()</code> o <code>summarise()</code>. Por ejemplo, queremos obtener el total de casos y habitantes:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
@@ -1379,7 +1385,7 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 1 × 2
   casos poblacion
   &lt;dbl&gt;     &lt;dbl&gt;
-1  9211  86576738</code></pre>
+1  8127  88189240</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mismo resultado usando across()</span></span>
 <span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
@@ -1391,7 +1397,7 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 1 × 2
   casos poblacion
   &lt;dbl&gt;     &lt;dbl&gt;
-1  9211  86576738</code></pre>
+1  8127  88189240</code></pre>
 </div>
 </div>
 <p>Si quisiéramos convertir año y jurisdicción a factores:</p>
@@ -1405,16 +1411,16 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 48 × 4
    jurisdiccion anio  casos poblacion
    &lt;fct&gt;        &lt;fct&gt; &lt;dbl&gt;     &lt;dbl&gt;
- 1 Buenos Aires 2015   1513  16626374
- 2 Buenos Aires 2016    957  16789474
- 3 CABA         2015    901   3054237
- 4 CABA         2016    427   3050000
- 5 Catamarca    2015     69    396552
- 6 Catamarca    2016     51    401575
- 7 Chaco        2015     15   1153846
- 8 Chaco        2016      9   1125000
- 9 Chubut       2015    110    567010
-10 Chubut       2016     89    577922
+ 1 Buenos Aires 2017   1084  16954200
+ 2 Buenos Aires 2018    962  17120600
+ 3 CABA         2017    548   3046000
+ 4 CABA         2018    419   3042000
+ 5 Catamarca    2017     56    406660
+ 6 Catamarca    2018     52    411810
+ 7 Chaco        2017     11   1096900
+ 8 Chaco        2018     10   1069500
+ 9 Chubut       2017     92    589040
+10 Chubut       2018     98    600380
 # ℹ 38 more rows</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mismo resultado usando across()</span></span>
@@ -1427,17 +1433,321 @@ $ poblacion    &lt;dbl&gt; 16626374, 16789474, 3054237, 3050000, 396552, 401575,
 <pre><code># A tibble: 48 × 4
    jurisdiccion anio  casos poblacion
    &lt;fct&gt;        &lt;fct&gt; &lt;dbl&gt;     &lt;dbl&gt;
- 1 Buenos Aires 2015   1513  16626374
- 2 Buenos Aires 2016    957  16789474
- 3 CABA         2015    901   3054237
- 4 CABA         2016    427   3050000
- 5 Catamarca    2015     69    396552
- 6 Catamarca    2016     51    401575
- 7 Chaco        2015     15   1153846
- 8 Chaco        2016      9   1125000
- 9 Chubut       2015    110    567010
-10 Chubut       2016     89    577922
+ 1 Buenos Aires 2017   1084  16954200
+ 2 Buenos Aires 2018    962  17120600
+ 3 CABA         2017    548   3046000
+ 4 CABA         2018    419   3042000
+ 5 Catamarca    2017     56    406660
+ 6 Catamarca    2018     52    411810
+ 7 Chaco        2017     11   1096900
+ 8 Chaco        2018     10   1069500
+ 9 Chubut       2017     92    589040
+10 Chubut       2018     98    600380
 # ℹ 38 more rows</code></pre>
+</div>
+</div>
+<div class="callout callout-style-simple callout-warning">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<div class="cell" data-layout-align="center">
+<div id="lst-dplyr" class="r cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-dplyr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Ejemplo&nbsp;6.1: Descargar script ejemplo completo dplyr
+</figcaption>
+<div aria-describedby="lst-dplyr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cargar paquetes --------------------------------------------------------</span></span>
+<span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb85-3"><a href="#cb85-3" aria-hidden="true" tabindex="-1"></a><span class="co"># library(dplyr) # No es necesario si ya cargamos tidyverse</span></span>
+<span id="cb85-4"><a href="#cb85-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-5"><a href="#cb85-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Crear datos de ejemplo -------------------------------------------------</span></span>
+<span id="cb85-6"><a href="#cb85-6" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
+<span id="cb85-7"><a href="#cb85-7" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>jurisdiccion         , <span class="sc">~</span>anio , <span class="sc">~</span>casos , <span class="sc">~</span>poblacion ,</span>
+<span id="cb85-8"><a href="#cb85-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Buenos Aires"</span>        ,  <span class="dv">2015</span> ,   <span class="dv">1513</span> ,   <span class="dv">16626374</span> ,</span>
+<span id="cb85-9"><a href="#cb85-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Buenos Aires"</span>        ,  <span class="dv">2016</span> ,    <span class="dv">957</span> ,   <span class="dv">16789474</span> ,</span>
+<span id="cb85-10"><a href="#cb85-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"CABA"</span>                ,  <span class="dv">2015</span> ,    <span class="dv">901</span> ,    <span class="dv">3054237</span> ,</span>
+<span id="cb85-11"><a href="#cb85-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"CABA"</span>                ,  <span class="dv">2016</span> ,    <span class="dv">427</span> ,    <span class="dv">3050000</span> ,</span>
+<span id="cb85-12"><a href="#cb85-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Catamarca"</span>           ,  <span class="dv">2015</span> ,     <span class="dv">69</span> ,     <span class="dv">396552</span> ,</span>
+<span id="cb85-13"><a href="#cb85-13" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Catamarca"</span>           ,  <span class="dv">2016</span> ,     <span class="dv">51</span> ,     <span class="dv">401575</span> ,</span>
+<span id="cb85-14"><a href="#cb85-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Chaco"</span>               ,  <span class="dv">2015</span> ,     <span class="dv">15</span> ,    <span class="dv">1153846</span> ,</span>
+<span id="cb85-15"><a href="#cb85-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Chaco"</span>               ,  <span class="dv">2016</span> ,      <span class="dv">9</span> ,    <span class="dv">1125000</span> ,</span>
+<span id="cb85-16"><a href="#cb85-16" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Chubut"</span>              ,  <span class="dv">2015</span> ,    <span class="dv">110</span> ,     <span class="dv">567010</span> ,</span>
+<span id="cb85-17"><a href="#cb85-17" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Chubut"</span>              ,  <span class="dv">2016</span> ,     <span class="dv">89</span> ,     <span class="dv">577922</span> ,</span>
+<span id="cb85-18"><a href="#cb85-18" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Córdoba"</span>             ,  <span class="dv">2015</span> ,    <span class="dv">468</span> ,    <span class="dv">3572519</span> ,</span>
+<span id="cb85-19"><a href="#cb85-19" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Córdoba"</span>             ,  <span class="dv">2016</span> ,    <span class="dv">368</span> ,    <span class="dv">3607843</span> ,</span>
+<span id="cb85-20"><a href="#cb85-20" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Corrientes"</span>          ,  <span class="dv">2015</span> ,    <span class="dv">114</span> ,    <span class="dv">1065421</span> ,</span>
+<span id="cb85-21"><a href="#cb85-21" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Corrientes"</span>          ,  <span class="dv">2016</span> ,     <span class="dv">99</span> ,    <span class="dv">1076087</span> ,</span>
+<span id="cb85-22"><a href="#cb85-22" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Entre Ríos"</span>          ,  <span class="dv">2015</span> ,    <span class="dv">144</span> ,    <span class="dv">1321101</span> ,</span>
+<span id="cb85-23"><a href="#cb85-23" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Entre Ríos"</span>          ,  <span class="dv">2016</span> ,    <span class="dv">109</span> ,    <span class="dv">1329268</span> ,</span>
+<span id="cb85-24"><a href="#cb85-24" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Formosa"</span>             ,  <span class="dv">2015</span> ,     <span class="dv">64</span> ,     <span class="dv">581818</span> ,</span>
+<span id="cb85-25"><a href="#cb85-25" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Formosa"</span>             ,  <span class="dv">2016</span> ,     <span class="dv">60</span> ,     <span class="dv">582524</span> ,</span>
+<span id="cb85-26"><a href="#cb85-26" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Jujuy"</span>               ,  <span class="dv">2015</span> ,    <span class="dv">160</span> ,     <span class="dv">727273</span> ,</span>
+<span id="cb85-27"><a href="#cb85-27" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Jujuy"</span>               ,  <span class="dv">2016</span> ,    <span class="dv">133</span> ,     <span class="dv">734807</span> ,</span>
+<span id="cb85-28"><a href="#cb85-28" aria-hidden="true" tabindex="-1"></a>  <span class="st">"La Pampa"</span>            ,  <span class="dv">2015</span> ,     <span class="dv">57</span> ,     <span class="dv">343373</span> ,</span>
+<span id="cb85-29"><a href="#cb85-29" aria-hidden="true" tabindex="-1"></a>  <span class="st">"La Pampa"</span>            ,  <span class="dv">2016</span> ,     <span class="dv">67</span> ,     <span class="dv">345361</span> ,</span>
+<span id="cb85-30"><a href="#cb85-30" aria-hidden="true" tabindex="-1"></a>  <span class="st">"La Rioja"</span>            ,  <span class="dv">2015</span> ,     <span class="dv">41</span> ,     <span class="dv">369369</span> ,</span>
+<span id="cb85-31"><a href="#cb85-31" aria-hidden="true" tabindex="-1"></a>  <span class="st">"La Rioja"</span>            ,  <span class="dv">2016</span> ,      <span class="dv">6</span> ,     <span class="dv">375000</span> ,</span>
+<span id="cb85-32"><a href="#cb85-32" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Mendoza"</span>             ,  <span class="dv">2015</span> ,    <span class="dv">316</span> ,    <span class="dv">1880952</span> ,</span>
+<span id="cb85-33"><a href="#cb85-33" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Mendoza"</span>             ,  <span class="dv">2016</span> ,    <span class="dv">254</span> ,    <span class="dv">1909774</span> ,</span>
+<span id="cb85-34"><a href="#cb85-34" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Misiones"</span>            ,  <span class="dv">2015</span> ,     <span class="dv">26</span> ,    <span class="dv">1181818</span> ,</span>
+<span id="cb85-35"><a href="#cb85-35" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Misiones"</span>            ,  <span class="dv">2016</span> ,     <span class="dv">63</span> ,    <span class="dv">1211538</span> ,</span>
+<span id="cb85-36"><a href="#cb85-36" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Neuquén"</span>             ,  <span class="dv">2015</span> ,    <span class="dv">109</span> ,     <span class="dv">619318</span> ,</span>
+<span id="cb85-37"><a href="#cb85-37" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Neuquén"</span>             ,  <span class="dv">2016</span> ,    <span class="dv">101</span> ,     <span class="dv">627329</span> ,</span>
+<span id="cb85-38"><a href="#cb85-38" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Río Negro"</span>           ,  <span class="dv">2015</span> ,    <span class="dv">112</span> ,     <span class="dv">700000</span> ,</span>
+<span id="cb85-39"><a href="#cb85-39" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Río Negro"</span>           ,  <span class="dv">2016</span> ,    <span class="dv">105</span> ,     <span class="dv">709459</span> ,</span>
+<span id="cb85-40"><a href="#cb85-40" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Salta"</span>               ,  <span class="dv">2015</span> ,    <span class="dv">243</span> ,    <span class="dv">1335165</span> ,</span>
+<span id="cb85-41"><a href="#cb85-41" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Salta"</span>               ,  <span class="dv">2016</span> ,    <span class="dv">230</span> ,    <span class="dv">1352941</span> ,</span>
+<span id="cb85-42"><a href="#cb85-42" aria-hidden="true" tabindex="-1"></a>  <span class="st">"San Juan"</span>            ,  <span class="dv">2015</span> ,     <span class="dv">96</span> ,     <span class="dv">738462</span> ,</span>
+<span id="cb85-43"><a href="#cb85-43" aria-hidden="true" tabindex="-1"></a>  <span class="st">"San Juan"</span>            ,  <span class="dv">2016</span> ,     <span class="dv">94</span> ,     <span class="dv">746032</span> ,</span>
+<span id="cb85-44"><a href="#cb85-44" aria-hidden="true" tabindex="-1"></a>  <span class="st">"San Luis"</span>            ,  <span class="dv">2015</span> ,     <span class="dv">68</span> ,     <span class="dv">475524</span> ,</span>
+<span id="cb85-45"><a href="#cb85-45" aria-hidden="true" tabindex="-1"></a>  <span class="st">"San Luis"</span>            ,  <span class="dv">2016</span> ,     <span class="dv">76</span> ,     <span class="dv">484076</span> ,</span>
+<span id="cb85-46"><a href="#cb85-46" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Santa Cruz"</span>          ,  <span class="dv">2015</span> ,     <span class="dv">65</span> ,     <span class="dv">320197</span> ,</span>
+<span id="cb85-47"><a href="#cb85-47" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Santa Cruz"</span>          ,  <span class="dv">2016</span> ,     <span class="dv">59</span> ,     <span class="dv">329609</span> ,</span>
+<span id="cb85-48"><a href="#cb85-48" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Santa Fe"</span>            ,  <span class="dv">2015</span> ,    <span class="dv">301</span> ,    <span class="dv">3382022</span> ,</span>
+<span id="cb85-49"><a href="#cb85-49" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Santa Fe"</span>            ,  <span class="dv">2016</span> ,    <span class="dv">170</span> ,    <span class="dv">3400000</span> ,</span>
+<span id="cb85-50"><a href="#cb85-50" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Santiago del Estero"</span> ,  <span class="dv">2015</span> ,     <span class="dv">83</span> ,     <span class="dv">932584</span> ,</span>
+<span id="cb85-51"><a href="#cb85-51" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Santiago del Estero"</span> ,  <span class="dv">2016</span> ,     <span class="dv">35</span> ,     <span class="dv">945946</span> ,</span>
+<span id="cb85-52"><a href="#cb85-52" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Tierra del Fuego"</span>    ,  <span class="dv">2015</span> ,     <span class="dv">36</span> ,     <span class="dv">152542</span> ,</span>
+<span id="cb85-53"><a href="#cb85-53" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Tierra del Fuego"</span>    ,  <span class="dv">2016</span> ,     <span class="dv">34</span> ,     <span class="dv">156682</span> ,</span>
+<span id="cb85-54"><a href="#cb85-54" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Tucumán"</span>             ,  <span class="dv">2015</span> ,    <span class="dv">258</span> ,    <span class="dv">1592593</span> ,</span>
+<span id="cb85-55"><a href="#cb85-55" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Tucumán"</span>             ,  <span class="dv">2016</span> ,    <span class="dv">246</span> ,    <span class="dv">1618421</span></span>
+<span id="cb85-56"><a href="#cb85-56" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb85-57"><a href="#cb85-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-58"><a href="#cb85-58" aria-hidden="true" tabindex="-1"></a><span class="co"># Dplyr -------------------------------------------------</span></span>
+<span id="cb85-59"><a href="#cb85-59" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Explorar datos -----</span></span>
+<span id="cb85-60"><a href="#cb85-60" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(datos_vih)</span>
+<span id="cb85-61"><a href="#cb85-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-62"><a href="#cb85-62" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- select() y relocate() ----</span></span>
+<span id="cb85-63"><a href="#cb85-63" aria-hidden="true" tabindex="-1"></a><span class="co"># Seleccionar todas las columnas excepto población</span></span>
+<span id="cb85-64"><a href="#cb85-64" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-65"><a href="#cb85-65" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>poblacion)</span>
+<span id="cb85-66"><a href="#cb85-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-67"><a href="#cb85-67" aria-hidden="true" tabindex="-1"></a><span class="co"># Seleccionar un rango de columnas</span></span>
+<span id="cb85-68"><a href="#cb85-68" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-69"><a href="#cb85-69" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(jurisdiccion<span class="sc">:</span>casos)</span>
+<span id="cb85-70"><a href="#cb85-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-71"><a href="#cb85-71" aria-hidden="true" tabindex="-1"></a><span class="co"># Seleccionar variables por nombre</span></span>
+<span id="cb85-72"><a href="#cb85-72" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-73"><a href="#cb85-73" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(jurisdiccion, casos)</span>
+<span id="cb85-74"><a href="#cb85-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-75"><a href="#cb85-75" aria-hidden="true" tabindex="-1"></a><span class="co"># Seleccionar variables por posición</span></span>
+<span id="cb85-76"><a href="#cb85-76" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-77"><a href="#cb85-77" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="dv">1</span>, <span class="dv">3</span>)</span>
+<span id="cb85-78"><a href="#cb85-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-79"><a href="#cb85-79" aria-hidden="true" tabindex="-1"></a><span class="co"># Mover de la variable año al principio de la base</span></span>
+<span id="cb85-80"><a href="#cb85-80" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-81"><a href="#cb85-81" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="st">"anio"</span>, <span class="fu">everything</span>())</span>
+<span id="cb85-82"><a href="#cb85-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-83"><a href="#cb85-83" aria-hidden="true" tabindex="-1"></a><span class="co"># Otras formas de mover año al principio</span></span>
+<span id="cb85-84"><a href="#cb85-84" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-85"><a href="#cb85-85" aria-hidden="true" tabindex="-1"></a>  <span class="fu">relocate</span>(anio, <span class="fu">everything</span>())</span>
+<span id="cb85-86"><a href="#cb85-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-87"><a href="#cb85-87" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-88"><a href="#cb85-88" aria-hidden="true" tabindex="-1"></a>  <span class="fu">relocate</span>(anio, <span class="at">.before =</span> jurisdiccion)</span>
+<span id="cb85-89"><a href="#cb85-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-90"><a href="#cb85-90" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-91"><a href="#cb85-91" aria-hidden="true" tabindex="-1"></a>  <span class="fu">relocate</span>(anio, <span class="at">.before =</span> <span class="dv">1</span>)</span>
+<span id="cb85-92"><a href="#cb85-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-93"><a href="#cb85-93" aria-hidden="true" tabindex="-1"></a><span class="co"># Cambiar de nombre y mover al inicio</span></span>
+<span id="cb85-94"><a href="#cb85-94" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-95"><a href="#cb85-95" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(año <span class="ot">=</span> anio, <span class="fu">everything</span>())</span>
+<span id="cb85-96"><a href="#cb85-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-97"><a href="#cb85-97" aria-hidden="true" tabindex="-1"></a><span class="co"># Ídem con relocate()</span></span>
+<span id="cb85-98"><a href="#cb85-98" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-99"><a href="#cb85-99" aria-hidden="true" tabindex="-1"></a>  <span class="fu">relocate</span>(año <span class="ot">=</span> anio, <span class="fu">everything</span>())</span>
+<span id="cb85-100"><a href="#cb85-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-101"><a href="#cb85-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-102"><a href="#cb85-102" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- rename () ----</span></span>
+<span id="cb85-103"><a href="#cb85-103" aria-hidden="true" tabindex="-1"></a><span class="co"># Renombrar una columna</span></span>
+<span id="cb85-104"><a href="#cb85-104" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-105"><a href="#cb85-105" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="st">"población"</span> <span class="ot">=</span> poblacion)</span>
+<span id="cb85-106"><a href="#cb85-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-107"><a href="#cb85-107" aria-hidden="true" tabindex="-1"></a><span class="co"># Aplicar una función para renombrar columnas</span></span>
+<span id="cb85-108"><a href="#cb85-108" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-109"><a href="#cb85-109" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename_with</span>(</span>
+<span id="cb85-110"><a href="#cb85-110" aria-hidden="true" tabindex="-1"></a>    <span class="at">.cols =</span> <span class="fu">c</span>(casos, poblacion), <span class="co"># Columnas a renombrar</span></span>
+<span id="cb85-111"><a href="#cb85-111" aria-hidden="true" tabindex="-1"></a>    <span class="at">.fn =</span> <span class="sc">~</span> <span class="fu">paste0</span>(<span class="st">"n_"</span>, .x) <span class="co"># Función o vector para renombrar columnas</span></span>
+<span id="cb85-112"><a href="#cb85-112" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb85-113"><a href="#cb85-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-114"><a href="#cb85-114" aria-hidden="true" tabindex="-1"></a><span class="co"># --- filter() y filter_out() ----</span></span>
+<span id="cb85-115"><a href="#cb85-115" aria-hidden="true" tabindex="-1"></a><span class="co"># Filtrar filas</span></span>
+<span id="cb85-116"><a href="#cb85-116" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-117"><a href="#cb85-117" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(jurisdiccion <span class="sc">==</span> <span class="st">"Tucumán"</span>)</span>
+<span id="cb85-118"><a href="#cb85-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-119"><a href="#cb85-119" aria-hidden="true" tabindex="-1"></a><span class="co"># Filtrar por dos condiciones</span></span>
+<span id="cb85-120"><a href="#cb85-120" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-121"><a href="#cb85-121" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(casos <span class="sc">&gt;</span> <span class="dv">100</span>, poblacion <span class="sc">&lt;</span> <span class="fl">1e5</span>)</span>
+<span id="cb85-122"><a href="#cb85-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-123"><a href="#cb85-123" aria-hidden="true" tabindex="-1"></a><span class="co"># Con OR</span></span>
+<span id="cb85-124"><a href="#cb85-124" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-125"><a href="#cb85-125" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(jurisdiccion <span class="sc">==</span> <span class="st">"Buenos Aires"</span> <span class="sc">|</span> jurisdiccion <span class="sc">==</span> <span class="st">"La Pampa"</span>)</span>
+<span id="cb85-126"><a href="#cb85-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-127"><a href="#cb85-127" aria-hidden="true" tabindex="-1"></a><span class="co"># Con %in%</span></span>
+<span id="cb85-128"><a href="#cb85-128" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-129"><a href="#cb85-129" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(jurisdiccion <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Buenos Aires"</span>, <span class="st">"La Pampa"</span>))</span>
+<span id="cb85-130"><a href="#cb85-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-131"><a href="#cb85-131" aria-hidden="true" tabindex="-1"></a><span class="co"># Con AND</span></span>
+<span id="cb85-132"><a href="#cb85-132" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-133"><a href="#cb85-133" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(anio <span class="sc">==</span> <span class="st">"2016"</span> <span class="sc">&amp;</span> casos <span class="sc">&gt;</span> <span class="dv">200</span>)</span>
+<span id="cb85-134"><a href="#cb85-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-135"><a href="#cb85-135" aria-hidden="true" tabindex="-1"></a><span class="co"># Con XOR</span></span>
+<span id="cb85-136"><a href="#cb85-136" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-137"><a href="#cb85-137" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">xor</span>(anio <span class="sc">==</span> <span class="st">"2016"</span>, casos <span class="sc">&gt;</span> <span class="dv">200</span>))</span>
+<span id="cb85-138"><a href="#cb85-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-139"><a href="#cb85-139" aria-hidden="true" tabindex="-1"></a><span class="co"># Filtrar filas con entre 100 y 150 casos</span></span>
+<span id="cb85-140"><a href="#cb85-140" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-141"><a href="#cb85-141" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">between</span>(casos, <span class="dv">100</span>, <span class="dv">150</span>))</span>
+<span id="cb85-142"><a href="#cb85-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-143"><a href="#cb85-143" aria-hidden="true" tabindex="-1"></a><span class="co"># Filtrar obsevaciones de San Juan, San Luis y Santa Cruz</span></span>
+<span id="cb85-144"><a href="#cb85-144" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-145"><a href="#cb85-145" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">between</span>(jurisdiccion, <span class="st">"San Juan"</span>, <span class="st">"Santa Cruz"</span>))</span>
+<span id="cb85-146"><a href="#cb85-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-147"><a href="#cb85-147" aria-hidden="true" tabindex="-1"></a><span class="co"># Excluir filas</span></span>
+<span id="cb85-148"><a href="#cb85-148" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-149"><a href="#cb85-149" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter_out</span>(jurisdiccion <span class="sc">==</span> <span class="st">"Mendoza"</span>)</span>
+<span id="cb85-150"><a href="#cb85-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-151"><a href="#cb85-151" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- arrange() ----</span></span>
+<span id="cb85-152"><a href="#cb85-152" aria-hidden="true" tabindex="-1"></a><span class="co"># Ordenar filas</span></span>
+<span id="cb85-153"><a href="#cb85-153" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-154"><a href="#cb85-154" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(poblacion)</span>
+<span id="cb85-155"><a href="#cb85-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-156"><a href="#cb85-156" aria-hidden="true" tabindex="-1"></a><span class="co"># Orden descendente</span></span>
+<span id="cb85-157"><a href="#cb85-157" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-158"><a href="#cb85-158" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(poblacion))</span>
+<span id="cb85-159"><a href="#cb85-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-160"><a href="#cb85-160" aria-hidden="true" tabindex="-1"></a><span class="co"># Otra forma</span></span>
+<span id="cb85-161"><a href="#cb85-161" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-162"><a href="#cb85-162" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="sc">-</span>poblacion)</span>
+<span id="cb85-163"><a href="#cb85-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-164"><a href="#cb85-164" aria-hidden="true" tabindex="-1"></a><span class="co"># Ordenar por dos variables</span></span>
+<span id="cb85-165"><a href="#cb85-165" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-166"><a href="#cb85-166" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(jurisdiccion, <span class="fu">desc</span>(casos))</span>
+<span id="cb85-167"><a href="#cb85-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-168"><a href="#cb85-168" aria-hidden="true" tabindex="-1"></a><span class="co"># --- mutate() ----</span></span>
+<span id="cb85-169"><a href="#cb85-169" aria-hidden="true" tabindex="-1"></a><span class="co"># Crear nueva variable</span></span>
+<span id="cb85-170"><a href="#cb85-170" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-171"><a href="#cb85-171" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">tasa =</span> casos <span class="sc">/</span> poblacion <span class="sc">*</span> <span class="fl">1e5</span>)</span>
+<span id="cb85-172"><a href="#cb85-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-173"><a href="#cb85-173" aria-hidden="true" tabindex="-1"></a><span class="co"># Crear múltiples variables</span></span>
+<span id="cb85-174"><a href="#cb85-174" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-175"><a href="#cb85-175" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb85-176"><a href="#cb85-176" aria-hidden="true" tabindex="-1"></a>    <span class="at">tasa_cien_mil =</span> casos <span class="sc">/</span> poblacion <span class="sc">*</span> <span class="dv">100000</span>,</span>
+<span id="cb85-177"><a href="#cb85-177" aria-hidden="true" tabindex="-1"></a>    <span class="at">tasa_diez_mil =</span> casos <span class="sc">/</span> poblacion <span class="sc">*</span> <span class="dv">10000</span></span>
+<span id="cb85-178"><a href="#cb85-178" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb85-179"><a href="#cb85-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-180"><a href="#cb85-180" aria-hidden="true" tabindex="-1"></a><span class="co"># Añadir nuevas variables al dataset</span></span>
+<span id="cb85-181"><a href="#cb85-181" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="ot">&lt;-</span> datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-182"><a href="#cb85-182" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb85-183"><a href="#cb85-183" aria-hidden="true" tabindex="-1"></a>    <span class="at">tasa_cien_mil =</span> casos <span class="sc">/</span> poblacion <span class="sc">*</span> <span class="dv">100000</span>,</span>
+<span id="cb85-184"><a href="#cb85-184" aria-hidden="true" tabindex="-1"></a>    <span class="at">tasa_diez_mil =</span> casos <span class="sc">/</span> poblacion <span class="sc">*</span> <span class="dv">10000</span></span>
+<span id="cb85-185"><a href="#cb85-185" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb85-186"><a href="#cb85-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-187"><a href="#cb85-187" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- group_by(), summarise() y count() ----</span></span>
+<span id="cb85-188"><a href="#cb85-188" aria-hidden="true" tabindex="-1"></a><span class="co"># Obtener casos promedio y totales</span></span>
+<span id="cb85-189"><a href="#cb85-189" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-190"><a href="#cb85-190" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb85-191"><a href="#cb85-191" aria-hidden="true" tabindex="-1"></a>    <span class="at">promedio_casos =</span> <span class="fu">mean</span>(casos),</span>
+<span id="cb85-192"><a href="#cb85-192" aria-hidden="true" tabindex="-1"></a>    <span class="at">casos_totales =</span> <span class="fu">sum</span>(casos)</span>
+<span id="cb85-193"><a href="#cb85-193" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb85-194"><a href="#cb85-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-195"><a href="#cb85-195" aria-hidden="true" tabindex="-1"></a><span class="co"># Ídem por año</span></span>
+<span id="cb85-196"><a href="#cb85-196" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-197"><a href="#cb85-197" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(anio) <span class="sc">|&gt;</span></span>
+<span id="cb85-198"><a href="#cb85-198" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb85-199"><a href="#cb85-199" aria-hidden="true" tabindex="-1"></a>    <span class="at">promedio_casos =</span> <span class="fu">mean</span>(casos),</span>
+<span id="cb85-200"><a href="#cb85-200" aria-hidden="true" tabindex="-1"></a>    <span class="at">casos_totales =</span> <span class="fu">sum</span>(casos)</span>
+<span id="cb85-201"><a href="#cb85-201" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb85-202"><a href="#cb85-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-203"><a href="#cb85-203" aria-hidden="true" tabindex="-1"></a><span class="co"># Por año y jurisdicción</span></span>
+<span id="cb85-204"><a href="#cb85-204" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-205"><a href="#cb85-205" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(jurisdiccion, anio) <span class="sc">|&gt;</span></span>
+<span id="cb85-206"><a href="#cb85-206" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb85-207"><a href="#cb85-207" aria-hidden="true" tabindex="-1"></a>    <span class="at">tasa =</span> casos <span class="sc">/</span> poblacion <span class="sc">*</span> <span class="fl">1e5</span></span>
+<span id="cb85-208"><a href="#cb85-208" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb85-209"><a href="#cb85-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-210"><a href="#cb85-210" aria-hidden="true" tabindex="-1"></a><span class="co"># Descartar grupos con ungroup()</span></span>
+<span id="cb85-211"><a href="#cb85-211" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-212"><a href="#cb85-212" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(jurisdiccion, anio) <span class="sc">|&gt;</span></span>
+<span id="cb85-213"><a href="#cb85-213" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb85-214"><a href="#cb85-214" aria-hidden="true" tabindex="-1"></a>    <span class="at">tasa =</span> casos <span class="sc">/</span> poblacion <span class="sc">*</span> <span class="fl">1e5</span></span>
+<span id="cb85-215"><a href="#cb85-215" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb85-216"><a href="#cb85-216" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb85-217"><a href="#cb85-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-218"><a href="#cb85-218" aria-hidden="true" tabindex="-1"></a><span class="co"># Descartar grupos dentro de summarise()</span></span>
+<span id="cb85-219"><a href="#cb85-219" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-220"><a href="#cb85-220" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(jurisdiccion, anio) <span class="sc">|&gt;</span></span>
+<span id="cb85-221"><a href="#cb85-221" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb85-222"><a href="#cb85-222" aria-hidden="true" tabindex="-1"></a>    <span class="at">tasa =</span> casos <span class="sc">/</span> poblacion <span class="sc">*</span> <span class="fl">1e5</span>,</span>
+<span id="cb85-223"><a href="#cb85-223" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb85-224"><a href="#cb85-224" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb85-225"><a href="#cb85-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-226"><a href="#cb85-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-227"><a href="#cb85-227" aria-hidden="true" tabindex="-1"></a><span class="co"># Obtener una nueva tabla con las tasas crudas de casos notificados de VIH,</span></span>
+<span id="cb85-228"><a href="#cb85-228" aria-hidden="true" tabindex="-1"></a><span class="co">#  por año y jurisdicción, mayores a 20 por 100.000 habitantes,</span></span>
+<span id="cb85-229"><a href="#cb85-229" aria-hidden="true" tabindex="-1"></a><span class="co"># ordenadas de mayor a menor</span></span>
+<span id="cb85-230"><a href="#cb85-230" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span> <span class="co"># siempre partimos de los datos</span></span>
+<span id="cb85-231"><a href="#cb85-231" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(anio, jurisdiccion) <span class="sc">|&gt;</span> <span class="co"># agrupamos</span></span>
+<span id="cb85-232"><a href="#cb85-232" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">tasa =</span> casos <span class="sc">/</span> poblacion <span class="sc">*</span> <span class="fl">1e5</span>) <span class="sc">|&gt;</span> <span class="co"># resumimos</span></span>
+<span id="cb85-233"><a href="#cb85-233" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(tasa <span class="sc">&gt;</span> <span class="dv">20</span>) <span class="sc">|&gt;</span> <span class="co"># filtramos</span></span>
+<span id="cb85-234"><a href="#cb85-234" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(tasa)) <span class="co"># ordenamos</span></span>
+<span id="cb85-235"><a href="#cb85-235" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-236"><a href="#cb85-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-237"><a href="#cb85-237" aria-hidden="true" tabindex="-1"></a><span class="co"># Contar observaciones por jurisdicción</span></span>
+<span id="cb85-238"><a href="#cb85-238" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-239"><a href="#cb85-239" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(jurisdiccion)</span>
+<span id="cb85-240"><a href="#cb85-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-241"><a href="#cb85-241" aria-hidden="true" tabindex="-1"></a><span class="co"># Contar casos por jurisdicción</span></span>
+<span id="cb85-242"><a href="#cb85-242" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-243"><a href="#cb85-243" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(jurisdiccion, <span class="at">wt =</span> casos)</span>
+<span id="cb85-244"><a href="#cb85-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-245"><a href="#cb85-245" aria-hidden="true" tabindex="-1"></a><span class="co"># Otra forma</span></span>
+<span id="cb85-246"><a href="#cb85-246" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-247"><a href="#cb85-247" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(jurisdiccion) <span class="sc">|&gt;</span></span>
+<span id="cb85-248"><a href="#cb85-248" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb85-249"><a href="#cb85-249" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">sum</span>(casos, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb85-250"><a href="#cb85-250" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb85-251"><a href="#cb85-251" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb85-252"><a href="#cb85-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-253"><a href="#cb85-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-254"><a href="#cb85-254" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- across() ----</span></span>
+<span id="cb85-255"><a href="#cb85-255" aria-hidden="true" tabindex="-1"></a><span class="co"># Calcular casos y población totales</span></span>
+<span id="cb85-256"><a href="#cb85-256" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-257"><a href="#cb85-257" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb85-258"><a href="#cb85-258" aria-hidden="true" tabindex="-1"></a>    <span class="at">casos =</span> <span class="fu">sum</span>(casos, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb85-259"><a href="#cb85-259" aria-hidden="true" tabindex="-1"></a>    <span class="at">poblacion =</span> <span class="fu">sum</span>(poblacion, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb85-260"><a href="#cb85-260" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb85-261"><a href="#cb85-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-262"><a href="#cb85-262" aria-hidden="true" tabindex="-1"></a><span class="co"># Mismo resultado usando across()</span></span>
+<span id="cb85-263"><a href="#cb85-263" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-264"><a href="#cb85-264" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(</span>
+<span id="cb85-265"><a href="#cb85-265" aria-hidden="true" tabindex="-1"></a>    <span class="at">.cols =</span> <span class="fu">c</span>(casos, poblacion),</span>
+<span id="cb85-266"><a href="#cb85-266" aria-hidden="true" tabindex="-1"></a>    <span class="at">.fns =</span> <span class="sc">~</span> <span class="fu">sum</span>(.x)</span>
+<span id="cb85-267"><a href="#cb85-267" aria-hidden="true" tabindex="-1"></a>  ))</span>
+<span id="cb85-268"><a href="#cb85-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-269"><a href="#cb85-269" aria-hidden="true" tabindex="-1"></a><span class="co"># Convertir año y jurisdicción a factores</span></span>
+<span id="cb85-270"><a href="#cb85-270" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-271"><a href="#cb85-271" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb85-272"><a href="#cb85-272" aria-hidden="true" tabindex="-1"></a>    <span class="at">jurisdiccion =</span> <span class="fu">factor</span>(jurisdiccion),</span>
+<span id="cb85-273"><a href="#cb85-273" aria-hidden="true" tabindex="-1"></a>    <span class="at">anio =</span> <span class="fu">factor</span>(anio)</span>
+<span id="cb85-274"><a href="#cb85-274" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb85-275"><a href="#cb85-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-276"><a href="#cb85-276" aria-hidden="true" tabindex="-1"></a><span class="co"># Mismo resultado usando across()</span></span>
+<span id="cb85-277"><a href="#cb85-277" aria-hidden="true" tabindex="-1"></a>datos_vih <span class="sc">|&gt;</span></span>
+<span id="cb85-278"><a href="#cb85-278" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(</span>
+<span id="cb85-279"><a href="#cb85-279" aria-hidden="true" tabindex="-1"></a>    <span class="at">.cols =</span> <span class="fu">c</span>(jurisdiccion, anio),</span>
+<span id="cb85-280"><a href="#cb85-280" aria-hidden="true" tabindex="-1"></a>    <span class="at">.fns =</span> <span class="sc">~</span> <span class="fu">factor</span>(.x)</span>
+<span id="cb85-281"><a href="#cb85-281" aria-hidden="true" tabindex="-1"></a>  ))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</figure>
+</div>
+</div>
+</div>
 </div>
 </div>
 </section>

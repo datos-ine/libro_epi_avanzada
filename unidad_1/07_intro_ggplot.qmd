@@ -1,5 +1,10 @@
 ---
 title: Gráficos estadísticos con `ggplot2`
+author: 
+  - name: Christian Ballejo
+    orcid: 0000-0002-7346-5701
+  - name: Tamara Ricardo
+    orcid: 0000-0002-0921-2611
 ---
 
 ```{r}
@@ -21,19 +26,48 @@ pacman::p_load(
   tidyverse
 )
 
+# ---- Datos para el ejemplo ----
+set.seed(123)
+
+n <- 100
+
+datos_fcm <- tibble(
+  id = 1:100,
+  sexo = sample(
+    c("Masculino", "Femenino"),
+    n,
+    replace = TRUE,
+    prob = c(0.48, 0.52)
+  ),
+  edad = c(
+    sample(17:24, 75, replace = TRUE),
+    sample(25:80, 25, replace = TRUE)
+  ) |>
+    sample(),
+  fuma = sample(
+    c("Si", "No"),
+    n,
+    replace = TRUE,
+    prob = c(0.35, 0.65)
+  ),
+  peso = round(rnorm(n, mean = 70, sd = 12), 1),
+
+  estatura = round(rnorm(n, mean = 160, sd = 8), 1)
+)
+
 # ---- Formato tablas ----
 tab_fmt <- function(x) {
   flextable(x) |>
     font(fontname = "Calibri", part = "all") |>
     bg(bg = "#2f2e4e", part = "header") |>
     color(color = "white", part = "header") |>
+    color(j = 1, color = "purple", part = "body") |>
     valign(valign = "top", part = "all") |>
     autofit()
 }
 ```
 
 ![](/bg_images/ggplot.svg){fig-align="center" width="20%"}
-
 
 El paquete `ggplot2` [@ggplot2] es parte del ecosistema `tidyverse` y se autodefine como una librería para “*crear elegantes visualizaciones de datos utilizando una gramática de gráficos*”. Proporciona una forma intuitiva de construir gráficos basada en [**The Grammar of Graphics**](https://www.springer.com/gp/book/9780387245447) a través de un sistema basado en tres componentes básicos:
 
@@ -277,7 +311,7 @@ digraph G {
     </tr>   
     <tr>
     <td width="20" height="20" bgcolor="#90D7437c"></td>
-    <td>     No requerido</td>
+    <td>     Opcional</td>
     </tr>
     </table>
     >,
@@ -297,14 +331,10 @@ digraph G {
 
 ## Ejemplo con datos
 
-### Conjunto de datos para ejemplo
-Para entender mejor como usar este componente, crearemos el dataset "datos_fcm" con datos simulados de ingresantes a la facultad de Medicina:
+Para comprender mejor el uso de `ggplot2` vamos a trabajar con el conjunto de datos de ejemplo `datos_fcm`, que contiene información sobre ingresantes a la Facultad de Medicina. El código para simular los datos y reproducir el análisis se encuentra disponible en el siguiente bloque de código: @lst-ggplot2
 
-El dataset de ejemplo puede generarse usando el siguiente código:
 ```{r}
 #| echo: false
-#| code-fold: true
-#| code-summary: Ingresantes a la Facultad de Medicina
 #| id: datos_fcm
 # ---- Crear datos de ejemplo ----
 set.seed(123)
@@ -335,7 +365,6 @@ datos_fcm <- tibble(
   estatura = round(rnorm(n, mean = 160, sd = 8), 1)
 )
 ```
-
 
 ```{r}
 #| id: cod1
@@ -386,7 +415,6 @@ datos_fcm |>
   # agregamos la capa geométrica de puntos
   geom_point()
 ```
-
 
 También es posible superponer capas. Por ejemplo, agregar rectas de regresión:
 
@@ -537,7 +565,7 @@ Todas las funciones asociadas a escalas comienzan con el prefijo `scale_`, segui
 
 ### Escalas de colores
 
-A continuación, se presentan algunos ejemplos utilizando el conjunto de datos `facultad`:
+A continuación, se presentan algunos ejemplos utilizando el conjunto de datos `datos_fcm`:
 
 ```{r}
 #| id: ggplot9
@@ -566,8 +594,6 @@ datos_fcm |>
   # paleta en escala de grises
   scale_fill_grey(start = 0.4, end = 0.8)
 ```
-
-> Se recomienda trabajar con paletas de colores accesibles para personas con daltonismo y otras dificultades en la percepción visual, como las incluidas en las dependencias `RColorBrewer` y `viridisLite`, así como en paquetes específicos con paletas *colorblind-friendly*, como `scico` [@scico] y `cols4all` [@cols4all].
 
 En versiones recientes de `ggplot2`, varias funciones de escala permiten utilizar el argumento `aesthetics`, que facilita aplicar una misma escala a múltiples estéticas simultáneamente. Esto resulta especialmente útil cuando queremos usar una misma paleta de colores tanto para el contorno (`color`) como para el relleno (`fill`).
 
@@ -856,11 +882,13 @@ datos_fcm |>
   theme(plot.title = element_text(face = "italic", size = 16))
 ```
 
-
+::: {.callout-warning appearance="simple"}
 ```{r}
 #| eval: false
 #| code-fold: true
-#| code-summary: "Descargar script ejemplo completo ggplot2"
+#| lst-label: lst-ggplot2
+#| lst-cap: Descargar script ejemplo completo ggplot2
+#| id: script-ggplot2
 # Cargar paquetes --------------------------------------------------------
 library(tidyverse)
 
@@ -898,11 +926,12 @@ datos_fcm <- tibble(
 glimpse(datos_fcm)
 
 # Gráficos en ggplot ---------------------------------------------------
-# Gráfico vacío (solo ejes)
+# ---- Gráfico vacío (solo ejes) ----
 datos_fcm |>
   ggplot(aes(x = estatura, y = peso))
 
-# Añado geometrías
+# ---- Geometrías ----
+# Añadir geometrías
 datos_fcm |>
   ggplot(aes(x = estatura, y = peso)) +
   geom_point()
@@ -916,7 +945,6 @@ datos_fcm |>
 # Superponer capas
 datos_fcm |>
   ggplot(aes(x = estatura, y = peso, color = sexo)) +
-
   geom_point() +
 
   # agregamos una segunda capa geométrica para la recta de regresión
@@ -946,6 +974,7 @@ datos_fcm |>
   # capa geométrica de violin
   geom_violin()
 
+# ---- Escalas ----
 # Escalas fijas
 datos_fcm |>
   ggplot(aes(x = sexo, y = estatura)) +
@@ -1063,7 +1092,7 @@ datos_fcm |>
     size = 3
   )
 
-# Facetado
+# ---- Facetado ----
 datos_fcm |>
 
   ggplot(aes(x = estatura, y = peso, color = sexo)) +
@@ -1087,7 +1116,7 @@ datos_fcm |>
   # separa en paneles por sexo y fuma
   facet_grid(sexo ~ fuma)
 
-# Sistema de coordenadas
+#  ---- Sistema de coordenadas ----
 datos_fcm |>
   ggplot(aes(sexo, fill = sexo)) +
 
@@ -1100,7 +1129,7 @@ datos_fcm |>
   # invierte disposición de ejes
   coord_flip()
 
-# Cambiar tema
+# ---- Temas ----
 datos_fcm |>
 
   ggplot(aes(sexo, fill = sexo)) +
@@ -1148,7 +1177,29 @@ datos_fcm |>
   theme(plot.title = element_text(face = "italic", size = 16))
 ```
 
-## Paquete `esquisse`
+:::
+
+## Extensiones de `ggplot2`
+
+Una de las grandes fortalezas de `ggplot2` es su ecosistema de extensiones. Hasta el momento, existen más de [170](https://exts.ggplot2.tidyverse.org/gallery/) [**paquetes**](https://exts.ggplot2.tidyverse.org/gallery/) desarrollados para ampliar sus funcionalidades, muchos de ellos diseñados para facilitar tareas específicas o agregar nuevas capas, geometrías, temas, escalas o herramientas interactivas.
+
+Algunas de las extensiones que utilizaremos durante el curso son:
+
+- `patchwork` [@patchwork]: permite combinar múltiples gráficos de `ggplot2` en una misma figura de forma sencilla y controlada.
+
+- `GGally` [@GGally]: extiende `ggplot2` con funciones para crear matrices de gráficos (como `ggpairs()`), útiles para análisis exploratorio multivariado.
+
+- `ggpubr` [@ggpubr]: facilita la creación de gráficos listos para publicar, con funciones simplificadas para agregar títulos, etiquetas, comparaciones estadísticas y anotaciones.
+
+- `see` [@see]: ofrece temas, paletas de colores y escalas compatibles con personas con daltonismo, además de geometrías personalizadas.
+
+- `survminer`[@survminer]: diseñado para la visualización de análisis de supervivencia (como curvas de Kaplan-Meier) utilizando `ggplot2`.
+
+- `ggfortify`[@ggfortify]: permite graficar objetos estadísticos como modelos lineales, PCA o series temporales sin necesidad de escribir código `ggplot2` desde cero.
+
+Estas extensiones permiten ampliar la flexibilidad y expresividad gráfica de `ggplot2` sin perder la estructura gramatical que lo caracteriza.
+
+### Paquete `esquisse`
 
 ![](/bg_images/esquisse.PNG){fig-align="center" width="20%"}
 
@@ -1168,7 +1219,7 @@ El paquete se instala mediante el menú **Packages** de RStudio o ejecutando:
 
 ```{r}
 #| eval: false
-#| id: cod2
+#| id: esquisse1
 install.packages("esquisse")
 ```
 
@@ -1176,7 +1227,7 @@ Luego se puede acceder a la aplicación por medio del acceso Addins o ejecutando
 
 ```{r}
 #| eval: false
-#| id: cod3
+#| id: esquisse2
 esquisser()
 ```
 
@@ -1184,30 +1235,29 @@ También se puede agregar el nombre de la tabla de datos dentro de los paréntes
 
 ```{r}
 #| eval: false
-#| id: cod4
+#| id: esquisse3
 esquisser(datos)
 ```
 
 Para más detalles, se puede consultar la [viñeta](https://cran.r-project.org/web/packages/esquisse/vignettes/get-started.html) del paquete disponible en CRAN o en su [repositorio de GitHub](https://github.com/dreamRs/esquisse).
 
-## Extensiones de `ggplot2`
+### Paletas *colorblind-friendly*
 
-Una de las grandes fortalezas de `ggplot2` es su ecosistema de extensiones. Hasta el momento, existen más de [158](https://exts.ggplot2.tidyverse.org/gallery/) [**paquetes**](https://exts.ggplot2.tidyverse.org/gallery/) desarrollados para ampliar sus funcionalidades, muchos de ellos diseñados para facilitar tareas específicas o agregar nuevas capas, geometrías, temas, escalas o herramientas interactivas.
+Además de las extensiones mencionadas, existen paquetes que ofrecen paletas de colores accesibles para personas con daltonismo y otras dificultades en la percepción visual. Algunos de estos paquetes son:
 
-Algunas de las extensiones que utilizaremos durante el curso son:
+* `scico` [@scico]: ofrece paletas de colores perceptualmente uniformes y accesibles, basadas en principios de diseño científico y visualización de datos.
 
-- `patchwork` [@patchwork]: permite combinar múltiples gráficos de `ggplot2` en una misma figura de forma sencilla y controlada.
+* `viridisLite` [@viridisLite]: incluye paletas de colores perceptualmente uniformes y accesibles, optimizadas para visualización en pantallas y para impresión en blanco y negro.
 
-- `GGally` [@GGally]: extiende `ggplot2` con funciones para crear matrices de gráficos (como `ggpairs()`), útiles para análisis exploratorio multivariado.
+* `cols4all` [@cols4all]: proporciona paletas de colores diseñadas para ser perceptibles por personas con distintos tipos de daltonismo, incluyendo combinaciones de colores contrastantes y armoniosas. Incluye una ShinyApp para previsualizar paletas y filtrar según distintos criterios.
 
-- `ggpubr` [@ggpubr]: facilita la creación de gráficos listos para publicar, con funciones simplificadas para agregar títulos, etiquetas, comparaciones estadísticas y anotaciones.
+```{r}
+#| eval: false
+#| id: cols4all
+library(cols4all)
 
-- `see` [@see]: ofrece temas, paletas de colores y escalas compatibles con personas con daltonismo, además de geometrías personalizadas.
+c4a_gui()
+```
 
-- `survminer`[@survminer]: diseñado para la visualización de análisis de supervivencia (como curvas de Kaplan-Meier) utilizando `ggplot2`.
-
-- `ggfortify`[@ggfortify]: permite graficar objetos estadísticos como modelos lineales, PCA o series temporales sin necesidad de escribir código `ggplot2` desde cero.
-
-Estas extensiones permiten ampliar la flexibilidad y expresividad gráfica de `ggplot2` sin perder la estructura gramatical que lo caracteriza.
 
 ## Referencias {.unnumbered}

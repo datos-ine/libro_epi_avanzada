@@ -1,5 +1,10 @@
 ---
 title: Hojas de cálculo con `readxl`
+author: 
+  - name: Christian Ballejo
+    orcid: 0000-0002-7346-5701
+  - name: Tamara Ricardo
+    orcid: 0000-0002-0921-2611
 ---
 
 ```{r}

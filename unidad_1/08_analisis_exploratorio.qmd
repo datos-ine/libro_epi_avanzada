@@ -1,5 +1,10 @@
 ---
 title: Análisis exploratorio de datos
+author: 
+  - name: Christian Ballejo
+    orcid: 0000-0002-7346-5701
+  - name: Tamara Ricardo
+    orcid: 0000-0002-0921-2611
 ---
 
 ```{r}
@@ -19,84 +24,12 @@ pacman::p_load(
   dlookr,
   janitor,
   skimr,
+  gtsummary,
   tidyverse
 )
 
-# ---- Tamaño texto ggplot ----
-showtext::showtext_opts(dpi = 500)
-```
-
-![](/bg_images/eda.png){fig-align="center" width="50%"}
-
-El análisis exploratorio de datos (**EDA**, su sigla en inglés) es un enfoque de análisis fundamental para resumir y visualizar las características importantes de un conjunto de datos.
-
-[**John Tukey**](https://es.wikipedia.org/wiki/John_W._Tukey), estadístico estadounidense, fue uno de los principales impulsores de este enfoque. En 1977 publicó el libro *Exploratory Data Analysis*, donde, entre otras contribuciones, introdujo el gráfico *boxplot* (diagrama de caja y bigotes).
-
-En términos sencillos, antes de avanzar hacia el análisis formal o la construcción de modelos estadísticos, resulta esencial explorar, conocer y describir las variables presentes en nuestra tabla de datos.
-
-Entre los principales objetivos perseguidos por EDA se encuentran:
-
-- Conocer la estructura de la tabla de datos y sus tipos de variable.
-- Detectar observaciones incompletas (valores *missing* o `NA`).
-- Explorar la distribución de las variables de interés a partir de:
-  - Estadísticos descriptivos
-  - Representaciones gráficas
-- Detectar valores atípicos (*outliers*).
-
-En este documento utilizaremos funciones del lenguaje R basadas en la filosofía *tidyverse*, junto con otros paquetes diseñados para tareas específicas. Esto no implica que no se puedan emplear funciones del R base, sin embargo, el ecosistema `tidyverse` facilita la comprensión y legibilidad del código.
-
-Presentaremos estas diferentes funciones de distintos paquetes que pueden servir en cada etapa de un EDA. Los paquetes con los que trabajaremos son:
-
-- `tidyverse`
-- `skimr`
-- `dlookr`
-- `janitor`
-
-::: {.callout-warning appearance="simple"}
-**Importante** 
-Algunos paquetes, como `dlookr`, pueden generar falsos positivos en la detección del antivirus durante el proceso de instalación. Sugerimos desactivar momentáneamente el antivirus para evitar inconvenientes.
-:::
-
-Una vez instalados, podemos activar los paquetes con el siguiente código:
-
-```{r}
-#| eval: false
-#| id: eda1
-# Carga de paquetes
-library(skimr)
-library(janitor)
-library(dlookr)
-library(tidyverse)
-
-# Usando el gestor de paquetes
-pacman::p_load(
-  skimr,
-  janitor,
-  dlookr,
-  tidyverse
-)
-```
-
-Se recomienda cargar `tidyverse` al final de la lista para evitar conflictos con funciones que puedan solaparse entre paquetes.
-
-> Es importante destacar que no existe un único camino y/o función para realizar un análisis exploratorio. Esta selección de herramientas puede adaptarse según las preferencias y necesidades de cada usuario. Por lo tanto, quienes ya tengan familiaridad con otras funciones o paquetes pueden continuar utilizándolos sin inconvenientes.
-
-## Conocer la estructura de la tabla de datos y sus tipos de variable
-
-El primer paso en la exploración de un conjunto de datos es conocer su estructura y tamaño:
-
-- El **tamaño** se refiere a la cantidad de observaciones (filas) y de variables (columnas).
-
-- La **estructura** incluye cómo están organizadas las variables, qué tipo de datos contiene cada una y qué categorías o valores pueden tomar.
-
-Comenzaremos por crear un dataset de ejemplo:
-
-```{r}
-#| code-fold: true
-#| code-summary: "Datos para ejemplo EDA"
-#| id: datos_eda
 # ---- Crear datos de ejemplo ----
-datos <- tribble(
+datos_imc <- tribble(
   ~id , ~sexo , ~edad , ~peso , ~talla , ~trabaja , ~fecha       ,
     1 , "M"   ,    76 ,  71   , 167    , FALSE    , "20/10/2020" ,
     2 , "M"   ,    68 ,  71   , 164    , FALSE    , "20/10/2020" ,
@@ -174,14 +107,93 @@ datos <- tribble(
    74 , "M"   ,    52 ,  93   , 168    , TRUE     , "20/11/2020"
 ) |>
 
-  mutate(fecha = dmy(fecha))
+  mutate(
+    fecha = dmy(fecha),
+    imc = round(peso / (talla / 100)^2, 1)
+  )
+
+
+# ---- Tamaño texto ggplot ----
+showtext::showtext_opts(dpi = 500)
 ```
+
+![](/bg_images/eda.png){fig-align="center" width="50%"}
+
+El análisis exploratorio de datos (**EDA**, su sigla en inglés) es un enfoque de análisis fundamental para resumir y visualizar las características importantes de un conjunto de datos.
+
+[**John Tukey**](https://es.wikipedia.org/wiki/John_W._Tukey), estadístico estadounidense, fue uno de los principales impulsores de este enfoque. En 1977 publicó el libro *Exploratory Data Analysis*, donde, entre otras contribuciones, introdujo el gráfico *boxplot* (diagrama de caja y bigotes).
+
+En términos sencillos, antes de avanzar hacia el análisis formal o la construcción de modelos estadísticos, resulta esencial explorar, conocer y describir las variables presentes en nuestra tabla de datos.
+
+Entre los principales objetivos perseguidos por EDA se encuentran:
+
+- Conocer la estructura de la tabla de datos y sus tipos de variable.
+- Detectar observaciones incompletas (valores *missing* o `NA`).
+- Explorar la distribución de las variables de interés a partir de:
+  - Estadísticos descriptivos
+  - Representaciones gráficas
+- Detectar valores atípicos (*outliers*).
+
+En este documento utilizaremos funciones del lenguaje R basadas en la filosofía *tidyverse*, junto con otros paquetes diseñados para tareas específicas. Esto no implica que no se puedan emplear funciones del R base, sin embargo, el ecosistema `tidyverse` facilita la comprensión y legibilidad del código.
+
+Presentaremos estas diferentes funciones de distintos paquetes que pueden servir en cada etapa de un EDA. Los paquetes con los que trabajaremos son:
+
+- `tidyverse`
+- `skimr`
+- `dlookr`
+- `janitor`
+- `gtsummary`
+
+::: {.callout-warning appearance="simple"}
+**Importante** 
+Algunos paquetes, como `dlookr`, pueden generar falsos positivos en la detección del antivirus durante el proceso de instalación. Sugerimos desactivar momentáneamente el antivirus para evitar inconvenientes.
+:::
+
+Una vez instalados, podemos activar los paquetes con el siguiente código:
+
+```{r}
+#| eval: false
+#| id: eda1
+# Carga de paquetes
+library(skimr)
+library(janitor)
+library(dlookr)
+library(tidyverse)
+library(gtsummary)
+
+# Usando el gestor de paquetes
+pacman::p_load(
+  skimr,
+  janitor,
+  dlookr,
+  gtsummary,
+  tidyverse
+)
+```
+
+Se recomienda cargar `tidyverse` al final de la lista para evitar conflictos con funciones que puedan solaparse entre paquetes.
+
+> Es importante destacar que no existe un único camino y/o función para realizar un análisis exploratorio. Esta selección de herramientas puede adaptarse según las preferencias y necesidades de cada usuario. Por lo tanto, quienes ya tengan familiaridad con otras funciones o paquetes pueden continuar utilizándolos sin inconvenientes.
+
+## Ejemplo con datos
+
+Para comprender el paso a paso del análisis exploratorio vamos a trabajar con el conjunto de datos de ejemplo `datos_imc`, que contiene información sobre talla y peso de 74 pacientes. El código para simular los datos y reproducir el análisis se encuentra disponible en el siguiente bloque de código: @lst-eda
+
+## Conocer la estructura de la tabla de datos
+
+El primer paso en la exploración de un conjunto de datos es conocer su estructura y tamaño:
+
+- El **tamaño** se refiere a la cantidad de observaciones (filas) y de variables (columnas).
+
+- La **estructura** incluye cómo están organizadas las variables, qué tipo de datos contiene cada una y qué categorías o valores pueden tomar.
+
+Comenzaremos por crear un dataset de ejemplo:
 
 Una vez cargados los datos, la función `glimpse()` permite obtener una visión general de la tabla:
 
 ```{r}
 #| id: eda2
-glimpse(datos)
+glimpse(datos_imc)
 ```
 
 Esta función nos informa que la tabla contiene, por ejemplo, 74 observaciones y 7 variables, mostrando el tipo de dato de cada una y los primeros valores que aparecen.
@@ -222,7 +234,7 @@ Una forma sencilla de detectar valores faltantes es mediante la función `count(
 
 ```{r}
 #| id: eda3
-datos |>
+datos_imc |>
   count(trabaja)
 ```
 
@@ -230,7 +242,7 @@ Una alternativa más completa es la función `find_na()` del paquete `dlookr` [@
 
 ```{r}
 #| id: eda4
-find_na(datos, rate = TRUE)
+find_na(datos_imc, rate = TRUE)
 ```
 
 Esta función se puede aplicar al conjunto de datos completo y devuelve, para cada variable, la cantidad y el porcentaje de valores `NA`. Por ejemplo, podríamos observar que la variable `sexo` tiene alrededor de un 4 % de valores faltantes, y la variable `trabaja`, algo más del 12 %.
@@ -241,14 +253,14 @@ El mismo paquete trae una función gráfica llamada `plot_na_pareto()`, que gene
 
 ```{r}
 #| id: eda5
-plot_na_pareto(datos, only_na = TRUE)
+plot_na_pareto(datos_imc, only_na = TRUE)
 ```
 
 Finalmente, para un diagnóstico más integral de la calidad de las variables, puede utilizarse la función `diagnose()`:
 
 ```{r}
 #| id: eda6
-diagnose(datos)
+diagnose(datos_imc)
 ```
 
 Esta función ofrece un resumen detallado que incluye el tipo de variable, la cantidad de valores faltantes, la proporción de valores únicos, entre otros indicadores de utilidad para la exploración inicial.
@@ -267,7 +279,7 @@ Podemos obtener la media y la mediana de nuestros datos con el siguiente código
 
 ```{r}
 #| id: eda7
-datos |>
+datos_imc |>
   summarise(
     # Media
     media = mean(edad),
@@ -282,29 +294,25 @@ En cambio, R base no incluye una función específica para calcular la **moda**.
 
 Las medidas de posición dividen los datos en grupos con igual número de observaciones. Entre las más utilizadas se encuentran los **cuartiles** y **percentiles**.
 
-La función `quantile()` del paquete base `stats` permite calcular cuartiles u otros percentiles. Por ejemplo, para calcular los cuartiles Q1 y Q3, indicamos en el argumento `probs` los valores 0.25 y 0.75:
+La función `quantile()` del paquete base `stats` permite calcular cuartiles u otros percentiles. Por ejemplo, para calcular los cuartiles Q1 y Q3, indicamos en el argumento `probs` los valores 0.25 y 0.75.
+
+Por otro lado, las funciones `min()` y `max()` permiten obtener los valores mínimo y máximo de la variable:
 
 ```{r}
 #| id: eda8
-datos |>
-  summarise(
-    # Primer cuartil
-    cuartil1 = quantile(edad, probs = 0.25),
-    # Tercer cuartil
-    cuartil3 = quantile(edad, probs = 0.75)
-  )
-```
-
-Para obtener el mínimo y máximo de estos valores numéricos usamos el siguiente código:
-
-```{r}
-#| id: eda9
-datos |>
+datos_imc |>
   summarise(
     # Mínimo
-    minimo = min(edad),
+    min = min(edad),
+
+    # Primer cuartil
+    q1 = quantile(edad, probs = 0.25),
+
+    # Tercer cuartil
+    q3 = quantile(edad, probs = 0.75),
+
     # Máximo
-    maximo = max(edad)
+    max = max(edad)
   )
 ```
 
@@ -312,25 +320,16 @@ datos |>
 
 Las medidas de dispersión nos permiten conocer cuán dispersos o variables son los valores dentro del conjunto de datos.
 
-Entre las más clásicas se encuentran la **varianza** y el **desvío estándar**, que se calculan fácilmente con las funciones `var()` y `sd()`:
+Entre las más clásicas se encuentran la **varianza** y el **desvío estándar**, que se calculan fácilmente con las funciones `var()` y `sd()`. También puede ser útil calcular el **rango**, que se obtiene como la diferencia entre el valor máximo y el mínimo, y el **rango intercuartílico (RIC)**, mediante `IQR()`:
 
 ```{r}
-#| id: eda10
-datos |>
+#| id: eda9
+datos_imc |>
   summarise(
     # Varianza
     varianza = var(edad),
     # Desvío estándar
-    desvio = sd(edad)
-  )
-```
-
-También puede ser útil calcular el **rango**, que se obtiene como la diferencia entre el valor máximo y el mínimo, y el **rango intercuartílico (RIC)**, mediante `IQR()`:
-
-```{r}
-#| id: eda11
-datos |>
-  summarise(
+    desvio = sd(edad),
     # Rango
     rango = max(edad) - min(edad),
     # Rango intercuartílico
@@ -341,8 +340,8 @@ datos |>
 El paquete `dlookr` ofrece la función `describe()` para generar un resumen completo de las variables numéricas:
 
 ```{r}
-#| id: eda12
-describe(datos, -id)
+#| id: eda10
+describe(datos_imc, -id)
 ```
 
 Esta función puede aplicarse directamente sobre todo el conjunto de datos. Si bien selecciona automáticamente las variables numéricas, en este caso estamos excluyendo explícitamente la variable `id`, ya que un identificador no tiene interés estadístico.
@@ -363,6 +362,21 @@ El resumen que devuelve incluye:
 
 - Percentiles, incluyendo la mediana (`P50`) y los cuartiles (`P25` y `P75`).
 
+El paquete gtsummary [@gtsummary] ofrece la función `tbl_summary()` para generar un resumen de las variables continuas. Por defecto, realiza un test de normalidad y calcula la media y el desvío estándar para variables con distribución normal, y la mediana y el rango intercuartílico para variables con distribución no normal.
+
+```{r}
+#| id: eda11
+datos_imc |>
+  tbl_summary(include = c(edad, peso, talla, imc))
+
+# Forzar cálculo de la media y desvío estándar
+datos_imc |>
+  tbl_summary(
+    include = c(edad, peso, talla, imc),
+    statistic = list(all_continuous() ~ "{mean} ({sd})")
+  )
+```
+
 ### Resumir variables cualitativas
 
 Las variables cualitativas o categóricas pueden encontrarse en R bajo los tipos de dato `character` o `factor`. En ocasiones será necesario convertirlas a `factor`, ya que este tipo permite aplicar ciertos procedimientos específicos para variables categóricas.
@@ -372,8 +386,8 @@ Las variables cualitativas o categóricas pueden encontrarse en R bajo los tipos
 Podemos resumir individualmente variables cualitativas mediante las frecuencias absolutas y relativas de sus categorías. La función `count()` de `dplyr` nos muestra el conteo absoluto:
 
 ```{r}
-#| id: eda13
-datos |>
+#| id: eda12
+datos_imc |>
   count(sexo)
 ```
 
@@ -382,8 +396,8 @@ En la salida se incluirán, además de las categorías presentes, las observacio
 La inclusión o no de los valores faltantes dependerá del propósito del análisis. Para excluirlos, podemos utilizar `drop_na()`:
 
 ```{r}
-#| id: eda14
-datos |>
+#| id: eda13
+datos_imc |>
   count(sexo) |>
   # Saltea los valores NA
   drop_na()
@@ -392,8 +406,8 @@ datos |>
 Para obtener frecuencias relativas en porcentaje:
 
 ```{r}
-#| id: eda15
-datos |>
+#| id: eda14
+datos_imc |>
   count(sexo) |>
   # Saltea los valores NA
   drop_na() |>
@@ -404,8 +418,8 @@ datos |>
 Redondeamos el valor del porcentaje con `round()`:
 
 ```{r}
-#| id: eda16
-datos |>
+#| id: eda15
+datos_imc |>
   count(sexo) |>
   # Saltea los valores NA
   drop_na() |>
@@ -419,8 +433,8 @@ datos |>
 El paquete `janitor` [@janitor] ofrece una alternativa más completa mediante la función `tabyl()`:
 
 ```{r}
-#| id: eda17
-datos |>
+#| id: eda16
+datos_imc |>
   tabyl(sexo)
 ```
 
@@ -429,8 +443,8 @@ Esta función muestra tanto frecuencias absolutas como relativas, incluyendo y e
 Podemos mejorar la presentación combinando otras funciones del paquete:
 
 ```{r}
-#| id: eda18
-datos |>
+#| id: eda17
+datos_imc |>
   # Excluímos valores NA
   tabyl(sexo, show_na = F) |>
   # Añadimos totales por fila
@@ -452,8 +466,8 @@ La forma más adecuada de describir la relación entre dos variables cualitativa
 La función `tabyl()` también permite crear este tipo de tablas. A continuación, un ejemplo entre `sexo` y `trabaja` (aunque `trabaja` sea lógica, puede tratarse como categórica):
 
 ```{r}
-#| id: eda19
-datos |>
+#| id: eda18
+datos_imc |>
   tabyl(sexo, trabaja)
 ```
 
@@ -462,8 +476,8 @@ Recordemos que el orden dentro de los paréntesis de la función es igual al de 
 Se puede mejorar la tabla excluyendo los valores `NA` y agregando totales por fila:
 
 ```{r}
-#| id: eda20
-datos |>
+#| id: eda19
+datos_imc |>
   # Excluímos valores NA
   tabyl(sexo, trabaja, show_na = F) |>
   # Añadimos totales por fila
@@ -473,8 +487,8 @@ datos |>
 Para calcular frecuencias relativas porcentuales por columna usamos el siguiente código:
 
 ```{r}
-#| id: eda21
-datos |>
+#| id: eda20
+datos_imc |>
   # Excluímos valores NA
   tabyl(sexo, trabaja, show_na = F) |>
   # Añadimos totales
@@ -488,8 +502,8 @@ datos |>
 Calculamos frecuencias relativas porcentuales por fila:
 
 ```{r}
-#| id: eda22
-datos |>
+#| id: eda21
+datos_imc |>
   # Excluímos valores NA
   tabyl(sexo, trabaja, show_na = F) |>
   # Añadimos totales por columna
@@ -503,8 +517,8 @@ datos |>
 Cambiando el argumento `denominator` por `"all"` se calculan frecuencias relativas al total:
 
 ```{r}
-#| id: eda23
-datos |>
+#| id: eda22
+datos_imc |>
   # Excluímos valores NA
   tabyl(sexo, trabaja, show_na = F) |>
   # Añadimos totales por columna
@@ -513,6 +527,18 @@ datos |>
   adorn_percentages(denominator = "all") |>
   # Redondea porcentajes a 2 decimales
   adorn_pct_formatting(digits = 2)
+```
+
+Con el paquete `gtsummary` podemos generar tablas de contingencia más completas y con mejor presentación:
+
+```{r}
+#| id: eda23
+datos_imc |>
+  tbl_cross(
+    col = sexo,
+    row = trabaja,
+    percent = "row"
+  )
 ```
 
 ### Explorar variables mediante gráficos
@@ -541,7 +567,7 @@ El gráfico de barras permite visualizar la frecuencia de las categorías de una
 
 ```{r}
 #| id: eda24
-datos |>
+datos_imc |>
   # Omitimos los NA de sexo
   drop_na(sexo) |>
   # Generamos histograma
@@ -559,7 +585,7 @@ El argumento `position = "stack"` nos muestra los valores absolutos acumulados:
 
 ```{r}
 #| id: eda25
-datos |>
+datos_imc |>
   # Omitimos los NA de sexo y trabaja
   drop_na(sexo, trabaja) |>
   # Generamos gráfico de barras
@@ -573,7 +599,7 @@ Por otro lado, el argumento `position = "dodge"` muestra las barras lado a lado,
 
 ```{r}
 #| id: eda26
-datos |>
+datos_imc |>
   # Omitimos los NA de sexo y trabaja
   drop_na(sexo, trabaja) |>
   # Generamos gráfico de barras
@@ -587,7 +613,7 @@ Finalmente, `position = "fill"` convierte las alturas en proporciones sobre el t
 
 ```{r}
 #| id: eda27
-datos |>
+datos_imc |>
   # Omitimos los NA de sexo y trabaja
   drop_na(sexo, trabaja) |>
   # Generamos gráfico de barras
@@ -603,7 +629,7 @@ Representa la frecuencia de valores en intervalos definidos. Útil para observar
 
 ```{r}
 #| id: eda28
-datos |>
+datos_imc |>
   # Genera histograma
   ggplot(aes(x = edad)) +
   geom_histogram(binwidth = 10, fill = "royalblue1", color = "white")
@@ -615,7 +641,7 @@ Es una estimación suave de la distribución de frecuencias:
 
 ```{r}
 #| id: eda29
-datos |>
+datos_imc |>
   ggplot(aes(x = edad)) +
   geom_density(fill = "thistle1")
 ```
@@ -626,7 +652,7 @@ Muestra el rango intercuartílico, la mediana y los valores atípicos. Ideal par
 
 ```{r}
 #| id: eda30
-datos |>
+datos_imc |>
   # Genera boxplot
   ggplot(aes(x = edad)) +
   geom_boxplot(fill = "seagreen4")
@@ -638,7 +664,7 @@ Combina el *boxplot* con una curva de densidad reflejada. Permite visualizar tan
 
 ```{r}
 #| id: eda31
-datos |>
+datos_imc |>
   # Omitimos los NA de sexo
   drop_na(sexo) |>
   # Genera violinplot
@@ -657,11 +683,11 @@ La función `plot_normality()` de `dlookr` muestra un diagnóstico gráfico de n
 ```{r}
 #| id: eda32
 # Sobre la variable edad
-datos |>
+datos_imc |>
   plot_normality(edad)
 
 # Sobre la variable peso
-datos |>
+datos_imc |>
   plot_normality(peso)
 ```
 
@@ -687,7 +713,7 @@ A continuación, se presenta un ejemplo con la variable `peso`, donde se observa
 
 ```{r}
 #| id: eda33
-datos |>
+datos_imc |>
   ggplot(aes(x = peso)) +
   geom_boxplot(fill = "darkkhaki", outlier.color = "red")
 ```
@@ -696,14 +722,14 @@ Este valor coincide con el máximo observado:
 
 ```{r}
 #| id: eda34
-max(datos$peso)
+max(datos_imc$peso)
 ```
 
 El paquete `dlookr` incluye la función `diagnose_outlier()` para la detección automatizada de valores atípicos en todas las variables numéricas de un conjunto de datos:
 
 ```{r}
 #| id: eda35
-diagnose_outlier(datos)
+diagnose_outlier(datos_imc)
 ```
 
 Esta función devuelve una tabla que incluye, para cada variable: cantidad y proporción de *outliers* detectados, media de la variable incluyendo los *outliers*, media de la variable excluyendo los *outliers*. En función de estos dos estadísticos se puede comparar el efecto de los valores atípicos en la media.
@@ -712,14 +738,14 @@ El paquete `skimr` [@skimr] permite obtener un resumen estadístico compacto y a
 
 ```{r}
 #| id: eda36
-skim(datos)
+skim(datos_imc)
 ```
 
 Además, puede integrarse fácilmente con la gramática `tidyverse`. Por ejemplo, podemos explorar estadísticas descriptivas de variables numéricas agrupadas por `sexo`:
 
 ```{r}
 #| id: eda37
-datos |>
+datos_imc |>
   # Excluye NAs de sexo
   drop_na(sexo) |>
   # Agrupa por sexo
@@ -829,21 +855,21 @@ datos <- tribble(
 
 # Análisis exploratorio --------------------------------------------------
 # Estructura de los datos ----
-glimpse(datos)
+glimpse(datos_imc)
 
 # Detectar NAs ----
-datos |>
+datos_imc |>
   count(trabaja)
 
-find_na(datos, rate = TRUE)
+find_na(datos_imc, rate = TRUE)
 
-plot_na_pareto(datos, only_na = TRUE)
+plot_na_pareto(datos_imc, only_na = TRUE)
 
-diagnose(datos)
+diagnose(datos_imc)
 
 # Estadística descriptiva ----
 # Medidas de tendencia central
-datos |>
+datos_imc |>
   summarise(
     # Media
     media = mean(edad),
@@ -852,7 +878,7 @@ datos |>
   )
 
 # Medidas de posición
-datos |>
+datos_imc |>
   summarise(
     # Primer cuartil
     cuartil1 = quantile(edad, probs = 0.25),
@@ -865,7 +891,7 @@ datos |>
   )
 
 # Medidas de dispersión
-datos |>
+datos_imc |>
   summarise(
     # Varianza
     varianza = var(edad),
@@ -878,21 +904,21 @@ datos |>
   )
 
 # Usando dlookr
-describe(datos, -id)
+describe(datos_imc, -id)
 
 
 # Frecuencias por sexo
-datos |>
+datos_imc |>
   count(sexo)
 
 
 # Saltea los valores NA
-datos |>
+datos_imc |>
   count(sexo) |>
   drop_na()
 
 # Frecuencias relativas
-datos |>
+datos_imc |>
   count(sexo) |>
   # Saltea los valores NA
   drop_na() |>
@@ -900,7 +926,7 @@ datos |>
   mutate(pct = 100 * n / sum(n))
 
 # Redondear porcentajes
-datos |>
+datos_imc |>
   count(sexo) |>
   # Saltea los valores NA
   drop_na() |>
@@ -911,11 +937,11 @@ datos |>
   )
 
 # Usando janitor
-datos |>
+datos_imc |>
   tabyl(sexo)
 
 # Añadir totales
-datos |>
+datos_imc |>
   # Excluímos valores NA
   tabyl(sexo, show_na = F) |>
   # Añadimos totales por fila
@@ -924,17 +950,17 @@ datos |>
   adorn_pct_formatting(digits = 2)
 
 # Tablas de contingencia
-datos |>
+datos_imc |>
   tabyl(sexo, trabaja)
 
-datos |>
+datos_imc |>
   # Excluímos valores NA
   tabyl(sexo, trabaja, show_na = F) |>
   # Añadimos totales por fila
   adorn_totals(where = "row")
 
 # Tablas de contingencia con porcentajes
-datos |>
+datos_imc |>
   # Excluímos valores NA
   tabyl(sexo, trabaja, show_na = F) |>
   # Añadimos totales
@@ -945,7 +971,7 @@ datos |>
   adorn_pct_formatting(digits = 2)
 
 # Tablas de contingencia con porcentajes y totales por filas
-datos |>
+datos_imc |>
   # Excluímos valores NA
   tabyl(sexo, trabaja, show_na = F) |>
   # Añadimos totales por columna
@@ -956,7 +982,7 @@ datos |>
   adorn_pct_formatting(digits = 2)
 
 # Frecuencias relativas para el total
-datos |>
+datos_imc |>
   # Excluímos valores NA
   tabyl(sexo, trabaja, show_na = F) |>
   # Añadimos totales por columna
@@ -969,7 +995,7 @@ datos |>
 
 # Gráficos exploratorios ----
 # Barras univariadas
-datos |>
+datos_imc |>
   # Omitimos los NA de sexo
   drop_na(sexo) |>
   # Generamos histograma
@@ -980,7 +1006,7 @@ datos |>
 
 
 # Barras bivariadas
-datos |>
+datos_imc |>
   # Omitimos los NA de sexo y trabaja
   drop_na(sexo, trabaja) |>
   # Generamos gráfico de barras
@@ -990,7 +1016,7 @@ datos |>
   theme_minimal()
 
 # Barras bivariadas separadas
-datos |>
+datos_imc |>
   # Omitimos los NA de sexo y trabaja
   drop_na(sexo, trabaja) |>
   # Generamos gráfico de barras
@@ -1000,7 +1026,7 @@ datos |>
   theme_minimal()
 
 # Barras bivariadas como proporciones
-datos |>
+datos_imc |>
   # Omitimos los NA de sexo y trabaja
   drop_na(sexo, trabaja) |>
   # Generamos gráfico de barras
@@ -1010,24 +1036,24 @@ datos |>
   theme_minimal()
 
 # Histogramas
-datos |>
+datos_imc |>
   ggplot(aes(x = edad)) +
   geom_histogram(binwidth = 10, fill = "royalblue1", color = "white")
 
 
 # Curvas de densidad
-datos |>
+datos_imc |>
   ggplot(aes(x = edad)) +
   geom_density(fill = "thistle1")
 
 # Boxplot
-datos |>
+datos_imc |>
   # Genera boxplot
   ggplot(aes(x = edad)) +
   geom_boxplot(fill = "seagreen4")
 
 # Violinplot
-datos |>
+datos_imc |>
   # Omitimos los NA de sexo
   drop_na(sexo) |>
   # Genera violinplot
@@ -1037,27 +1063,27 @@ datos |>
   theme_light()
 
 # qqpplot sobre la variable edad
-datos |>
+datos_imc |>
   plot_normality(edad)
 
 # qqplot sobre la variable peso
-datos |>
+datos_imc |>
   plot_normality(peso)
 
 # Detección de outliers ----
-datos |>
+datos_imc |>
   ggplot(aes(x = peso)) +
   geom_boxplot(fill = "darkkhaki", outlier.color = "red")
 
-max(datos$peso)
+max(datos_imc$peso)
 
 # Usando dlookr
-diagnose_outlier(datos)
+diagnose_outlier(datos_imc)
 
 # Usando skmir
-skim(datos)
+skim(datos_imc)
 
-datos |>
+datos_imc |>
   # Excluye NAs de sexo
   drop_na(sexo) |>
   # Agrupa por sexo
@@ -1067,5 +1093,368 @@ datos |>
   # Explora outliers
   skim()
 ```
+
+::: {.callout-warning appearance="simple"}
+```{r}
+#| eval: false
+#| code-fold: true
+#| lst-label: lst-eda
+#| lst-cap: Descargar script ejemplo completo EDA
+#| id: script-eda
+# Cargar paquetes --------------------------------------------------------
+pacman::p_load(
+  janitor,
+  dlookr,
+  skimr,
+  tidyverse
+)
+
+# Crear datos de ejemplo -------------------------------------------------
+datos_imc <- tribble(
+  ~id , ~sexo , ~edad , ~peso , ~talla , ~trabaja , ~fecha       ,
+    1 , "M"   ,    76 ,  71   , 167    , FALSE    , "20/10/2020" ,
+    2 , "M"   ,    68 ,  71   , 164    , FALSE    , "20/10/2020" ,
+    3 , "M"   ,    50 ,  79   , 164    , FALSE    , "20/10/2020" ,
+    4 , "M"   ,    49 ,  71   , 164    , TRUE     , "05/11/2020" ,
+    5 , "M"   ,    51 ,  87   , 167.5  , TRUE     , "05/11/2020" ,
+    6 , "M"   ,    68 ,  75   , 170    , FALSE    , "05/11/2020" ,
+    7 , "M"   ,    70 ,  80   , 166    , NA       , "05/11/2020" ,
+    8 , "M"   ,    64 ,  83   , 160    , TRUE     , "05/11/2020" ,
+    9 , NA    ,    60 ,  69   , 160    , TRUE     , "20/10/2020" ,
+   10 , "F"   ,    57 ,  73   , 155    , TRUE     , "20/10/2020" ,
+   11 , "F"   ,    83 ,  60   , 155    , FALSE    , "20/10/2020" ,
+   12 , "M"   ,    76 ,  70   , 167    , FALSE    , "25/10/2020" ,
+   13 , "F"   ,    27 ,  64.8 , 170    , TRUE     , "25/10/2020" ,
+   14 , "F"   ,    34 ,  71.8 , 160    , TRUE     , "25/10/2020" ,
+   15 , "F"   ,    17 ,  61   , 162.5  , FALSE    , "25/10/2020" ,
+   16 , "F"   ,    45 ,  59.6 , 155.5  , TRUE     , "25/10/2020" ,
+   17 , "F"   ,    64 ,  72.2 , 156    , NA       , "25/10/2020" ,
+   18 , "M"   ,    54 ,  82   , 177    , NA       , "25/10/2020" ,
+   19 , "M"   ,    52 ,  94   , 184    , TRUE     , "26/10/2020" ,
+   20 , "M"   ,    61 ,  72.5 , 160    , TRUE     , "05/11/2020" ,
+   21 , "M"   ,    67 ,  86   , 167    , FALSE    , "05/11/2020" ,
+   22 , "M"   ,    54 ,  90   , 169    , TRUE     , "05/11/2020" ,
+   23 , "M"   ,    77 ,  75   , 170    , FALSE    , "05/11/2020" ,
+   24 , "F"   ,    25 ,  62   , 165    , TRUE     , "05/11/2020" ,
+   25 , "M"   ,    68 ,  81   , 169    , FALSE    , "20/10/2020" ,
+   26 , "F"   ,    28 ,  51.6 , 163    , TRUE     , "20/10/2020" ,
+   27 , NA    ,    74 ,  70.2 , 154    , FALSE    , "20/10/2020" ,
+   28 , "M"   ,    20 ,  73.2 , 173    , TRUE     , "20/10/2020" ,
+   29 , "F"   ,    28 ,  53   , 157    , FALSE    , "20/10/2020" ,
+   30 , "M"   ,    19 ,  62.8 , 171    , TRUE     , "05/11/2020" ,
+   31 , "F"   ,    19 ,  60.4 , 161    , FALSE    , "08/11/2020" ,
+   32 , "F"   ,    18 ,  42   , 150    , TRUE     , "08/11/2020" ,
+   33 , "M"   ,    56 ,  89.5 , 166    , FALSE    , "08/11/2020" ,
+   34 , "F"   ,    15 ,  51.5 , 158    , NA       , "08/11/2020" ,
+   35 , "F"   ,    24 ,  51.4 , 155    , FALSE    , "08/11/2020" ,
+   36 , "F"   ,    50 ,  85.2 , 161.5  , TRUE     , "08/11/2020" ,
+   37 , "M"   ,    63 ,  75.5 , 166    , FALSE    , "08/11/2020" ,
+   38 , "M"   ,    57 ,  89   , 174.5  , TRUE     , "12/12/2020" ,
+   39 , "M"   ,    58 ,  83   , 165    , TRUE     , "12/12/2020" ,
+   40 , "M"   ,    64 ,  78   , 164    , TRUE     , "12/12/2020" ,
+   41 , "M"   ,    71 ,  79   , 164    , FALSE    , "12/12/2020" ,
+   42 , "F"   ,    45 ,  45.8 , 149    , TRUE     , "12/12/2020" ,
+   43 , "M"   ,    40 ,  99.2 , 185    , TRUE     , "12/12/2020" ,
+   44 , "F"   ,    78 ,  68   , 161    , FALSE    , "12/12/2020" ,
+   45 , "M"   ,    23 ,  73.2 , 179    , TRUE     , "12/12/2020" ,
+   46 , "M"   ,    15 ,  64   , 173    , FALSE    , "12/12/2020" ,
+   47 , "F"   ,    46 ,  83   , 157    , TRUE     , "27/11/2020" ,
+   48 , "M"   ,    46 , 100   , 172    , NA       , "27/11/2020" ,
+   49 , "F"   ,    56 ,  61   , 148    , NA       , "27/11/2020" ,
+   50 , NA    ,    22 ,  69.6 , 174    , TRUE     , "27/11/2020" ,
+   51 , "M"   ,    53 ,  88   , 182    , TRUE     , "27/11/2020" ,
+   52 , "M"   ,    86 ,  51.8 , 163    , FALSE    , "27/11/2020" ,
+   53 , "M"   ,    64 ,  78   , 169    , TRUE     , "27/11/2020" ,
+   54 , "F"   ,    18 ,  51.6 , 172    , FALSE    , "27/11/2020" ,
+   55 , "M"   ,    32 ,  72.5 , 173.5  , TRUE     , "28/11/2020" ,
+   56 , "M"   ,    17 ,  59.4 , 177    , FALSE    , "15/12/2020" ,
+   57 , "M"   ,    63 ,  65   , 158    , FALSE    , "15/12/2020" ,
+   58 , "M"   ,    70 ,  78   , 161.5  , FALSE    , "15/12/2020" ,
+   59 , "M"   ,    64 ,  68   , 162    , TRUE     , "15/12/2020" ,
+   60 , "F"   ,    53 ,  59.6 , 165    , TRUE     , "15/12/2020" ,
+   61 , "F"   ,    39 ,  81.6 , 150.5  , TRUE     , "15/12/2020" ,
+   62 , "M"   ,    13 ,  61.2 , 164    , NA       , "14/11/2020" ,
+   63 , "F"   ,    39 ,  53.6 , 163    , TRUE     , "14/11/2020" ,
+   64 , "F"   ,    60 ,  73   , 159.5  , NA       , "14/11/2020" ,
+   65 , "M"   ,    19 ,  76.4 , 178    , TRUE     , "14/11/2020" ,
+   66 , "M"   ,    22 ,  73   , 165    , TRUE     , "14/11/2020" ,
+   67 , "F"   ,    35 ,  85.6 , 162    , TRUE     , "14/11/2020" ,
+   68 , "F"   ,    53 ,  70.6 , 160    , TRUE     , "14/11/2020" ,
+   69 , "F"   ,    75 ,  71.8 , 150    , FALSE    , "14/11/2020" ,
+   70 , "M"   ,    41 ,  71.4 , 163.5  , FALSE    , "14/11/2020" ,
+   71 , "M"   ,    25 , 110.5 , 178    , TRUE     , "14/11/2020" ,
+   72 , "M"   ,    55 ,  80   , 166    , NA       , "14/11/2020" ,
+   73 , "M"   ,    57 ,  70.4 , 163    , TRUE     , "20/11/2020" ,
+   74 , "M"   ,    52 ,  93   , 168    , TRUE     , "20/11/2020"
+) |>
+
+  mutate(fecha = dmy(fecha))
+
+# Explorar datos -------------------------------------------------------------
+# ---- Estructura de los datos ----
+glimpse(datos_imc)
+
+# ---- Detectar NAs ----
+# Dplyr
+datos_imc |>
+  count(trabaja)
+
+# Dlookr
+find_na(datos_imc, rate = TRUE)
+
+# Graficar NAs
+plot_na_pareto(datos_imc, only_na = TRUE)
+
+# Usar diagnose()
+diagnose(datos_imc)
+
+# ---- Resumir variables cuantitativas ----
+
+# Medidas de tendencia central
+datos_imc |>
+  summarise(
+    # Media
+    media = mean(edad),
+    # Mediana
+    mediana = median(edad)
+  )
+
+# Medidas de posición
+datos_imc |>
+  summarise(
+    # Mínimo
+    minimo = min(edad),
+    # Primer cuartil
+    cuartil1 = quantile(edad, probs = 0.25),
+    # Tercer cuartil
+    cuartil3 = quantile(edad, probs = 0.75),
+    # Máximo
+    maximo = max(edad)
+  )
+
+# Medidas de dispersión
+datos_imc |>
+  summarise(
+    # Varianza
+    varianza = var(edad),
+    # Desvío estándar
+    desvio = sd(edad),
+    # Rango
+    rango = max(edad) - min(edad),
+    # Rango intercuartílico
+    ric = IQR(edad)
+  )
+
+# Usando dlookr
+describe(datos_imc, -id)
+
+# ---- Resumir variables cualitativas ----
+# Frecuencias
+datos_imc |>
+  count(sexo)
+
+# Frecuecias sin NAs
+datos_imc |>
+  count(sexo) |>
+  # Saltea los valores NA
+  drop_na()
+
+# Frecuencias relativas
+datos_imc |>
+  count(sexo) |>
+  # Saltea los valores NA
+  drop_na() |>
+  # Transforma a porcentajes
+  mutate(pct = 100 * n / sum(n))
+
+# Frecuencias relativas redondeadas
+datos_imc |>
+  count(sexo) |>
+  # Saltea los valores NA
+  drop_na() |>
+  # Transforma a porcentajes y redondea decimales
+  mutate(
+    pct = 100 * n / sum(n),
+    pct = round(pct, digits = 2)
+  )
+
+# Frecuencias con janitor
+datos_imc |>
+  tabyl(sexo)
+
+# Mostrar totales
+datos_imc |>
+  # Excluímos valores NA
+  tabyl(sexo, show_na = F) |>
+  # Añadimos totales por fila
+  adorn_totals(where = "row") |>
+  # Redondea porcentajes a 2 decimales
+  adorn_pct_formatting(digits = 2)
+
+# Tablas resumen con gtsummary
+datos_imc |>
+  tbl_summary(include = c(edad, peso, talla, imc))
+
+# Forzar cálculo de la media y desvío estándar
+datos_imc |>
+  tbl_summary(
+    include = c(edad, peso, talla, imc),
+    statistic = list(all_continuous() ~ "{mean} ({sd})")
+  )
+
+# Tablas de contingencia
+datos_imc |>
+  tabyl(sexo, trabaja)
+
+# Tablas de contingencia con totales
+datos_imc |>
+  # Excluímos valores NA
+  tabyl(sexo, trabaja, show_na = F) |>
+  # Añadimos totales por fila
+  adorn_totals(where = "row")
+
+# Tablas de contingencia con totales y frecuencias relativas
+datos_imc |>
+  # Excluímos valores NA
+  tabyl(sexo, trabaja, show_na = F) |>
+  # Añadimos totales
+  adorn_totals(where = "row") |>
+  # Añadimos porcentajes por columna
+  adorn_percentages(denominator = "col") |>
+  # Redondea porcentajes a 2 decimales
+  adorn_pct_formatting(digits = 2)
+
+# Mostrar totales por filas
+datos_imc |>
+  # Excluímos valores NA
+  tabyl(sexo, trabaja, show_na = F) |>
+  # Añadimos totales por columna
+  adorn_totals(where = "col") |>
+  # Añadimos porcentajes por fila
+  adorn_percentages(denominator = "row") |>
+  # Redondea porcentajes a 2 decimales
+  adorn_pct_formatting(digits = 2)
+
+# Mostrar totales por filas y columnas
+datos_imc |>
+  # Excluímos valores NA
+  tabyl(sexo, trabaja, show_na = F) |>
+  # Añadimos totales por columna
+  adorn_totals(where = "col") |>
+  # Añadimos porcentajes al total
+  adorn_percentages(denominator = "all") |>
+  # Redondea porcentajes a 2 decimales
+  adorn_pct_formatting(digits = 2)
+
+# Tablas de contingencia con gtsummary
+datos_imc |>
+  tbl_cross(
+    col = sexo,
+    row = trabaja,
+    percent = "row"
+  )
+
+# ---- Gráficos exploratorios ----
+# Barras univariadas
+datos_imc |>
+  # Omitimos los NA de sexo
+  drop_na(sexo) |>
+  # Generamos histograma
+  ggplot(aes(x = sexo, fill = sexo)) +
+  geom_bar() +
+  scale_fill_manual(values = c("palevioletred4", "orange")) +
+  theme_minimal()
+
+# Barras bivariadas
+datos_imc |>
+  # Omitimos los NA de sexo y trabaja
+  drop_na(sexo, trabaja) |>
+  # Generamos gráfico de barras
+  ggplot(aes(x = sexo, fill = trabaja)) +
+  geom_bar(position = "stack") +
+  scale_fill_brewer(palette = "Set1") +
+  theme_minimal()
+
+# Barras bivariadas separadas
+datos_imc |>
+  # Omitimos los NA de sexo y trabaja
+  drop_na(sexo, trabaja) |>
+  # Generamos gráfico de barras
+  ggplot(aes(x = sexo, fill = trabaja)) +
+  geom_bar(position = "dodge") +
+  scale_fill_brewer(palette = "Set1") +
+  theme_minimal()
+
+# Barras bivariadas como proporciones
+datos_imc |>
+  # Omitimos los NA de sexo y trabaja
+  drop_na(sexo, trabaja) |>
+  # Generamos gráfico de barras
+  ggplot(aes(x = sexo, fill = trabaja)) +
+  geom_bar(position = "fill") +
+  scale_fill_brewer(palette = "Set1") +
+  theme_minimal()
+
+# Histogramas
+datos_imc |>
+  # Genera histograma
+  ggplot(aes(x = edad)) +
+  geom_histogram(binwidth = 10, fill = "royalblue1", color = "white")
+
+# Gráficos de densidad
+datos_imc |>
+  ggplot(aes(x = edad)) +
+  geom_density(fill = "thistle1")
+
+# Boxplot
+datos_imc |>
+  # Genera boxplot
+  ggplot(aes(x = edad)) +
+  geom_boxplot(fill = "seagreen4")
+
+# Violinplot
+datos_imc |>
+  # Omitimos los NA de sexo
+  drop_na(sexo) |>
+  # Genera violinplot
+  ggplot(aes(x = edad, y = sexo, fill = sexo)) +
+  geom_violin() +
+  scale_fill_viridis_d() +
+  theme_light()
+
+# QQplot edad
+datos_imc |>
+  plot_normality(edad)
+
+# QQplot peso
+datos_imc |>
+  plot_normality(peso)
+
+# ---- Detección de outliers ----
+# Boxplot con outliers
+datos_imc |>
+  ggplot(aes(x = peso)) +
+  geom_boxplot(fill = "darkkhaki", outlier.color = "red")
+
+max(datos_imc$peso)
+
+# Usando dlookr
+diagnose_outlier(datos_imc)
+
+# Usando skimr
+skim(datos_imc)
+
+datos_imc |>
+  # Excluye NAs de sexo
+  drop_na(sexo) |>
+  # Agrupa por sexo
+  group_by(sexo) |>
+  # Solo variables numéricas - id
+  select(where(is.numeric), -id) |>
+  # Explora outliers
+  skim()
+```
+
+:::
 
 ## Referencias {.unnumbered}

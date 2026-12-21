@@ -1,5 +1,10 @@
 ---
 title: Gestión de datos con `dplyr`
+author: 
+  - name: Christian Ballejo
+    orcid: 0000-0002-7346-5701
+  - name: Tamara Ricardo
+    orcid: 0000-0002-0921-2611
 ---
 
 ```{r}
@@ -20,12 +25,67 @@ pacman::p_load(
   tidyverse
 )
 
+# ---- Datos de ejemplo ----
+datos_vih <- tribble(
+  ~jurisdiccion         , ~anio , ~casos , ~poblacion ,
+  "Buenos Aires"        ,  2017 ,   1084 ,   16954200 ,
+  "Buenos Aires"        ,  2018 ,    962 ,   17120600 ,
+  "CABA"                ,  2017 ,    548 ,    3046000 ,
+  "CABA"                ,  2018 ,    419 ,    3042000 ,
+  "Catamarca"           ,  2017 ,     56 ,     406660 ,
+  "Catamarca"           ,  2018 ,     52 ,     411810 ,
+  "Chaco"               ,  2017 ,     11 ,    1096900 ,
+  "Chaco"               ,  2018 ,     10 ,    1069500 ,
+  "Chubut"              ,  2017 ,     92 ,     589040 ,
+  "Chubut"              ,  2018 ,     98 ,     600380 ,
+  "Córdoba"             ,  2017 ,    398 ,    3643540 ,
+  "Córdoba"             ,  2018 ,    375 ,    3679590 ,
+  "Corrientes"          ,  2017 ,    101 ,    1086860 ,
+  "Corrientes"          ,  2018 ,    107 ,    1097730 ,
+  "Entre Ríos"          ,  2017 ,    118 ,    1337490 ,
+  "Entre Ríos"          ,  2018 ,    112 ,    1345760 ,
+  "Formosa"             ,  2017 ,     63 ,     583230 ,
+  "Formosa"             ,  2018 ,     58 ,     583940 ,
+  "Jujuy"               ,  2017 ,    141 ,     742420 ,
+  "Jujuy"               ,  2018 ,    129 ,     750110 ,
+  "La Pampa"            ,  2017 ,     64 ,     347360 ,
+  "La Pampa"            ,  2018 ,     69 ,     349370 ,
+  "La Rioja"            ,  2017 ,     14 ,     380720 ,
+  "La Rioja"            ,  2018 ,     11 ,     386530 ,
+  "Mendoza"             ,  2017 ,    276 ,    1939030 ,
+  "Mendoza"             ,  2018 ,    261 ,    1968740 ,
+  "Misiones"            ,  2017 ,     54 ,    1242010 ,
+  "Misiones"            ,  2018 ,     61 ,    1273250 ,
+  "Neuquén"             ,  2017 ,    104 ,     635440 ,
+  "Neuquén"             ,  2018 ,     97 ,     643660 ,
+  "Río Negro"           ,  2017 ,    108 ,     719040 ,
+  "Río Negro"           ,  2018 ,    103 ,     728760 ,
+  "Salta"               ,  2017 ,    231 ,    1370960 ,
+  "Salta"               ,  2018 ,    224 ,    1389220 ,
+  "San Juan"            ,  2017 ,     95 ,     753680 ,
+  "San Juan"            ,  2018 ,     91 ,     761410 ,
+  "San Luis"            ,  2017 ,     79 ,     492780 ,
+  "San Luis"            ,  2018 ,     82 ,     501640 ,
+  "Santa Cruz"          ,  2017 ,     62 ,     339300 ,
+  "Santa Cruz"          ,  2018 ,     57 ,     349290 ,
+  "Santa Fe"            ,  2017 ,    212 ,    3418080 ,
+  "Santa Fe"            ,  2018 ,    198 ,    3436260 ,
+  "Santiago del Estero" ,  2017 ,     49 ,     959500 ,
+  "Santiago del Estero" ,  2018 ,     44 ,     973240 ,
+  "Tierra del Fuego"    ,  2017 ,     37 ,     160930 ,
+  "Tierra del Fuego"    ,  2018 ,     33 ,     165300 ,
+  "Tucumán"             ,  2017 ,    242 ,    1644660 ,
+  "Tucumán"             ,  2018 ,    235 ,    1671320
+)
+
+
 # ---- Formato tablas ----
 tab_fmt <- function(x) {
   flextable(x) |>
     font(fontname = "Calibri", part = "all") |>
     bg(bg = "#2f2e4e", part = "header") |>
     color(color = "white", part = "header") |>
+    color(j = 1, color = "purple", part = "body") |>
     valign(valign = "top", part = "all") |>
     autofit()
 }
@@ -59,7 +119,6 @@ tribble(
   tab_fmt()
 ```
 
-
 Además, al ser parte del ecosistema *tidyverse*, `dplyr` integra al operador *pipe* (`%>%` o )`|>` formando una única secuencia de procesamiento o *pipeline*.
 
 ## Argumentos comunes
@@ -86,71 +145,12 @@ También se puede activar en forma independiente:
 library(dplyr)
 ```
 
-### Conjunto de datos para ejemplo
+## Ejemplo con datos
 
-Para visualizar y comprender mejor el funcionamiento de estos "verbos" de manipulación, resulta útil trabajar con ejemplos concretos. Para ello, vamos a generar un set de datos de ejemplo utilizando el siguiente código:
-
-
-```{r}
-#| echo: false
-#| code-fold: true
-#| code-summary: Notificaciones de VIH por jurisdicción, Argentina (2015-2016)
-#| id: datos_vih
-# Crear datos de ejemplo -----
-datos_vih <- tribble(
-  ~jurisdiccion         , ~anio , ~casos , ~poblacion ,
-  "Buenos Aires"        ,  2015 ,   1513 ,   16626374 ,
-  "Buenos Aires"        ,  2016 ,    957 ,   16789474 ,
-  "CABA"                ,  2015 ,    901 ,    3054237 ,
-  "CABA"                ,  2016 ,    427 ,    3050000 ,
-  "Catamarca"           ,  2015 ,     69 ,     396552 ,
-  "Catamarca"           ,  2016 ,     51 ,     401575 ,
-  "Chaco"               ,  2015 ,     15 ,    1153846 ,
-  "Chaco"               ,  2016 ,      9 ,    1125000 ,
-  "Chubut"              ,  2015 ,    110 ,     567010 ,
-  "Chubut"              ,  2016 ,     89 ,     577922 ,
-  "Córdoba"             ,  2015 ,    468 ,    3572519 ,
-  "Córdoba"             ,  2016 ,    368 ,    3607843 ,
-  "Corrientes"          ,  2015 ,    114 ,    1065421 ,
-  "Corrientes"          ,  2016 ,     99 ,    1076087 ,
-  "Entre Ríos"          ,  2015 ,    144 ,    1321101 ,
-  "Entre Ríos"          ,  2016 ,    109 ,    1329268 ,
-  "Formosa"             ,  2015 ,     64 ,     581818 ,
-  "Formosa"             ,  2016 ,     60 ,     582524 ,
-  "Jujuy"               ,  2015 ,    160 ,     727273 ,
-  "Jujuy"               ,  2016 ,    133 ,     734807 ,
-  "La Pampa"            ,  2015 ,     57 ,     343373 ,
-  "La Pampa"            ,  2016 ,     67 ,     345361 ,
-  "La Rioja"            ,  2015 ,     41 ,     369369 ,
-  "La Rioja"            ,  2016 ,      6 ,     375000 ,
-  "Mendoza"             ,  2015 ,    316 ,    1880952 ,
-  "Mendoza"             ,  2016 ,    254 ,    1909774 ,
-  "Misiones"            ,  2015 ,     26 ,    1181818 ,
-  "Misiones"            ,  2016 ,     63 ,    1211538 ,
-  "Neuquén"             ,  2015 ,    109 ,     619318 ,
-  "Neuquén"             ,  2016 ,    101 ,     627329 ,
-  "Río Negro"           ,  2015 ,    112 ,     700000 ,
-  "Río Negro"           ,  2016 ,    105 ,     709459 ,
-  "Salta"               ,  2015 ,    243 ,    1335165 ,
-  "Salta"               ,  2016 ,    230 ,    1352941 ,
-  "San Juan"            ,  2015 ,     96 ,     738462 ,
-  "San Juan"            ,  2016 ,     94 ,     746032 ,
-  "San Luis"            ,  2015 ,     68 ,     475524 ,
-  "San Luis"            ,  2016 ,     76 ,     484076 ,
-  "Santa Cruz"          ,  2015 ,     65 ,     320197 ,
-  "Santa Cruz"          ,  2016 ,     59 ,     329609 ,
-  "Santa Fe"            ,  2015 ,    301 ,    3382022 ,
-  "Santa Fe"            ,  2016 ,    170 ,    3400000 ,
-  "Santiago del Estero" ,  2015 ,     83 ,     932584 ,
-  "Santiago del Estero" ,  2016 ,     35 ,     945946 ,
-  "Tierra del Fuego"    ,  2015 ,     36 ,     152542 ,
-  "Tierra del Fuego"    ,  2016 ,     34 ,     156682 ,
-  "Tucumán"             ,  2015 ,    258 ,    1592593 ,
-  "Tucumán"             ,  2016 ,    246 ,    1618421
-)
-```
+Para comprender mejor el uso de los "verbos" de manipulación de datos de `dplyr` vamos a trabajar con el conjunto de datos de ejemplo `datos_vih`, que contiene información sobre notificaciones de VIH por jurisdicción y año en Argentina. El código para simular los datos y reproducir el análisis se encuentra disponible en el siguiente bloque de código: @lst-dplyr
 
 Podemos obtener un resumen rápido de las variables incluídas en el dataset usando la función `glimpse()`:
+
 ```{r}
 #| id: dplyr1
 glimpse(datos_vih)
@@ -201,6 +201,7 @@ datos_vih |>
 ```
 
 La función `relocate()` es un caso especial de `select` que permite moverde lugar las columnas:
+
 ```{r}
 #| id: dplyr7
 datos_vih |>
@@ -245,10 +246,8 @@ tribble(
 ) |>
 
   # --- Tabla ---
-  tab_fmt() |>
-  color(j = 1, color = "purple", part = "body")
+  tab_fmt()
 ```
-
 
 ## Función `rename()`
 
@@ -316,7 +315,6 @@ tribble(
   tab_fmt()
 ```
 
-
 Cuando usamos múltiples argumentos separados por coma dentro de `filter()`, estas se combinan con un operador **AND** implícito, es decir, cada expresión debe ser verdadera para que la fila sea incluida en la salida.
 
 Por ejemplo, filtramos las observaciones que cumplan que `casos` sea mayor a 100 **y** que `pob` sea menor a 1.000.000:
@@ -353,7 +351,7 @@ Por último, podemos usar `xor()` para seleccionar observaciones que cumplan **s
 ```{r}
 #| id: dplyr15
 datos_vih |>
-  filter(xor(anio == "2016", casos > 200))
+  filter(xor(anio == "2018", casos > 200))
 ```
 
 La función `between()` permite seleccionar según un rango de valores numéricos o niveles de una variable categórica:
@@ -584,8 +582,7 @@ tribble(
 ) |>
 
   # --- Tabla ---
-  tab_fmt() |>
-  color(j = 1, color = "purple", part = "body")
+  tab_fmt()
 ```
 
 ### Combinaciones
@@ -649,7 +646,8 @@ datos_vih |>
   )
 ```
 
-## Función `across()`
+## Función `across()` 
+
 Permite aplicar una misma función a varias columnas dentro de `mutate()` o `summarise()`. Por ejemplo, queremos obtener el total de casos y habitantes:
 
 ```{r}
@@ -685,5 +683,298 @@ datos_vih |>
     .fns = ~ factor(.x)
   ))
 ```
+
+::: {.callout-warning appearance="simple"}
+
+```{r}
+#| eval: false
+#| code-fold: true
+#| lst-label: lst-dplyr
+#| lst-cap: Descargar script ejemplo completo dplyr
+#| id: script-dplyr
+
+# Cargar paquetes --------------------------------------------------------
+library(tidyverse)
+# library(dplyr) # No es necesario si ya cargamos tidyverse
+
+# Crear datos de ejemplo -------------------------------------------------
+datos_vih <- tribble(
+  ~jurisdiccion         , ~anio , ~casos , ~poblacion ,
+  "Buenos Aires"        ,  2015 ,   1513 ,   16626374 ,
+  "Buenos Aires"        ,  2016 ,    957 ,   16789474 ,
+  "CABA"                ,  2015 ,    901 ,    3054237 ,
+  "CABA"                ,  2016 ,    427 ,    3050000 ,
+  "Catamarca"           ,  2015 ,     69 ,     396552 ,
+  "Catamarca"           ,  2016 ,     51 ,     401575 ,
+  "Chaco"               ,  2015 ,     15 ,    1153846 ,
+  "Chaco"               ,  2016 ,      9 ,    1125000 ,
+  "Chubut"              ,  2015 ,    110 ,     567010 ,
+  "Chubut"              ,  2016 ,     89 ,     577922 ,
+  "Córdoba"             ,  2015 ,    468 ,    3572519 ,
+  "Córdoba"             ,  2016 ,    368 ,    3607843 ,
+  "Corrientes"          ,  2015 ,    114 ,    1065421 ,
+  "Corrientes"          ,  2016 ,     99 ,    1076087 ,
+  "Entre Ríos"          ,  2015 ,    144 ,    1321101 ,
+  "Entre Ríos"          ,  2016 ,    109 ,    1329268 ,
+  "Formosa"             ,  2015 ,     64 ,     581818 ,
+  "Formosa"             ,  2016 ,     60 ,     582524 ,
+  "Jujuy"               ,  2015 ,    160 ,     727273 ,
+  "Jujuy"               ,  2016 ,    133 ,     734807 ,
+  "La Pampa"            ,  2015 ,     57 ,     343373 ,
+  "La Pampa"            ,  2016 ,     67 ,     345361 ,
+  "La Rioja"            ,  2015 ,     41 ,     369369 ,
+  "La Rioja"            ,  2016 ,      6 ,     375000 ,
+  "Mendoza"             ,  2015 ,    316 ,    1880952 ,
+  "Mendoza"             ,  2016 ,    254 ,    1909774 ,
+  "Misiones"            ,  2015 ,     26 ,    1181818 ,
+  "Misiones"            ,  2016 ,     63 ,    1211538 ,
+  "Neuquén"             ,  2015 ,    109 ,     619318 ,
+  "Neuquén"             ,  2016 ,    101 ,     627329 ,
+  "Río Negro"           ,  2015 ,    112 ,     700000 ,
+  "Río Negro"           ,  2016 ,    105 ,     709459 ,
+  "Salta"               ,  2015 ,    243 ,    1335165 ,
+  "Salta"               ,  2016 ,    230 ,    1352941 ,
+  "San Juan"            ,  2015 ,     96 ,     738462 ,
+  "San Juan"            ,  2016 ,     94 ,     746032 ,
+  "San Luis"            ,  2015 ,     68 ,     475524 ,
+  "San Luis"            ,  2016 ,     76 ,     484076 ,
+  "Santa Cruz"          ,  2015 ,     65 ,     320197 ,
+  "Santa Cruz"          ,  2016 ,     59 ,     329609 ,
+  "Santa Fe"            ,  2015 ,    301 ,    3382022 ,
+  "Santa Fe"            ,  2016 ,    170 ,    3400000 ,
+  "Santiago del Estero" ,  2015 ,     83 ,     932584 ,
+  "Santiago del Estero" ,  2016 ,     35 ,     945946 ,
+  "Tierra del Fuego"    ,  2015 ,     36 ,     152542 ,
+  "Tierra del Fuego"    ,  2016 ,     34 ,     156682 ,
+  "Tucumán"             ,  2015 ,    258 ,    1592593 ,
+  "Tucumán"             ,  2016 ,    246 ,    1618421
+)
+
+# Dplyr -------------------------------------------------
+# ---- Explorar datos -----
+glimpse(datos_vih)
+
+# ---- select() y relocate() ----
+# Seleccionar todas las columnas excepto población
+datos_vih |>
+  select(-poblacion)
+
+# Seleccionar un rango de columnas
+datos_vih |>
+  select(jurisdiccion:casos)
+
+# Seleccionar variables por nombre
+datos_vih |>
+  select(jurisdiccion, casos)
+
+# Seleccionar variables por posición
+datos_vih |>
+  select(1, 3)
+
+# Mover de la variable año al principio de la base
+datos_vih |>
+  select("anio", everything())
+
+# Otras formas de mover año al principio
+datos_vih |>
+  relocate(anio, everything())
+
+datos_vih |>
+  relocate(anio, .before = jurisdiccion)
+
+datos_vih |>
+  relocate(anio, .before = 1)
+
+# Cambiar de nombre y mover al inicio
+datos_vih |>
+  select(año = anio, everything())
+
+# Ídem con relocate()
+datos_vih |>
+  relocate(año = anio, everything())
+
+
+# ---- rename () ----
+# Renombrar una columna
+datos_vih |>
+  rename("población" = poblacion)
+
+# Aplicar una función para renombrar columnas
+datos_vih |>
+  rename_with(
+    .cols = c(casos, poblacion), # Columnas a renombrar
+    .fn = ~ paste0("n_", .x) # Función o vector para renombrar columnas
+  )
+
+# --- filter() y filter_out() ----
+# Filtrar filas
+datos_vih |>
+  filter(jurisdiccion == "Tucumán")
+
+# Filtrar por dos condiciones
+datos_vih |>
+  filter(casos > 100, poblacion < 1e5)
+
+# Con OR
+datos_vih |>
+  filter(jurisdiccion == "Buenos Aires" | jurisdiccion == "La Pampa")
+
+# Con %in%
+datos_vih |>
+  filter(jurisdiccion %in% c("Buenos Aires", "La Pampa"))
+
+# Con AND
+datos_vih |>
+  filter(anio == "2016" & casos > 200)
+
+# Con XOR
+datos_vih |>
+  filter(xor(anio == "2016", casos > 200))
+
+# Filtrar filas con entre 100 y 150 casos
+datos_vih |>
+  filter(between(casos, 100, 150))
+
+# Filtrar obsevaciones de San Juan, San Luis y Santa Cruz
+datos_vih |>
+  filter(between(jurisdiccion, "San Juan", "Santa Cruz"))
+
+# Excluir filas
+datos_vih |>
+  filter_out(jurisdiccion == "Mendoza")
+
+# ---- arrange() ----
+# Ordenar filas
+datos_vih |>
+  arrange(poblacion)
+
+# Orden descendente
+datos_vih |>
+  arrange(desc(poblacion))
+
+# Otra forma
+datos_vih |>
+  arrange(-poblacion)
+
+# Ordenar por dos variables
+datos_vih |>
+  arrange(jurisdiccion, desc(casos))
+
+# --- mutate() ----
+# Crear nueva variable
+datos_vih |>
+  mutate(tasa = casos / poblacion * 1e5)
+
+# Crear múltiples variables
+datos_vih |>
+  mutate(
+    tasa_cien_mil = casos / poblacion * 100000,
+    tasa_diez_mil = casos / poblacion * 10000
+  )
+
+# Añadir nuevas variables al dataset
+datos_vih <- datos_vih |>
+  mutate(
+    tasa_cien_mil = casos / poblacion * 100000,
+    tasa_diez_mil = casos / poblacion * 10000
+  )
+
+# ---- group_by(), summarise() y count() ----
+# Obtener casos promedio y totales
+datos_vih |>
+  summarise(
+    promedio_casos = mean(casos),
+    casos_totales = sum(casos)
+  )
+
+# Ídem por año
+datos_vih |>
+  group_by(anio) |>
+  summarise(
+    promedio_casos = mean(casos),
+    casos_totales = sum(casos)
+  )
+
+# Por año y jurisdicción
+datos_vih |>
+  group_by(jurisdiccion, anio) |>
+  summarise(
+    tasa = casos / poblacion * 1e5
+  )
+
+# Descartar grupos con ungroup()
+datos_vih |>
+  group_by(jurisdiccion, anio) |>
+  summarise(
+    tasa = casos / poblacion * 1e5
+  ) |>
+  ungroup()
+
+# Descartar grupos dentro de summarise()
+datos_vih |>
+  group_by(jurisdiccion, anio) |>
+  summarise(
+    tasa = casos / poblacion * 1e5,
+    .groups = "drop"
+  )
+
+
+# Obtener una nueva tabla con las tasas crudas de casos notificados de VIH,
+#  por año y jurisdicción, mayores a 20 por 100.000 habitantes,
+# ordenadas de mayor a menor
+datos_vih |> # siempre partimos de los datos
+  group_by(anio, jurisdiccion) |> # agrupamos
+  summarise(tasa = casos / poblacion * 1e5) |> # resumimos
+  filter(tasa > 20) |> # filtramos
+  arrange(desc(tasa)) # ordenamos
+
+
+# Contar observaciones por jurisdicción
+datos_vih |>
+  count(jurisdiccion)
+
+# Contar casos por jurisdicción
+datos_vih |>
+  count(jurisdiccion, wt = casos)
+
+# Otra forma
+datos_vih |>
+  group_by(jurisdiccion) |>
+  summarise(
+    n = sum(casos, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+
+# ---- across() ----
+# Calcular casos y población totales
+datos_vih |>
+  summarise(
+    casos = sum(casos, na.rm = TRUE),
+    poblacion = sum(poblacion, na.rm = TRUE)
+  )
+
+# Mismo resultado usando across()
+datos_vih |>
+  summarise(across(
+    .cols = c(casos, poblacion),
+    .fns = ~ sum(.x)
+  ))
+
+# Convertir año y jurisdicción a factores
+datos_vih |>
+  mutate(
+    jurisdiccion = factor(jurisdiccion),
+    anio = factor(anio)
+  )
+
+# Mismo resultado usando across()
+datos_vih |>
+  mutate(across(
+    .cols = c(jurisdiccion, anio),
+    .fns = ~ factor(.x)
+  ))
+```
+:::
 
 ## Referencias {.unnumbered}

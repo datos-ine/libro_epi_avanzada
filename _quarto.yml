@@ -62,7 +62,7 @@ book:
       - "unidad_1/06_intro_dplyr.qmd"
       - "unidad_1/07_intro_ggplot.qmd"
       - "unidad_1/08_analisis_exploratorio.qmd"
-      # - "unidad_1/09_hoja_estilo.qmd"
+      - "unidad_1/09_hoja_estilo.qmd"
       
 
   # - part: "Unidad 2"
@@ -165,6 +165,9 @@ resources:
   
 # ---- Idioma del documento ----
 lang: es
+language: 
+  crossref-lst-prefix: "Script ejemplo completo"
+  crossref-lst-title: "Ejemplo"
 
 # ---- Salida código de R ----
 execute: 
@@ -177,10 +180,11 @@ license: CC BY-NC
 
 # ---- Autores ----
 # author: 
-#   - name: Christian Ballejo
-#     orcid: 0000-0002-7346-5701
-#   - name: Andrea Silva
-#     orcid: 0000-0002-4791-9706
-#   - name: Tamara Ricardo
-#     orcid: 0000-0002-0921-2611  
+  # - name: Christian Ballejo
+  #   orcid: 0000-0002-7346-5701
+  # - name: Tamara Ricardo
+  #   orcid: 0000-0002-0921-2611
+    
+  # - name: Andrea Silva
+  #   orcid: 0000-0002-4791-9706
 
