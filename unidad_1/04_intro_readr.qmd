@@ -45,7 +45,7 @@ tribble(
   ~Separador , ~Descripción            ,
   ","        , "Coma"                  ,
   ";"        , "Punto y coma"          ,
-  "\\t"      , "Tabulación"            ,
+  # "\\t"      , "Tabulación"            ,
   '" "'      , "Espacio"               ,
   "|"        , "Barra vertical (pipe)"
 ) |>

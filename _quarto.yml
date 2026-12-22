@@ -141,8 +141,8 @@ format:
 
     author-meta: "Christian Ballejo, Andrea Silva y Tamara Ricardo"
 
-  epub:
-    cover-image: logo_curso.png
+  # epub:
+  #   cover-image: logo_curso.png
 
   pdf:
     documentclass: scrbook

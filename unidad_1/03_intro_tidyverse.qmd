@@ -17,7 +17,7 @@ code-copy: false
 source("unidad_1/setup_unidad1.R")
 ```
 
-![](/bg_images/tidyverse.svg){fig-align="center" width="150"}
+![](/bg_images/tidyverse.png){fig-align="center" width="150"}
 
 Tidyverse es el nombre que recibe el conjunto de paquetes desarrollados y/o promovidos por [**Hadley Wickham**](https://en.wikipedia.org/wiki/Hadley_Wickham) (jefe científico en Posit/RStudio) y su equipo, orientado al trabajo de ciencia de datos con R [@tidyverse]. Estos paquetes están diseñados para integrarse de manera coherente, compartiendo una misma filosofía de diseño conocida como [***The tidy tools manifesto***](https://cran.r-project.org/web/packages/tidyverse/vignettes/manifesto.html).
 

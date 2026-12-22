@@ -15,7 +15,7 @@ author:
 source("unidad_1/setup_unidad1.R")
 ```
 
-![](/bg_images/ggplot.svg){fig-align="center" width="150"}
+![](/bg_images/ggplot.png){fig-align="center" width="150"}
 
 El paquete `ggplot2` [@ggplot2] es parte del ecosistema `tidyverse` y se autodefine como una librería para “*crear elegantes visualizaciones de datos utilizando una gramática de gráficos*”. Proporciona una forma intuitiva de construir gráficos basada en [**The Grammar of Graphics**](https://www.springer.com/gp/book/9780387245447) a través de un sistema basado en tres componentes básicos:
 
