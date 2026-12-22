@@ -161,7 +161,7 @@ mainfont: "Calibri"
 
 # ---- Archivos para descargar ----
 resources: 
-  - files/
+  - datos/
   
 # ---- Idioma del documento ----
 lang: es

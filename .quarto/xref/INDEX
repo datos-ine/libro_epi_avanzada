@@ -1,32 +1,32 @@
 {
   "index.qmd": {
-    "index.html": "5dbed9ac"
+    "index.html": "027dadd0"
   },
   "unidad_1/01_intro_R.qmd": {
-    "01_intro_R.html": "ac88f197"
+    "01_intro_R.html": "bf1a4f79"
   },
   "unidad_1/02_intro_RStudio.qmd": {
-    "02_intro_RStudio.html": "9ed8cb49"
+    "02_intro_RStudio.html": "0aab9fc8"
   },
   "unidad_1/03_intro_tidyverse.qmd": {
-    "03_intro_tidyverse.html": "76f675b9"
+    "03_intro_tidyverse.html": "7154e8f7"
   },
   "unidad_1/04_intro_readr.qmd": {
-    "04_intro_readr.html": "4015b0df"
+    "04_intro_readr.html": "4fbf4a1f"
   },
   "unidad_1/05_intro_readxl.qmd": {
-    "05_intro_readxl.html": "110cfc82"
+    "05_intro_readxl.html": "0176810d"
   },
   "unidad_1/06_intro_dplyr.qmd": {
-    "06_intro_dplyr.html": "b80992ef"
+    "06_intro_dplyr.html": "04bdece7"
   },
   "unidad_1/07_intro_ggplot.qmd": {
-    "07_intro_ggplot.html": "3514744e"
+    "07_intro_ggplot.html": "edb1f7a3"
   },
   "unidad_1/08_analisis_exploratorio.qmd": {
-    "08_analisis_exploratorio.html": "7f9d861d"
+    "08_analisis_exploratorio.html": "672e4aac"
   },
   "unidad_1/09_hoja_estilo.qmd": {
-    "09_hoja_estilo.html": "7b9f6f99"
+    "09_hoja_estilo.html": "5235a487"
   }
 }

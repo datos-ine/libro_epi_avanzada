@@ -519,13 +519,13 @@ div.csl-indent {
 
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../bg_images/readxl.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:20.0%"></p>
+<p><img src="../bg_images/readxl.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="150"></p>
 </figure>
 </div>
 <p>Uno de los formatos más comunes para almacenar datos son las hojas de cálculo, en particular las creadas con Microsoft Excel. El paquete <code>readxl</code> <span class="citation" data-cites="readxl">(<a href="#ref-readxl" role="doc-biblioref">Wickham y Bryan 2026</a>)</span>, parte del ecosistema <code>tidyverse</code>, permite leer este tipo de archivos.</p>
 <p><code>readxl</code> es compatible con hojas de cálculo de Excel 97-2003, con extensión <code>.xls</code>, y con versiones más recientes, con extensión <code>.xlsx</code>.</p>
 <p>Una primera función útil es <code>excel_sheets()</code>, que permite conocer y listar los nombres de las hojas contenidas en un archivo Excel (también llamado libro o <em>workbook</em>).</p>
-<p>Por ejemplo, supongamos que tenemos un archivo denominado “<code>datos.xlsx</code><strong>“</strong> y queremos saber por cuantas hojas está compuesto y que nombre tienen:</p>
+<p>Por ejemplo, supongamos que tenemos un archivo denominado <a href="../datos/datos.xlsx">“datos.xlsx”</a>{download} y queremos saber por cuantas hojas está compuesto y que nombre tienen:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl) <span class="co"># Hay que activarlo independientemente de tidyverse</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>

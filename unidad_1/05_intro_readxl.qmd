@@ -12,18 +12,11 @@ author:
 #| warning: false
 #| message: false
 #| id: setup
-# ---- Opciones globales ----
-knitr::opts_chunk$set(
-  fig.align = "center",
-  out.width = "85%",
-  dpi = 300
-)
 
-# ---- Paquetes ----
-library(tidyverse)
+source("unidad_1/setup_unidad1.R")
 ```
 
-![](/bg_images/readxl.png){fig-align="center" width="20%"}
+![](/bg_images/readxl.png){fig-align="center" width="150"}
 
 Uno de los formatos más comunes para almacenar datos son las hojas de cálculo, en particular las creadas con Microsoft Excel. El paquete `readxl` [@readxl], parte del ecosistema `tidyverse`, permite leer este tipo de archivos.
 
@@ -31,7 +24,7 @@ Uno de los formatos más comunes para almacenar datos son las hojas de cálculo,
 
 Una primera función útil es `excel_sheets()`, que permite conocer y listar los nombres de las hojas contenidas en un archivo Excel (también llamado libro o *workbook*).
 
-Por ejemplo, supongamos que tenemos un archivo denominado "`datos.xlsx`**"** y queremos saber por cuantas hojas está compuesto y que nombre tienen:
+Por ejemplo, supongamos que tenemos un archivo denominado ["datos.xlsx"](/datos/datos.xlsx) y queremos saber por cuantas hojas está compuesto y que nombre tienen:
 
 ```{r}
 #| id: readxl1

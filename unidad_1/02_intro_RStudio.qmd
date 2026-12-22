@@ -5,6 +5,7 @@ author:
     orcid: 0000-0002-7346-5701
   - name: Tamara Ricardo
     orcid: 0000-0002-0921-2611
+code-copy: false
 ---
 
 ```{r}
@@ -12,31 +13,11 @@ author:
 #| warning: false
 #| message: false
 #| id: setup
-# ---- Opciones globales ----
-knitr::opts_chunk$set(
-  fig.align = "center",
-  out.width = "85%",
-  dpi = 300
-)
 
-# ---- Paquetes ----
-pacman::p_load(
-  flextable,
-  tidyverse
-)
-
-# ---- Formato tablas ----
-tab_fmt <- function(x) {
-  flextable(x) |>
-    font(fontname = "Calibri", part = "all") |>
-    bg(bg = "#2f2e4e", part = "header") |>
-    color(color = "white", part = "header") |>
-    valign(valign = "top", part = "all") |>
-    autofit()
-}
+source("unidad_1/setup_unidad1.R")
 ```
 
-![](/bg_images/rstudio.png){fig-align="center" width="30%"}
+![](/bg_images/rstudio.png){fig-align="center" width="250"}
 
 RStudio Desktop [(2027, Posit Software)](https://posit.co/products/open-source/rstudio/) es un **entorno de desarrollo integrado** (*IDE*, por sus siglas en inglés) diseñado específicamente para trabajar con el lenguaje R.
 
@@ -274,7 +255,7 @@ Como alternativa, también podemos realizar la instalación desde el editor de s
 
 ```{r}
 #| eval: false
-#| id: cod1
+#| id: rstudio1
 install.packages("nombre_del_paquete", dependencies = TRUE)
 ```
 
@@ -282,7 +263,7 @@ Para instalar y cargar más de un paquete a la vez, se recomienda usar gestores 
 
 ```{r}
 #| eval: false
-#| id: cod2
+#| id: rstudio2
 install.packages("pacman") # Instalamos el gestor de paquetes
 
 pacman::p_load(
@@ -292,7 +273,7 @@ pacman::p_load(
 )
 ```
 
-::: {.callout-warning appearance="minimal" icon="false"}
+::: {.callout-warning appearance="minimal"}
 Para que puedas configurar tu espacio de trabajo sin contratiempos, te invitamos a utilizar el siguiente script de R:
 
 ```{r}
@@ -369,7 +350,7 @@ Para cargar los datos desde un archivo de texto plano usamos el código:
 
 ```{r}
 #| eval: false
-#| id: cod3
+#| id: rstudio3
 datos <- read.xxx("mis_datos.xxx")
 ```
 
@@ -379,7 +360,7 @@ R también permite cargar bases de datos incluidas en paquetes instalados median
 
 ```{r}
 #| eval: false
-#| id: cod4
+#| id: rstudio4
 data(nombre_datos)
 
 datos <- nombre_datos
@@ -387,7 +368,7 @@ datos <- nombre_datos
 
 ## Air
 
-![](/bg_images/air.png){fig-align="center" width="20%"}
+![](/bg_images/air.png){fig-align="center" width="150"}
 
 Las versiones más recientes de RStudio permiten usar [Air](https://posit-dev.github.io/air/), un formateador de código de alto rendimiento desarrollado en Rust. Esta herramienta aplica de manera automática los estándares de estilo recomendados, optimizando la legibilidad y simplificando el mantenimiento de los scripts.
 
@@ -399,19 +380,59 @@ Una vez activado, Air formateará automáticamente los scripts al guardar (`Ctrl
 
 ![](img/air_format.png){fig-align="center"}
 
-
 ## Buenas prácticas
 
 Adoptar buenas prácticas desde el inicio mejora la reproducibilidad, facilita el trabajo colaborativo y reduce errores. Algunas recomendaciones clave son:
 
 - Trabajar **siempre** dentro de un **proyecto de RStudio** (`.Rproj`). Esto permite organizar los archivos, mantener rutas relativas consistentes y acceder a funcionalidades específicas como control de versiones o panel de archivos integrados.
 
-- Incluir al comienzo de cada script las líneas de **activación de paquetes** necesarios, utilizando la función `library()` (`pacman::p_load()` si se usa gestor de paquetes).
+- Incluir al comienzo de cada script las líneas de **activación de paquetes** necesarios, utilizando la función `library()` o `pacman::p_load()` (si se usa el gestor de paquetes).
 
 - **Cargar los datos** una vez activados los paquetes, para garantizar que todas las funciones requeridas estén disponibles.
 
 - Documentar el código mediante **comentarios** iniciados con `#`. Esto permite entender qué hace cada bloque de código, facilitando futuras modificaciones o revisiones.
 
-- **Usar espacios e indentación adecuada** para mejorar la legibilidad. Esto es especialmente importante en estructuras anidadas (como condicionales, bucles o funciones).
+- **Usar espacios e indentación adecuada** para mejorar la legibilidad, especialmente cuando se trabaja con estructura anidadas (como condicionales, bucles o funciones). Se recomienda activar Air para formatear el código automáticamente al guardar los cambios.
+
+A continuación se muestra un ejemplo de script siguiendo las recomendaciones anteriores:
+
+```{r}
+#| eval: false
+#| id: rstudio5
+# Ejemplo de script de R
+# Autor/a:
+# Fecha modificación:
+
+# Cargar paquetes -----
+# library(tidyverse) # Cargar paquetes individualmente
+
+# Usar un gestor de paquetes
+pacman::p_load(
+  janitor,
+  tidyverse
+)
+
+# Cargar datos -----
+datos <- read.csv("datos.csv")
+
+# Análisis exploratorio ----
+glimpse(datos)
+
+tabyl(datos, sexo, edad)
+
+datos |>
+  ggplot(aes(x = sexo, y = edad)) +
+  geom_boxplot()
+```
+
+::: {.callout-warning appearance="simple"}
+## Positron
+
+[Positron](https://positron.posit.co/) es un entorno de desarrollo integrado (IDE) creado por Posit, la empresa detrás de RStudio, y pensado especialmente para la ciencia de datos. Está construido sobre Code OSS, la base de código abierto de Visual Studio Code, por lo que hereda su amplio ecosistema de extensiones y su flexibilidad de configuración. A esto suma herramientas propias del análisis de datos, como una consola interactiva, un explorador de variables y un visor de datos, con soporte nativo para R y Python en un mismo entorno.
+
+![](img/positron.png){fig-align="center"}
+
+Positron también se integra con Quarto, lo que permite escribir, ejecutar y renderizar documentos y libros reproducibles sin salir del editor. Además, ofrece integración con GitHub, con Air y con asistentes de IA opcionales. Quienes ya conocen RStudio pueden trabajar con cualquiera de los dos entornos, teniendo en cuenta que Positron no requiere proyectos de R (archivos `.Rproj`), sino que trata cada carpeta abierta como un proyecto.
+:::
 
 ## Referencias {.unnumbered}

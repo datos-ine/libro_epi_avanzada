@@ -12,86 +12,11 @@ author:
 #| warning: false
 #| message: false
 #| id: setup
-# ---- Opciones globales ----
-knitr::opts_chunk$set(
-  fig.align = "center",
-  out.width = "85%",
-  dpi = 300
-)
 
-# ---- Paquetes ----
-pacman::p_load(
-  flextable,
-  tidyverse
-)
-
-# ---- Datos de ejemplo ----
-datos_vih <- tribble(
-  ~jurisdiccion         , ~anio , ~casos , ~poblacion ,
-  "Buenos Aires"        ,  2017 ,   1084 ,   16954200 ,
-  "Buenos Aires"        ,  2018 ,    962 ,   17120600 ,
-  "CABA"                ,  2017 ,    548 ,    3046000 ,
-  "CABA"                ,  2018 ,    419 ,    3042000 ,
-  "Catamarca"           ,  2017 ,     56 ,     406660 ,
-  "Catamarca"           ,  2018 ,     52 ,     411810 ,
-  "Chaco"               ,  2017 ,     11 ,    1096900 ,
-  "Chaco"               ,  2018 ,     10 ,    1069500 ,
-  "Chubut"              ,  2017 ,     92 ,     589040 ,
-  "Chubut"              ,  2018 ,     98 ,     600380 ,
-  "Córdoba"             ,  2017 ,    398 ,    3643540 ,
-  "Córdoba"             ,  2018 ,    375 ,    3679590 ,
-  "Corrientes"          ,  2017 ,    101 ,    1086860 ,
-  "Corrientes"          ,  2018 ,    107 ,    1097730 ,
-  "Entre Ríos"          ,  2017 ,    118 ,    1337490 ,
-  "Entre Ríos"          ,  2018 ,    112 ,    1345760 ,
-  "Formosa"             ,  2017 ,     63 ,     583230 ,
-  "Formosa"             ,  2018 ,     58 ,     583940 ,
-  "Jujuy"               ,  2017 ,    141 ,     742420 ,
-  "Jujuy"               ,  2018 ,    129 ,     750110 ,
-  "La Pampa"            ,  2017 ,     64 ,     347360 ,
-  "La Pampa"            ,  2018 ,     69 ,     349370 ,
-  "La Rioja"            ,  2017 ,     14 ,     380720 ,
-  "La Rioja"            ,  2018 ,     11 ,     386530 ,
-  "Mendoza"             ,  2017 ,    276 ,    1939030 ,
-  "Mendoza"             ,  2018 ,    261 ,    1968740 ,
-  "Misiones"            ,  2017 ,     54 ,    1242010 ,
-  "Misiones"            ,  2018 ,     61 ,    1273250 ,
-  "Neuquén"             ,  2017 ,    104 ,     635440 ,
-  "Neuquén"             ,  2018 ,     97 ,     643660 ,
-  "Río Negro"           ,  2017 ,    108 ,     719040 ,
-  "Río Negro"           ,  2018 ,    103 ,     728760 ,
-  "Salta"               ,  2017 ,    231 ,    1370960 ,
-  "Salta"               ,  2018 ,    224 ,    1389220 ,
-  "San Juan"            ,  2017 ,     95 ,     753680 ,
-  "San Juan"            ,  2018 ,     91 ,     761410 ,
-  "San Luis"            ,  2017 ,     79 ,     492780 ,
-  "San Luis"            ,  2018 ,     82 ,     501640 ,
-  "Santa Cruz"          ,  2017 ,     62 ,     339300 ,
-  "Santa Cruz"          ,  2018 ,     57 ,     349290 ,
-  "Santa Fe"            ,  2017 ,    212 ,    3418080 ,
-  "Santa Fe"            ,  2018 ,    198 ,    3436260 ,
-  "Santiago del Estero" ,  2017 ,     49 ,     959500 ,
-  "Santiago del Estero" ,  2018 ,     44 ,     973240 ,
-  "Tierra del Fuego"    ,  2017 ,     37 ,     160930 ,
-  "Tierra del Fuego"    ,  2018 ,     33 ,     165300 ,
-  "Tucumán"             ,  2017 ,    242 ,    1644660 ,
-  "Tucumán"             ,  2018 ,    235 ,    1671320
-)
-
-
-# ---- Formato tablas ----
-tab_fmt <- function(x) {
-  flextable(x) |>
-    font(fontname = "Calibri", part = "all") |>
-    bg(bg = "#2f2e4e", part = "header") |>
-    color(color = "white", part = "header") |>
-    color(j = 1, color = "purple", part = "body") |>
-    valign(valign = "top", part = "all") |>
-    autofit()
-}
+source("unidad_1/setup_unidad1.R")
 ```
 
-![](/bg_images/dplyr.svg){fig-align="center" width="25%"}
+![](/bg_images/dplyr.svg){fig-align="center" width="150"}
 
 El paquete `dplyr` [@dplyr] fue desarrollado por *Hadley Wickham* como una versión optimizada del paquete `plyr` [@plyr].
 
@@ -141,7 +66,7 @@ También se puede activar en forma independiente:
 
 ```{r}
 #| eval: false
-#| id: cod1
+#| id: dplyr1
 library(dplyr)
 ```
 
@@ -152,7 +77,7 @@ Para comprender mejor el uso de los "verbos" de manipulación de datos de `dplyr
 Podemos obtener un resumen rápido de las variables incluídas en el dataset usando la función `glimpse()`:
 
 ```{r}
-#| id: dplyr1
+#| id: dplyr2
 glimpse(datos_vih)
 ```
 
@@ -163,7 +88,7 @@ La función `select()` permite elegir columnas específicas de un conjunto de da
 Seleccionar todas las variables excepto `poblacion`:
 
 ```{r}
-#| id: dplyr2
+#| id: dplyr3
 datos_vih |>
   select(-poblacion)
 ```
@@ -171,7 +96,7 @@ datos_vih |>
 Otra forma para el mismo resultado anterior (mediante el operador rango `:`):
 
 ```{r}
-#| id: dplyr3
+#| id: dplyr4
 datos_vih |>
   select(jurisdiccion:casos)
 ```
@@ -179,7 +104,7 @@ datos_vih |>
 Seleccionar solamente las variables `jurisdiccion` y `casos`:
 
 ```{r}
-#| id: dplyr4
+#| id: dplyr5
 datos_vih |>
   select(jurisdiccion, casos)
 ```
@@ -187,7 +112,7 @@ datos_vih |>
 Lo mismo que el ejemplo anterior, pero usando la posición de las columnas:
 
 ```{r}
-#| id: dplyr5
+#| id: dplyr6
 datos_vih |>
   select(1, 3)
 ```
@@ -195,7 +120,7 @@ datos_vih |>
 Mover la variable `año` al inicio y mantener todas las demás:
 
 ```{r}
-#| id: dplyr6
+#| id: dplyr7
 datos_vih |>
   select("anio", everything())
 ```
@@ -203,7 +128,7 @@ datos_vih |>
 La función `relocate()` es un caso especial de `select` que permite moverde lugar las columnas:
 
 ```{r}
-#| id: dplyr7
+#| id: dplyr8
 datos_vih |>
   relocate(anio, everything())
 
@@ -218,7 +143,7 @@ datos_vih |>
 Cambiar el nombre de una de la variable año y mover al inicio:
 
 ```{r}
-#| id: dplyr8
+#| id: dplyr9
 datos_vih |>
   select(año = anio, everything())
 
@@ -258,7 +183,7 @@ En cambio, `rename()` permite cambiar el nombre de una o más variables sin elim
 Ejemplo: renombrar la variable `pob` como `población`:
 
 ```{r}
-#| id: dplyr9
+#| id: dplyr10
 datos_vih |>
   rename("población" = poblacion)
 ```
@@ -266,7 +191,7 @@ datos_vih |>
 Se puede renombrar una serie de columnas usando `rename_with()`, por ejemplo para agregar el prefijo `"n_"` a las variables de conteo:
 
 ```{r}
-#| id: dplyr10
+#| id: dplyr11
 datos_vih |>
   rename_with(
     .cols = c(casos, poblacion), # Columnas a renombrar
@@ -281,7 +206,7 @@ La función `filter()` permite seleccionar filas de un conjunto de datos, produc
 Veamos un ejemplo sencillo con nuestros datos:
 
 ```{r}
-#| id: dplyr11
+#| id: dplyr12
 datos_vih |>
   filter(jurisdiccion == "Tucumán")
 ```
@@ -320,7 +245,7 @@ Cuando usamos múltiples argumentos separados por coma dentro de `filter()`, est
 Por ejemplo, filtramos las observaciones que cumplan que `casos` sea mayor a 100 **y** que `pob` sea menor a 1.000.000:
 
 ```{r}
-#| id: dplyr12
+#| id: dplyr13
 datos_vih |>
   filter(casos > 100, poblacion < 1e5)
 ```
@@ -328,7 +253,7 @@ datos_vih |>
 Para combinar condiciones dentro de una misma variable usamos el operador OR (`|`) o, de forma más práctica, `%in%`:
 
 ```{r}
-#| id: dplyr13
+#| id: dplyr14
 # Con OR
 datos_vih |>
   filter(jurisdiccion == "Buenos Aires" | jurisdiccion == "La Pampa")
@@ -341,7 +266,7 @@ datos_vih |>
 En el siguiente ejemplo, filtramos observaciones del año 2016 con más de 200 casos. El uso de `&` es equivalente al uso de coma:
 
 ```{r}
-#| id: dplyr14
+#| id: dplyr15
 datos_vih |>
   filter(anio == "2016" & casos > 200)
 ```
@@ -349,7 +274,7 @@ datos_vih |>
 Por último, podemos usar `xor()` para seleccionar observaciones que cumplan **solo una** de las condiciones, pero no ambas. Por ejemplo, el siguiente filtro selecciona registros donde el año sea 2016 ó los casos sean mayores a 200, pero no ambos al mismo tiempo (es decir que no se den ambos en `TRUE`):
 
 ```{r}
-#| id: dplyr15
+#| id: dplyr16
 datos_vih |>
   filter(xor(anio == "2018", casos > 200))
 ```
@@ -357,7 +282,7 @@ datos_vih |>
 La función `between()` permite seleccionar según un rango de valores numéricos o niveles de una variable categórica:
 
 ```{r}
-#| id: dplyr16
+#| id: dplyr17
 # Filtrar filas con entre 100 y 150 casos
 datos_vih |>
   filter(between(casos, 100, 150))
@@ -370,7 +295,7 @@ datos_vih |>
 La función `filter_out()` equivale a usar el operador `!` para negar una condición. Por ejemplo, si quisiéramos excluir todos los datos de la provincia de Mendoza:
 
 ```{r}
-#| id: dplyr17
+#| id: dplyr18
 datos_vih |>
   filter_out(jurisdiccion == "Mendoza")
 ```
@@ -382,7 +307,7 @@ La función `arrange()` se utiliza para ordenar las filas de un conjunto de dato
 Ordenamos la tabla por la variable `pob` (forma ascendente predeterminada):
 
 ```{r}
-#| id: dplyr18
+#| id: dplyr19
 datos_vih |>
   arrange(poblacion)
 ```
@@ -390,7 +315,7 @@ datos_vih |>
 Para ordenar en forma descendente podemos utilizar `desc()` dentro de los argumentos de `arrange()`:
 
 ```{r}
-#| id: dplyr19
+#| id: dplyr20
 datos_vih |>
   arrange(desc(poblacion))
 ```
@@ -398,7 +323,7 @@ datos_vih |>
 Que equivale a:
 
 ```{r}
-#| id: dplyr20
+#| id: dplyr21
 datos_vih |>
   arrange(-poblacion)
 ```
@@ -406,7 +331,7 @@ datos_vih |>
 Podemos combinar ordenamientos. Por ejemplo, en forma alfabética ascendente para `jusrisdiccion` y luego numérica descendente para `casos`:
 
 ```{r}
-#| id: dplyr21
+#| id: dplyr22
 datos_vih |>
   arrange(jurisdiccion, desc(casos))
 ```
@@ -418,7 +343,7 @@ Esta función nos permite transformar variables dentro de un conjunto de datos. 
 Por ejemplo, podríamos querer calcular tasas crudas para cada jurisdicción y año, en función del número de casos y de la población total:
 
 ```{r}
-#| id: dplyr22
+#| id: dplyr23
 datos_vih |>
   mutate(tasa = casos / poblacion * 1e5)
 ```
@@ -428,7 +353,7 @@ En este caso, `mutate()` calcula la tasa cruda por 100.000 habitantes e incorpor
 También se pueden construir múltiples variables en la misma expresión, solamente separadas por comas:
 
 ```{r}
-#| id: dplyr23
+#| id: dplyr24
 datos_vih |>
   mutate(
     tasa_cien_mil = casos / poblacion * 100000,
@@ -440,7 +365,7 @@ Si deseamos que estas nuevas variables se incorporen de forma permanente al conj
 
 ```{r}
 #| eval: false
-#| id: dplyr24
+#| id: dplyr25
 datos_vih <- datos_vih |>
   mutate(
     tasa_cien_mil = casos / poblacion * 100000,
@@ -500,7 +425,7 @@ Estas dos funciones suelen utilizan en conjunto para calcular **resúmenes estad
 Por ejemplo:
 
 ```{r}
-#| id: dplyr25
+#| id: dplyr26
 datos_vih |>
   summarise(
     promedio_casos = mean(casos),
@@ -515,7 +440,7 @@ La función `group_by()` permite definir grupos dentro del conjunto de datos seg
 Por ejemplo, si queremos calcular los mismos indicadores por año:
 
 ```{r}
-#| id: dplyr26
+#| id: dplyr27
 datos_vih |>
   group_by(anio) |>
   summarise(
@@ -529,7 +454,7 @@ El resultado es una tabla con una fila por cada año, mostrando los valores corr
 También es posible agrupar por más de una variable. Por ejemplo, calcular una tasa por jurisdicción y año:
 
 ```{r}
-#| id: dplyr27
+#| id: dplyr28
 datos_vih |>
   group_by(jurisdiccion, anio) |>
   summarise(
@@ -540,7 +465,7 @@ datos_vih |>
 Después de usar `group_by()`, los datos permanecen agrupados. Si se desea continuar trabajando sin esa estructura, se puede utilizar la función `ungroup()` o el argumento `.groups = "drop"` dentro de `summarise()`:
 
 ```{r}
-#| id: dplyr28
+#| id: dplyr29
 # Descartar grupos con ungroup()
 datos_vih |>
   group_by(jurisdiccion, anio) |>
@@ -594,7 +519,7 @@ Veamos un ejemplo que integra muchas de las funciones vistas hasta ahora:
 > Obtener una nueva tabla con las tasas crudas de casos notificados de VIH, por año y jurisdicción, **mayores a 20 por 100.000 habitantes**, ordenadas de **mayor a menor**.
 
 ```{r}
-#| id: dplyr29
+#| id: dplyr30
 datos_vih |> # siempre partimos de los datos
   group_by(anio, jurisdiccion) |> # agrupamos
   summarise(tasa = casos / poblacion * 1e5) |> # resumimos
@@ -621,7 +546,7 @@ Tiene un par de argumentos opcionales:
 Un ejemplo básico de su uso es contar las observaciones por cada valor único de la variable `jurisdiccion` en el conjunto de datos:
 
 ```{r}
-#| id: dplyr30
+#| id: dplyr31
 datos_vih |>
   count(jurisdiccion)
 ```
@@ -629,7 +554,7 @@ datos_vih |>
 Usando el argumento `wt` obtenemos el conteo de casos por jurisdicción:
 
 ```{r}
-#| id: dplyr31
+#| id: dplyr32
 datos_vih |>
   count(jurisdiccion, wt = casos)
 ```
@@ -637,7 +562,7 @@ datos_vih |>
 Lo cual es equivalente a:
 
 ```{r}
-#| id: dplyr32
+#| id: dplyr33
 datos_vih |>
   group_by(jurisdiccion) |>
   summarise(
@@ -651,7 +576,7 @@ datos_vih |>
 Permite aplicar una misma función a varias columnas dentro de `mutate()` o `summarise()`. Por ejemplo, queremos obtener el total de casos y habitantes:
 
 ```{r}
-#| id: dplyr33
+#| id: dplyr34
 datos_vih |>
   summarise(
     casos = sum(casos, na.rm = TRUE),
@@ -669,7 +594,7 @@ datos_vih |>
 Si quisiéramos convertir año y jurisdicción a factores:
 
 ```{r}
-#| id: dplyr34
+#| id: dplyr35
 datos_vih |>
   mutate(
     jurisdiccion = factor(jurisdiccion),
@@ -689,9 +614,10 @@ datos_vih |>
 ```{r}
 #| eval: false
 #| code-fold: true
+#| code-summary: Click para mostrar el código
 #| lst-label: lst-dplyr
-#| lst-cap: Descargar script ejemplo completo dplyr
-#| id: script-dplyr
+#| lst-cap: Script ejemplo completo dplyr
+#| id: script-dplyr-full
 
 # Cargar paquetes --------------------------------------------------------
 library(tidyverse)

@@ -10,15 +10,8 @@ author:
 #| warning: false
 #| message: false
 #| id: setup
-# ---- Opciones globales ----
-knitr::opts_chunk$set(
-  fig.align = "center",
-  out.width = "85%",
-  dpi = 300
-)
 
-# ---- Paquetes ----
-library(tidyverse)
+source("unidad_1/setup_unidad1.R")
 ```
 
 ## Convenciones de estilo R

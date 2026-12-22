@@ -12,31 +12,11 @@ author:
 #| warning: false
 #| message: false
 #| id: setup
-# ---- Opciones globales ----
-knitr::opts_chunk$set(
-  fig.align = "center",
-  out.width = "85%",
-  dpi = 300
-)
 
-# ---- Paquetes ----
-pacman::p_load(
-  flextable,
-  tidyverse
-)
-
-# ---- Formato tablas ----
-tab_fmt <- function(x) {
-  flextable(x) |>
-    font(fontname = "Calibri", part = "all") |>
-    bg(bg = "#2f2e4e", part = "header") |>
-    color(color = "white", part = "header") |>
-    color(j = 1, color = "purple", part = "body") |>
-    autofit()
-}
+source("unidad_1/setup_unidad1.R")
 ```
 
-![](/bg_images/readr.png){fig-align="center" width="20%"}
+![](/bg_images/readr.png){fig-align="center" width="150"}
 
 El paquete `readr` [@readr] contiene funciones similares a las de la familia `read.table()` de R base, pero desarrollados bajo el ecosistema `tidyverse`.
 
@@ -62,16 +42,16 @@ Otro aspecto a considerar es el carácter **separador** utilizado para indicar l
 #| id: tab1
 # --- Datos ---
 tribble(
-  ~Separador              , ~Descripción   ,
-  ","                     , "Coma"         ,
-  ";"                     , "Punto y coma" ,
-  "\\t"                   , "Tabulación"   ,
-  '" "'                   , "Espacio"      ,
-  "|"                     , "Barra vertical (pipe)"
+  ~Separador , ~Descripción            ,
+  ","        , "Coma"                  ,
+  ";"        , "Punto y coma"          ,
+  "\\t"      , "Tabulación"            ,
+  '" "'      , "Espacio"               ,
+  "|"        , "Barra vertical (pipe)"
 ) |>
 
   # --- Tabla ---
-  tab_fmt() 
+  tab_fmt()
 ```
 
 
@@ -93,7 +73,7 @@ tribble(
   "read_fwf()"   , "Archivos con columnas de ancho fijo"                        ,
   "read_table()" , "Archivos formato tabla con columnas separadas por espacios" ,
   "read_log()"   , "Archivos log web"
-)|>
+) |>
 
   # --- Tabla ---
   tab_fmt() |>
@@ -141,12 +121,12 @@ info <- datos |>
 library(readr)
 ```
 
-A modo de ejemplo, leeremos "ejemplo_datos.csv" un archivo sin cabecera separado por comas:
+A modo de ejemplo, leeremos un archivo sin cabecera separado por comas:
 
 ```{r}
 #| eval: false
 #| id: readr2
-datos <- read_csv("datos/ejemplo-datos.csv", col_names = FALSE)
+datos <- read_csv("datos/ejemplo_datos.csv", col_names = FALSE)
 
 datos
 ```
@@ -229,11 +209,11 @@ tribble(
   "write_csv2()" , "Escribe archivos separados por punto y coma (CSV)"                              ,
   "read_tsv()"   , "Escribe archivos separados por tabulaciones"                                    ,
   "read_delim()" , "Escribe archivos archivos separados con delimitadores definidos por el usuario"
-)|>
+) |>
 
   # --- Tabla ---
   tab_fmt() |>
-  color(j = 1, color = "purple", part = "body") 
+  color(j = 1, color = "purple", part = "body")
 ```
 
 

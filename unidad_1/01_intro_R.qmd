@@ -5,6 +5,7 @@ author:
     orcid: 0000-0002-7346-5701
   - name: Tamara Ricardo
     orcid: 0000-0002-0921-2611
+code-copy: false
 ---
 
 ```{r}
@@ -12,28 +13,8 @@ author:
 #| warning: false
 #| message: false
 #| id: setup
-# ---- Opciones globales ----
-knitr::opts_chunk$set(
-  fig.align = "center",
-  out.width = "85%",
-  dpi = 300
-)
 
-# ---- Paquetes ----
-pacman::p_load(
-  flextable,
-  tidyverse
-)
-
-# ---- Formato tablas ----
-tab_fmt <- function(x) {
-  flextable(x) |>
-    font(fontname = "Calibri", part = "all") |>
-    bg(bg = "#2f2e4e", part = "header") |>
-    color(color = "white", part = "header") |>
-    valign(valign = "top", part = "all") |>
-    autofit()
-}
+source("unidad_1/setup_unidad1.R")
 ```
 
 [![Artwork por \@allison_horst](/bg_images/intro_R.png){fig-align="center" width="600"}](https://allisonhorst.com/)
@@ -80,7 +61,6 @@ Aunque R es considerado un dialecto de S, existen diferencias importantes en el 
 
 El software está desarrollado principalmente en lenguaje C++, con algunas rutinas en Fortran. El nombre “R” hace referencia a las iniciales de sus creadores: Ross y Robert. Actualmente, R es mantenido por un grupo internacional de desarrolladores voluntarios conocido como el [**Core Development Team**](https://www.r-project.org/contributors.html).
 
-
 ## Características generales del lenguaje
 
 R posee una **sintaxis textual precisa**. Como en otros lenguajes de programación, la escritura debe ser exacta: distingue entre mayúsculas y minúsculas (*case sensitive*), y cada línea escrita en la consola comienza con el símbolo `>` (*prompt*[^01_intro_r-1]).
@@ -104,11 +84,17 @@ La documentación es una tarea fundamental en cualquier lenguaje de programació
 En R, la documentación de los scripts se realiza a través de **comentarios**, indicados con el símbolo `#`. Todo lo que sigue a ese símbolo es ignorado por el intérprete cuando se ejecute el código, por lo que también es útil cuando queremos evitar que un código se ejecute.
 
 ```{r}
-#| id: cod1
+#| id: r1
 # Esto es una línea de comentario y el intérprete no la ejecuta
 1 + 5 + 7 + 9 # Los comentarios también pueden colocarse a la derecha del código
 
 # sqrt(5)  # También se pueden usar para desactivar código
+
+# Esto es una línea de título de sección (al menos 4 guiones al final) ----
+
+## Esto es una línea de subtítulo ----
+
+### Esto es una línea de subtítulo nivel 2 ----
 ```
 
 A la hora de documentar es preferible abusar de estos comentarios que no utilizarlos.
@@ -125,7 +111,7 @@ Siempre una función devuelve un resultado, un valor o realiza una acción:
 
 ```{r}
 #| eval: false
-#| id: cod2
+#| id: r2
 nombre_de_la_función(arg_1, arg_2, arg_n)
 ```
 
@@ -135,7 +121,7 @@ La sintaxis habitual de una función es la siguiente:
 
 ```{r}
 #| eval: false
-#| id: cod3
+#| id: r3
 funcion(arg1, arg2, arg3, ...)
 ```
 
@@ -143,7 +129,7 @@ Los títulos de los argumentos pueden escribirse y mediante un igual agregar el 
 
 ```{r}
 #| eval: false
-#| id: cod4
+#| id: r4
 funcion(arg1 = 32, arg2 = 5, arg3 = 65, ...)
 ```
 
@@ -151,7 +137,7 @@ Se puede omitir el título del argumento y escribir directamente el valor, pero 
 
 ```{r}
 #| eval: false
-#| id: cod5
+#| id: r5
 funcion(32, 5, 65, ...)
 ```
 
@@ -159,7 +145,7 @@ Los valores numéricos, lógicos, especiales y objetos van escritos en forma dir
 
 ```{r}
 #| eval: false
-#| id: cod6
+#| id: r6
 funcion(arg1 = 3, arg2 = NA, arg3 = TRUE, arg4 = "less", arg5 = x, ...)
 ```
 
@@ -190,7 +176,6 @@ Para evitar estos inconvenientes, R intenta resolver automáticamente las depend
 El lenguaje R es muy preciso en su sintaxis. Cometer errores al escribir funciones u objetos es común durante el aprendizaje, y el intérprete de R devuelve mensajes de error cuando detecta algo incorrecto.
 
 Uno de los aspectos clave a tener en cuenta es que R **distingue entre mayúsculas y minúsculas** (*case sensitive*), por lo que no es lo mismo escribir `a` que `A`.
-
 
 ```{dot}
 //| echo: false 
@@ -255,7 +240,7 @@ Ocurre cuando R no puede interpretar una línea de código porque algo está mal
 Por ejemplo la función `rep()` repite valores una cantidad de veces. Tiene dos argumentos, `x` donde se coloca el valor a repetir y `times` donde se define la cantidad de veces:
 
 ```{r}
-#| id: cod7
+#| id: r7
 rep(x = 3, times = 4) # repetimos 4 veces 3 con rep()
 ```
 
@@ -263,7 +248,7 @@ Si nos olvidamos de cerrar el paréntesis:
 
 ```{r}
 #| error: true
-#| id: cod8
+#| id: r8
 rep(x = 3, times = 4
 ```
 
@@ -271,7 +256,7 @@ Si omitimos la coma entre argumentos:
 
 ```{r}
 #| error: true
-#| id: cod9
+#| id: r9
 rep(x = 3 times = 4)
 ```
 
@@ -279,7 +264,7 @@ Si usamos un nombre de argumento no válido:
 
 ```{r}
 #| error: true
-#| id: cod10
+#| id: r10
 rep(y = 3, times = 4)
 ```
 
@@ -287,7 +272,7 @@ Si escribimos mal el nombre de la función:
 
 ```{r}
 #| error: true
-#| id: cod11
+#| id: r11
 rop(x = 3, times = 4)
 ```
 
@@ -310,7 +295,7 @@ Este tipo de error se produce cuando R no reconoce un objeto utilizado en el có
 Volvamos al ejemplo anterior, ahora repitiendo un valor tipo `character`:
 
 ```{r}
-#| id: cod12
+#| id: r12
 rep(x = "A", times = 4) # repetimos 4 veces "A" con rep()
 ```
 
@@ -318,7 +303,7 @@ Si olvidamos las comillas:
 
 ```{r}
 #| error: true
-#| id: cod13
+#| id: r13
 rep(x = A, times = 4) # repetimos 4 veces A con rep()
 ```
 
@@ -328,7 +313,7 @@ Son aquellos que se generan por causas distintas a errores de sintaxis o de obje
 
 ```{r}
 #| error: true
-#| id: cod14
+#| id: r14
 "x" + 10
 ```
 
@@ -338,7 +323,7 @@ Veamos otro ejemplo:
 
 ```{r}
 #| error: true
-#| id: cod15
+#| id: r15
 t.test(1)
 ```
 
@@ -348,7 +333,7 @@ Otro caso frecuente ocurre cuando se intenta acceder a una posición inexistente
 
 ```{r}
 #| error: true
-#| id: cod16
+#| id: r16
 x <- c(1, 2, 3)
 x[[5]]
 ```
@@ -365,7 +350,7 @@ Por ejemplo:
 
 ```{r}
 #| warning: true
-#| id: cod17
+#| id: r17
 log(-1)
 ```
 
@@ -377,21 +362,21 @@ Todas las declaraciones donde se crean objetos usan el símbolo de asignación `
 
 ```{r}
 #| eval: false
-#| id: cod18
+#| id: r18
 nombre_objeto <- valor
 ```
 
 Veámoslo en un ejemplo:
 
 ```{r}
-#| id: cod19
+#| id: r19
 a <- 1
 ```
 
 En este caso asignamos el valor 1 al objeto `a`. El objeto `a` es un vector de una posición (un solo valor). Si llamamos al objeto, el intérprete devuelve el valor asignado previamente:
 
 ```{r}
-#| id: cod20
+#| id: r20
 a
 ```
 
@@ -489,7 +474,7 @@ Sin embargo, cada una de estas clases de datos no se encuentran de manera aislad
 En RStudio, el sistema de colores ayuda a distinguir los tipos de valores:
 
 ```{r}
-#| id: cod21
+#| id: r21
 # Número
 1111
 
@@ -652,7 +637,7 @@ Los atributos principales son:
 El vector más simple contiene un solo dato, por ejemplo un vector de longitud 1 y tipo `numeric`:
 
 ```{r}
-#| id: cod22
+#| id: r22
 vec1 <- 1
 vec1
 ```
@@ -660,7 +645,7 @@ vec1
 Otro vector más grande por ejemplo podría ser `(1, 5, 2)`. En este caso también es del tipo `numeric` pero tiene una longitud de 3 elementos:
 
 ```{r}
-#| id: cod23
+#| id: r23
 vec2 <- c(1, 5, 2)
 vec2
 ```
@@ -670,7 +655,7 @@ Para concatenar elementos usamos la función `c()`, dentro de la cual van los va
 Para conocer la longitud del vector usamos:
 
 ```{r}
-#| id: cod24
+#| id: r24
 length(vec2)
 ```
 
@@ -679,7 +664,7 @@ Nos informa que `vec2` tiene 3 elementos.
 Para conocer el tipo de dato ejecutamos:
 
 ```{r}
-#| id: cod25
+#| id: r25
 class(vec2)
 ```
 
@@ -688,7 +673,7 @@ Podemos ver que los datos almacenados en este segundo ejemplo cumplen con la def
 Veamos un ejemplo de asignación de otro tipo de dato atómico, como es el `character`:
 
 ```{r}
-#| id: cod26
+#| id: r26
 vec3 <- "Hola"
 vec3
 ```
@@ -696,14 +681,14 @@ vec3
 Siempre que escribamos contenido de tipo `character` debemos hacerlo entre comillas. En este caso generamos el vector `vec3` con el contenido `"Hola"`, que, a pesar de ser una palabra compuesta de varios caracteres, dentro del vector `vec3` esta ocupa una sola posición:
 
 ```{r}
-#| id: cod27
+#| id: r27
 length(vec3)
 ```
 
 Respecto al tipo de dato si usamos la función `class()` tendremos:
 
 ```{r}
-#| id: cod28
+#| id: r28
 class(vec3)
 ```
 
@@ -722,7 +707,7 @@ Existen de dos tipos: factores nominales y factores ordinales. En el caso del se
 Normalmente, obtenemos un tipo `factor` de convertir un vector u otro tipo de objeto con caracteres, pero para mostrar un ejemplo lo realizamos con la función `factor()`:
 
 ```{r}
-#| id: cod29
+#| id: r29
 factor1 <- factor(
   x = c("a", "b", "a", "c", "b", "a"),
   levels = c("a", "b", "c")
@@ -747,7 +732,7 @@ Desde el punto de vista estructural, un *dataframe* está compuesto por una seri
 Veamos un ejemplo:
 
 ```{r}
-#| id: cod30
+#| id: r30
 # Historia clínica
 HC <- c("F324", "G21", "G34", "F231")
 
@@ -796,13 +781,14 @@ tribble(
   # --- Tabla ---
   tab_fmt() |>
   merge_v() |>
+  color(j = 1, color = "black", part = "body") |>
   color(j = 2, color = "purple", part = "body")
 ```
 
 Los operadores aritméticos se utilizan como si el lenguaje fuese una calculadora:
 
 ```{r}
-#| id: cod31
+#| id: r31
 # Suma
 2 + 5
 
@@ -822,7 +808,7 @@ Los operadores aritméticos se utilizan como si el lenguaje fuese una calculador
 También se pueden hacer operaciones con los objetos que almacenan valores numéricos:
 
 ```{r}
-#| id: cod32
+#| id: r32
 a <- 3
 
 b <- 6
@@ -833,7 +819,7 @@ b <- 6
 Y funciona con objetos con más de un elemento, aplicando aritmética vectorial, donde las operaciones se realizan elemento a elemento:
 
 ```{r}
-#| id: cod33
+#| id: r33
 a <- c(1, 2, 3)
 
 a * 3
@@ -842,19 +828,18 @@ a * 3
 O bien, con operaciones entre los objetos, donde se realiza entre los elementos de la misma posición:
 
 ```{r}
-#| id: cod34
+#| id: r34
 a <- c(1, 2, 3)
 
 a * a
 ```
-
 
 Los operadores relacionales se utilizan asiduamente en expresiones para indicar relaciones entre valores.
 
 Podemos ver su funcionamiento en el ejemplo siguiente:
 
 ```{r}
-#| id: cod35
+#| id: r35
 a <- c(3, 8, 2)
 
 a == c(3, 4, 5)
@@ -865,7 +850,7 @@ El lenguaje evalúa las comparaciones que hace el operador relacional igual (en 
 Lo mismo sucede con los otros operadores relacionales:
 
 ```{r}
-#| id: cod36
+#| id: r36
 a <- c(4, 8, 10)
 
 a > 8
@@ -875,13 +860,12 @@ a < 8
 a != 8
 ```
 
-
 Cuando queremos conectar algunas de las expresiones relacionales hacemos uso de estos operadores lógicos típicos (AND, OR, NOT).
 
 Para ejemplificar podemos hacer:
 
 ```{r}
-#| id: cod37
+#| id: r37
 a <- c(1:8)
 
 a
@@ -909,8 +893,7 @@ tribble(
 ) |>
 
   # --- Tabla ---
-  tab_fmt() |>
-  color(j = 1, color = "purple", part = "body")
+  tab_fmt()
 ```
 
 El más relevante de estos valores especiales es el `NA` que sirve para indicar que no hay valor en esa posición o elemento de un objeto.
@@ -922,7 +905,7 @@ Además de concatenar elementos con la función `c()`, existen tres formas comun
 La primera es mediante un **operador secuencial** (`:`), que genera una secuencia de enteros entre dos valores, ya sea en forma ascendente o descendente:
 
 ```{r}
-#| id: cod38
+#| id: r38
 1:10
 
 10:1
@@ -931,7 +914,7 @@ La primera es mediante un **operador secuencial** (`:`), que genera una secuenci
 La segunda forma es mediante la función `seq()`, cuyos argumentos principales son `from`, `to` y `by`. Esta función permite mayor flexibilidad:
 
 ```{r}
-#| id: cod39
+#| id: r39
 seq(from = 1, to = 20, by = 2)
 ```
 
@@ -940,7 +923,7 @@ El ejemplo anterior genera una secuencia de números que comienza en 1 y llega h
 Algunos otros ejemplos de la misma función:
 
 ```{r}
-#| id: cod40
+#| id: r40
 seq(from = 0.1, to = 0.9, by = 0.1)
 
 seq(from = -5, to = 5, by = 1)
@@ -953,7 +936,7 @@ La tercera opción es la función `rep()`, que permite duplicar valores. Su form
 Algunos ejemplos:
 
 ```{r}
-#| id: cod41
+#| id: r41
 rep(x = 2, times = 5)
 
 # combinada con el operador :
@@ -974,7 +957,7 @@ Esta forma de indexar los elementos de los distintos objetos nos permite realiza
 Veamos algunos ejemplos:
 
 ```{r}
-#| id: cod42
+#| id: r42
 # generamos un vector x con 5 letras
 x <- c("a", "b", "c", "d", "e")
 
@@ -1013,7 +996,7 @@ Cuando se aplican índices a estructuras bidimensionales, como matrices o *dataf
 
 ```{r}
 #| eval: false
-#| id: cod43
+#| id: r43
 nombre[índice de fila, índice de columna]
 ```
 
@@ -1024,7 +1007,7 @@ Al presentar las distintas estructuras de datos mencionamos que los factores sue
 Para entender cómo funcionan, partamos de un vector con datos categóricos:
 
 ```{r}
-#| id: cod44
+#| id: r44
 respuesta <- c("Si", "No", "No", "Si", "Si", "Si", "No")
 ```
 
@@ -1033,7 +1016,7 @@ Creamos un vector llamado `respuesta` con 7 elementos de tipo carácter, en el q
 Podemos confirmar que se trata de un vector y que su contenido es de tipo carácter:
 
 ```{r}
-#| id: cod45
+#| id: r45
 # preguntamos si sexo es un vector
 is.vector(respuesta)
 
@@ -1044,7 +1027,7 @@ class(respuesta)
 Para crear un factor a partir de este vector debemos utilizar la función `factor()`:
 
 ```{r}
-#| id: cod46
+#| id: r46
 respuesta <- factor(respuesta)
 
 respuesta
@@ -1055,7 +1038,7 @@ En la salida observamos los siete elementos y, debajo, una línea con los nivele
 Podemos verificar cómo cambió el tipo de objeto:
 
 ```{r}
-#| id: cod47
+#| id: r47
 # preguntamos si respuesta es un vector
 is.vector(respuesta)
 
@@ -1069,7 +1052,7 @@ class(respuesta)
 Aunque visualmente vemos palabras, internamente R trata al factor como un tipo especial basado en números. ¿Por qué sucede esto? Veámoslo con más detalle:
 
 ```{r}
-#| id: cod48
+#| id: r48
 str(respuesta)
 ```
 
@@ -1080,7 +1063,7 @@ Esto significa que la estructura de los factores está compuesta por dos vectore
 Para ver solo los niveles o categorías del factor podemos usar:
 
 ```{r}
-#| id: cod49
+#| id: r49
 levels(respuesta)
 ```
 
@@ -1091,7 +1074,7 @@ Pero si nos encontramos frente a una variable cualitativa ordinal vamos a necesi
 Vamos al siguiente ejemplo:
 
 ```{r}
-#| id: cod50
+#| id: r50
 salud <- c(4, 3, 1, 3, 2, 2, 3, 3, 1)
 salud
 ```
@@ -1101,7 +1084,7 @@ Tenemos en el vector salud algunos códigos numéricos que representan nivel de 
 Procedemos a crear el factor `nivsalud` a partir de este vector:
 
 ```{r}
-#| id: cod51
+#| id: r51
 nivsalud <- factor(
   salud,
   label = c("Mala", "Regular", "Buena", "Muy buena"),
@@ -1122,14 +1105,14 @@ Aquí es necesario definir estos argumentos porque, a diferencia del factor `res
 Hasta aquí hemos creado un factor pero si miramos sus niveles no encontraremos señales que sigan un orden específico:
 
 ```{r}
-#| id: cod52
+#| id: r52
 levels(nivsalud)
 ```
 
 Sin embargo, aún no hemos definido un **orden** explícito entre las categorías. Para hacerlo, agregamos el argumento `ordered = TRUE`:
 
 ```{r}
-#| id: cod53
+#| id: r53
 nivsalud <- factor(
   salud,
   label = c("Mala", "Regular", "Buena", "Muy buena"),
@@ -1157,7 +1140,7 @@ A modo de ejemplo, vamos a construir un *dataframe* llamado `datos` con 4 variab
 - `trabaja`: variable lógica, donde `TRUE` (`T`) representa que la persona trabaja y `FALSE` (`F`) que no lo hace.
 
 ```{r}
-#| id: cod54
+#| id: r54
 # construimos el vector id
 id <- 1:5
 
@@ -1179,7 +1162,7 @@ Aunque para el ejemplo construimos un *dataframe* manualmente, lo habitual en la
 Algunas de las funciones generales que podemos aplicar son:
 
 ```{r}
-#| id: cod55
+#| id: r55
 # pedimos el número de columnas (variables)
 ncol(datos)
 
@@ -1193,7 +1176,7 @@ dim(datos)
 También podemos visualizar como se compone el objeto `datos` aplicando `str()` que devuelve la estructura interna de cualquier objeto en R.
 
 ```{r}
-#| id: cod56
+#| id: r56
 str(datos)
 ```
 
@@ -1215,14 +1198,14 @@ Cuando necesitemos llamar al contenido de alguna columna o variable del *datafra
 
 ```{r}
 #| eval: false
-#| id: cod57
+#| id: r57
 nombre_del_dataframe$nombre_de_la_variable
 ```
 
 Por ejemplo, si queremos mostrar el contenido de la variable `sexo` del objeto `datos` hacemos:
 
 ```{r}
-#| id: cod58
+#| id: r58
 datos$sexo
 ```
 
@@ -1231,7 +1214,7 @@ Esto devuelve todos los valores de la variable `sexo`.
 También podemos acceder a los elementos del *dataframe* usando **indexación por filas y columnas**:
 
 ```{r}
-#| id: cod59
+#| id: r59
 # pedimos la tercer variable (sexo)
 datos[, 3]
 ```
@@ -1241,7 +1224,7 @@ Observemos que las dos salidas son idénticas, dado que muestran todas las obser
 Algunos otros ejemplos de uso de índices:
 
 ```{r}
-#| id: cod60
+#| id: r60
 # observación 1 de la variable 2
 datos[1, 2]
 
@@ -1258,7 +1241,7 @@ datos[5, c(1, 4)]
 Por último, vamos podemos mostrar y gestionar los nombres de las variables con la función `names()`:
 
 ```{r}
-#| id: cod61
+#| id: r61
 names(datos)
 ```
 
@@ -1274,7 +1257,7 @@ Aquí la formula está dada por el operador `~`, a la izquierda está la variabl
 
 ```{r}
 #| eval: false
-#| id: cod62
+#| id: r62
 variable_dependiente ~ variable_independiente
 ```
 
@@ -1284,7 +1267,7 @@ Por ejemplo, en una regresión lineal se utiliza la función base `lm()` y el ar
 
 ```{r}
 #| eval: false
-#| id: cod63
+#| id: r63
 regresion_lineal <- lm(variable_respuesta ~ variable_explicativa, data = datos)
 ```
 
@@ -1305,6 +1288,5 @@ tribble(
 ) |>
 
   # --- Tabla ---
-  tab_fmt() |>
-  color(j = 1, color = "purple", part = "body")
+  tab_fmt()
 ```

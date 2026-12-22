@@ -12,62 +12,10 @@ author:
 #| warning: false
 #| message: false
 #| id: setup
-# ---- Opciones globales ----
-knitr::opts_chunk$set(
-  fig.align = "center",
-  out.width = "85%",
-  dpi = 300
-)
-
-# ---- Paquetes ----
-pacman::p_load(
-  flextable,
-  cowplot,
-  tidyverse
-)
-
-# ---- Datos para el ejemplo ----
-set.seed(123)
-
-n <- 100
-
-datos_fcm <- tibble(
-  id = 1:100,
-  sexo = sample(
-    c("Masculino", "Femenino"),
-    n,
-    replace = TRUE,
-    prob = c(0.48, 0.52)
-  ),
-  edad = c(
-    sample(17:24, 75, replace = TRUE),
-    sample(25:80, 25, replace = TRUE)
-  ) |>
-    sample(),
-  fuma = sample(
-    c("Si", "No"),
-    n,
-    replace = TRUE,
-    prob = c(0.35, 0.65)
-  ),
-  peso = round(rnorm(n, mean = 70, sd = 12), 1),
-
-  estatura = round(rnorm(n, mean = 160, sd = 8), 1)
-)
-
-# ---- Formato tablas ----
-tab_fmt <- function(x) {
-  flextable(x) |>
-    font(fontname = "Calibri", part = "all") |>
-    bg(bg = "#2f2e4e", part = "header") |>
-    color(color = "white", part = "header") |>
-    color(j = 1, color = "purple", part = "body") |>
-    valign(valign = "top", part = "all") |>
-    autofit()
-}
+source("unidad_1/setup_unidad1.R")
 ```
 
-![](/bg_images/ggplot.svg){fig-align="center" width="20%"}
+![](/bg_images/ggplot.svg){fig-align="center" width="150"}
 
 El paquete `ggplot2` [@ggplot2] es parte del ecosistema `tidyverse` y se autodefine como una librería para “*crear elegantes visualizaciones de datos utilizando una gramática de gráficos*”. Proporciona una forma intuitiva de construir gráficos basada en [**The Grammar of Graphics**](https://www.springer.com/gp/book/9780387245447) a través de un sistema basado en tres componentes básicos:
 
@@ -333,41 +281,9 @@ digraph G {
 
 Para comprender mejor el uso de `ggplot2` vamos a trabajar con el conjunto de datos de ejemplo `datos_fcm`, que contiene información sobre ingresantes a la Facultad de Medicina. El código para simular los datos y reproducir el análisis se encuentra disponible en el siguiente bloque de código: @lst-ggplot2
 
-```{r}
-#| echo: false
-#| id: datos_fcm
-# ---- Crear datos de ejemplo ----
-set.seed(123)
-
-n <- 100
-
-datos_fcm <- tibble(
-  id = 1:100,
-  sexo = sample(
-    c("Masculino", "Femenino"),
-    n,
-    replace = TRUE,
-    prob = c(0.48, 0.52)
-  ),
-  edad = c(
-    sample(17:24, 75, replace = TRUE),
-    sample(25:80, 25, replace = TRUE)
-  ) |>
-    sample(),
-  fuma = sample(
-    c("Si", "No"),
-    n,
-    replace = TRUE,
-    prob = c(0.35, 0.65)
-  ),
-  peso = round(rnorm(n, mean = 70, sd = 12), 1),
-
-  estatura = round(rnorm(n, mean = 160, sd = 8), 1)
-)
-```
 
 ```{r}
-#| id: cod1
+#| id: ggplot1
 glimpse(datos_fcm)
 ```
 
@@ -380,7 +296,7 @@ Es importante notar que: - Si aes() se incluye dentro de ggplot(), el mapeo se a
 Veamos cómo funciona y cuáles son sus implicancias:
 
 ```{r}
-#| id: ggplot1
+#| id: ggplot2
 datos_fcm |>
   # solo la capa estética aes()
   ggplot(aes(x = estatura, y = peso))
@@ -395,7 +311,7 @@ Para visualizar los datos, es necesario agregar capas geométricas mediante func
 Las capas se agregan utilizando el operador `+`:
 
 ```{r}
-#| id: ggplot2
+#| id: ggplot3
 datos_fcm |>
   # solo la capa estética aes()
   ggplot(aes(x = estatura, y = peso)) +
@@ -407,7 +323,7 @@ datos_fcm |>
 Podemos diferenciar los puntos según `sexo` incorporando esa variable al mapeo estético:
 
 ```{r}
-#| id: ggplot3
+#| id: ggplot4
 datos_fcm |>
   # solo la capa estética aes()
   ggplot(aes(x = estatura, y = peso, color = sexo)) +
@@ -419,7 +335,7 @@ datos_fcm |>
 También es posible superponer capas. Por ejemplo, agregar rectas de regresión:
 
 ```{r}
-#| id: ggplot4
+#| id: ggplot5
 datos_fcm |>
   # solo la capa estética aes()
   ggplot(aes(x = estatura, y = peso, color = sexo)) +
@@ -461,7 +377,7 @@ Todas estas funciones pueden aplicarse sobre los mismos datos, y su uso depende 
 A continuación, algunos ejemplos para visualizar la relación entre `sexo` y `talla` utilizando distintas capas geométricas:
 
 ```{r}
-#| id: ggplot5
+#| id: ggplot6
 # Gráfico de puntos
 datos_fcm |>
   ggplot(aes(x = sexo, y = estatura, color = sexo)) +
@@ -512,7 +428,7 @@ Algunas estéticas frecuentes:
 Si queremos que todas las observaciones tengan una misma estética, colocamos los argumentos por fuera de `aes()`:
 
 ```{r}
-#| id: ggplot6
+#| id: ggplot7
 datos_fcm |>
   ggplot(aes(x = sexo, y = estatura)) +
   # capa geométrica de puntos
@@ -528,7 +444,7 @@ datos_fcm |>
 Se definen dentro de `aes()` y aplican a todas las capas:
 
 ```{r}
-#| id: ggplot7
+#| id: ggplot8
 datos_fcm |>
   # Mapeo estético
   ggplot(aes(x = estatura, y = peso, color = sexo)) +
@@ -543,7 +459,7 @@ datos_fcm |>
 En este otro ejemplo, el color por sexo solo se aplica a los puntos de `geom_point()`, mientras que la regresión se calcula sobre el conjunto completo:
 
 ```{r}
-#| id: ggplot8
+#| id: ggplot9
 datos_fcm |>
   # Mapeo estético
   ggplot(aes(x = estatura, y = peso)) +
@@ -568,7 +484,7 @@ Todas las funciones asociadas a escalas comienzan con el prefijo `scale_`, segui
 A continuación, se presentan algunos ejemplos utilizando el conjunto de datos `datos_fcm`:
 
 ```{r}
-#| id: ggplot9
+#| id: ggplot10
 datos_fcm |>
   ggplot(aes(x = sexo, y = estatura, fill = sexo)) +
 
@@ -584,7 +500,7 @@ En este ejemplo, se aplica la función `scale_fill_brewer()`, que utiliza una pa
 Otra alternativa es utilizar una escala de grises mediante `scale_fill_grey()`:
 
 ```{r}
-#| id: ggplot10
+#| id: ggplot11
 datos_fcm |>
   ggplot(aes(x = sexo, y = estatura, fill = sexo)) +
 
@@ -600,7 +516,7 @@ En versiones recientes de `ggplot2`, varias funciones de escala permiten utiliza
 Retomando el ejemplo anterior:
 
 ```{r}
-#| id: ggplot11
+#| id: ggplot12
 datos_fcm |>
   ggplot(aes(x = sexo, y = estatura, fill = sexo, color = sexo)) +
 
@@ -620,7 +536,7 @@ Sin `aesthetics` los colores de relleno y de línea deberían especificarse como
 
 ```{r}
 #| eval: false
-#| id: ggplot12
+#| id: ggplot13
 # paleta en escala viridis
 scale_fill_viridis_d(name = "Género") +
   scale_color_viridis_d()
@@ -633,7 +549,7 @@ Lo que duplica código y puede desincronizar los cambios en una paleta.
 También es posible modificar las escalas de los ejes. Por ejemplo, invertir el eje X con `scale_x_reverse()`:
 
 ```{r}
-#| id: ggplot13
+#| id: ggplot14
 datos_fcm |>
   ggplot(aes(x = estatura, y = peso, fill = sexo)) +
 
@@ -649,7 +565,7 @@ La inclusión de `scale_x_reverse()` provoca que la variable `talla` se muestre 
 Por último, se pueden personalizar los cortes del eje Y mediante `scale_y_continuous()`. En el siguiente ejemplo, se define que el eje Y vaya de 130 a 200 cm, con marcas cada 10 unidades:
 
 ```{r}
-#| id: ggplot14
+#| id: ggplot15
 datos_fcm |>
   ggplot(aes(x = sexo, y = estatura, fill = sexo)) +
 
@@ -679,7 +595,7 @@ Estas transformaciones pueden:
 Por ejemplo, en un histograma la transformación estadística consiste en agrupar los datos en intervalos (clases) y contar las observaciones en cada uno. Esta transformación está incluida en `geom_histogram()`, pero puede parametrizarse:
 
 ```{r}
-#| id: ggplot15
+#| id: ggplot16
 datos_fcm |>
   ggplot(aes(edad)) +
 
@@ -692,7 +608,7 @@ En este caso, se utiliza la regla de Sturges —a través de `nclass.Sturges()`�
 También es posible agregar transformaciones estadísticas como capas adicionales. Por ejemplo, si queremos mostrar la media de `talla` para cada grupo de `sexo` sobre un *boxplot*, podemos utilizar `stat_summary()`:
 
 ```{r}
-#| id: ggplot16
+#| id: ggplot17
 datos_fcm |>
   ggplot(aes(x = sexo, y = estatura, fill = sexo)) +
 
@@ -727,7 +643,7 @@ En `ggplot2` existen dos funciones principales para implementar esta técnica:
 Retomemos el gráfico de dispersión entre `talla` y `peso`, y generemos paneles separados para cada nivel de la variable `sexo` usando `facet_wrap()`:
 
 ```{r}
-#| id: ggplot17
+#| id: ggplot18
 datos_fcm |>
 
   ggplot(aes(x = estatura, y = peso, color = sexo)) +
@@ -742,7 +658,7 @@ datos_fcm |>
 Ahora utilizamos `facet_grid()` para crear una matriz de histogramas a partir del cruce de las variables `sexo` y `fuma`. En cada panel se representa la distribución de `peso`:
 
 ```{r}
-#| id: ggplot18
+#| id: ggplot19
 datos_fcm |>
   ggplot(aes(y = peso, fill = sexo)) +
 
@@ -767,7 +683,7 @@ En algunos casos, puede ser útil modificar el sistema de coordenadas predetermi
 En `ggplot2` una de las transformaciones más comunes es invertir la orientación de los ejes mediante `coord_flip()`, lo que resulta útil, por ejemplo, para presentar gráficos de barras en forma horizontal:
 
 ```{r}
-#| id: ggplot19
+#| id: ggplot20
 datos_fcm |>
   ggplot(aes(sexo, fill = sexo)) +
 
@@ -788,7 +704,7 @@ datos_fcm |>
 Repetimos el gráfico anterior, esta vez utilizando el tema blanco y negro (`theme_bw()`):
 
 ```{r}
-#| id: ggplot20
+#| id: ggplot21
 datos_fcm |>
 
   ggplot(aes(sexo, fill = sexo)) +
@@ -809,7 +725,7 @@ datos_fcm |>
 También podemos aplicar un tema de fondo oscuro con `theme_dark()`:
 
 ```{r}
-#| id: ggplot21
+#| id: ggplot22
 datos_fcm |>
   ggplot(aes(sexo, fill = sexo)) +
 
@@ -830,7 +746,7 @@ A continuación se muestra un cuadro con los principales temas disponibles en `g
 
 ```{r}
 #| echo: false
-#| id: ggplot22
+#| id: ggplot23
 # Gráfico base
 g <- datos_fcm |>
   ggplot(aes(x = peso, y = estatura)) +
@@ -855,7 +771,7 @@ Además del aspecto general del gráfico, es posible agregar títulos, subtítul
 
 ```{r}
 #| eval: false
-#| id: ggplot23
+#| id: ggplot24
 labs(
   x = "Etiqueta X",
   y = "Etiqueta Y",
@@ -867,7 +783,7 @@ labs(
 También se pueden ajustar detalles del texto, como tipo de fuente o tamaño, mediante la función `theme()`:
 
 ```{r}
-#| id: ggplot24
+#| id: ggplot25
 datos_fcm |>
   ggplot(aes(sexo, fill = sexo)) +
   # capa geométrica barras
@@ -886,9 +802,10 @@ datos_fcm |>
 ```{r}
 #| eval: false
 #| code-fold: true
+#| code-summary: Click para mostrar el código
 #| lst-label: lst-ggplot2
-#| lst-cap: Descargar script ejemplo completo ggplot2
-#| id: script-ggplot2
+#| lst-cap: Script ejemplo completo ggplot2
+#| id: script-ggplot2-full
 # Cargar paquetes --------------------------------------------------------
 library(tidyverse)
 
@@ -1256,7 +1173,7 @@ Además de las extensiones mencionadas, existen paquetes que ofrecen paletas de 
 #| id: cols4all
 library(cols4all)
 
-c4a_gui()
+c4a_gui() # Acceder a la shinyapp de cols4all
 ```
 
 

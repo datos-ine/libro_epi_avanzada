@@ -5,6 +5,7 @@ author:
     orcid: 0000-0002-7346-5701
   - name: Tamara Ricardo
     orcid: 0000-0002-0921-2611
+code-copy: false
 ---
 
 ```{r}
@@ -12,18 +13,11 @@ author:
 #| warning: false
 #| message: false
 #| id: setup
-# ---- Opciones globales ----
-knitr::opts_chunk$set(
-  fig.align = "center",
-  out.width = "85%",
-  dpi = 300
-)
 
-# ---- Paquetes ----
-library(tidyverse)
+source("unidad_1/setup_unidad1.R")
 ```
 
-![](/bg_images/tidyverse.svg){fig-align="center" width="25%"}
+![](/bg_images/tidyverse.svg){fig-align="center" width="150"}
 
 Tidyverse es el nombre que recibe el conjunto de paquetes desarrollados y/o promovidos por [**Hadley Wickham**](https://en.wikipedia.org/wiki/Hadley_Wickham) (jefe científico en Posit/RStudio) y su equipo, orientado al trabajo de ciencia de datos con R [@tidyverse]. Estos paquetes están diseñados para integrarse de manera coherente, compartiendo una misma filosofía de diseño conocida como [***The tidy tools manifesto***](https://cran.r-project.org/web/packages/tidyverse/vignettes/manifesto.html).
 
@@ -86,7 +80,7 @@ El paquete `tidyverse` puede instalarse desde el repositorio oficial CRAN median
 
 ```{r}
 #| eval: false
-#| id: cod1
+#| id: tidyverse1
 install.packages("tidyverse")
 ```
 
@@ -95,7 +89,7 @@ Una vez instalado, se activa mediante:
 ```{r}
 #| message: true
 #| warning: true
-#| id: cod2
+#| id: tidyverse2
 library(tidyverse)
 ```
 
@@ -107,7 +101,7 @@ Cuando necesitamos asegurarnos de que estamos usando la función de un paquete e
 
 ```{r}
 #| eval: false
-#| id: cod3
+#| id: tidyverse3
 # Función filter() del paquete stats
 stats::filter()
 
@@ -119,7 +113,7 @@ Una estrategia útil cuando trabajamos con varios paquetes es cargar `tidyverse`
 
 ```{r}
 #| eval: false
-#| id: cod4
+#| id: tidyverse4
 library(stats)
 library(tidyverse)
 ```
@@ -127,7 +121,7 @@ library(tidyverse)
 Los paquetes que se instalan con la versión actual de `tidyverse` pueden consultarse ejecutando:
 
 ```{r}
-#| id: cod5
+#| id: tidyverse5
 tidyverse_packages()
 ```
 
@@ -147,7 +141,7 @@ EpiRhandbook en español: https://www.epirhandbook.com/es/index.es.html
 
 ## *Dataframes* con `tibble`
 
-![](/bg_images/tibble.png){fig-align="center" width="20%"}
+![](/bg_images/tibble.png){fig-align="center" width="150"}
 
 Uno de los paquetes que forman parte del núcleo básico de *tidyverse* es `tibble` [@tibble], que introduce una versión moderna del objeto `data.frame`. Todas las funciones que generan tablas de datos en *tidyverse* devuelven objetos *tibble* (`tbl_df`), los cuales son más eficientes y amigables para el flujo de trabajo.
 
@@ -184,7 +178,7 @@ datos <- tribble(
 
 ## Tuberías con `magrittr`
 
-![](/bg_images/magrittr.png){fig-align="center" width="20%"}
+![](/bg_images/magrittr.png){fig-align="center" width="150"}
 
 Una de las incorporaciones más útiles y transversales del ecosistema *tidyverse* es el uso de "*tuberías"* o *pipe operators*. Una tubería conecta un bloque de código con otro, permitiendo encadenar operaciones de manera legible. El operador `%>%`, proveniente del paquete `magrittr` [@magrittr], transforma llamadas de funciones anidadas (con múltiples paréntesis) en una secuencia de pasos más simple de leer y escribir.
 
@@ -249,7 +243,7 @@ node[
 A continuación, mostramos un ejemplo comparativo de cómo cambia la sintaxis usando el dataset incorporado en R `mtcars`, que contiene datos sobre autos:
 
 ```{r}
-#| id: magg1
+#| id: maggritr1
 head(sqrt(mtcars))
 ```
 
@@ -258,7 +252,7 @@ En la línea de código anterior estamos pidiendo mostrar la cabecera (6 primera
 Ahora activamos `magrittr` y ejecutamos la línea anterior en formato tubería:
 
 ```{r}
-#| id: magg2
+#| id: maggritr2
 # Activa paquete
 library(magrittr)
 
@@ -271,7 +265,7 @@ mtcars %>%
 Podemos hacer lo mismo con la tubería nativa de R sin activar ningún paquete (revisar que esté activada desde `Tools > Global Options`):
 
 ```{r}
-#| id: magg3
+#| id: maggritr3
 # Tubería nativa
 mtcars |>
   sqrt() |>
