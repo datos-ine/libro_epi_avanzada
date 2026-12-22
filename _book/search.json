@@ -787,5 +787,93 @@
       "Unidad 1",
       "<span class='chapter-number'>9</span>  <span class='chapter-title'>Hoja de Estilo del lenguaje R</span>"
     ]
+  },
+  {
+    "objectID": "unidad_2/01_est_epidemiologicos.html",
+    "href": "unidad_2/01_est_epidemiologicos.html",
+    "title": "10  Estudios epidemiológicos",
+    "section": "",
+    "text": "10.1 Clasificación de estudios epidemiológicos\nUn estudio epidemiológico es un proceso que se desarrolla en varias fases: desde la definición del problema de investigación, la selección de la estrategia o diseño del estudio, hasta la planificación de las actividades. En esencia, el diseño constituye la estrategia metodológica elegida para alcanzar los objetivos planteados.\nExisten distintos criterios para clasificar los estudios epidemiológicos. La siguiente tabla resume esta clasificación, que probablemente ya hayan abordado en cursos previos:\nClasificación de estudios epidemiológicos.Unidad análisisIntervenciónEnfoqueTemporalidadDiseñoPoblacionalObservacionalDescriptivoVariableAnálisis de situaciónTransversal o longitudinalEstudios ecológicosExperimentalAnalíticoProspectivaEnsayos comunitarios y de campoIndividualObservacionalDescriptivoRetrospectivaReporte de casosSerie de casosObservacionalDescriptivo o analíticoTransversalEstudios transversalesObservacionalAnalíticoRetrospectivaEstudios de casos y controlesProspectiva o retrospectivaEstudios de cohortesExperimentalAnalíticoProspectivaEnsayos clínicos aleatorizados\nToda investigación debe partir de una revisión actualizada del conocimiento sobre el tema a abordar. Esto implica delimitar el problema de investigación de forma precisa, definiendo objetivos, propósito, justificación e hipótesis. Para ello, es fundamental conocer las características y ventajas de cada tipo de estudio epidemiológico, evaluar su adecuación a los objetivos planteados y considerar los recursos disponibles en términos de tiempo, personal y presupuesto.",
+    "crumbs": [
+      "Unidad 2",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Estudios epidemiológicos</span>"
+    ]
+  },
+  {
+    "objectID": "unidad_2/01_est_epidemiologicos.html#clasificación-de-estudios-epidemiológicos",
+    "href": "unidad_2/01_est_epidemiologicos.html#clasificación-de-estudios-epidemiológicos",
+    "title": "10  Estudios epidemiológicos",
+    "section": "",
+    "text": "Clasificación GRADE\nExisten propuestas que jerarquizan la calidad de la evidencia según el tipo de diseño, bajo el supuesto de que algunos están más expuestos a sesgos que otros. Esta jerarquización permite orientar la toma de decisiones clínicas y de salud pública.\nEl análisis riguroso de la evidencia facilita establecer grados de recomendación para intervenciones diagnósticas, terapéuticas o preventivas. Uno de los sistemas más utilizados para clasificar la calidad de la evidencia y la fuerza de las recomendaciones es GRADE (Grading of Recommendations Assessment, Development and Evaluation), que permite sintetizar la calidad de la evidencia según el tipo de diseño:\n\nEnsayos clínicos aleatorizados (EC): calidad alta\nEstudios observacionales: calidad baja\nOtras fuentes: calidad muy baja\n\nLa siguiente tabla muestra la clasificación de GRADE, que combina calidad metodológica, balance entre beneficios y riesgos, y las implicancias de cada recomendación:\n\n\nClasificación GRADE de estudios epidemiológicos.GradoRecomendaciónCalidadBeneficio vs. Riesgo y cargasCalidad metodológica que apoya la evidenciaImplicancias1.AFuerteAltaSuperan ampliamente los riesgos y cargas (o viceversa)EC sin importantes limitaciones o evidencia abrumadora de estudios observacionales.Puede aplicarse a la mayoría de los pacientes, en la mayoría de las circunstancias sin reservas.1.BFuerteModeradaSuperan ampliamente los riesgos y cargas (o viceversa)EC con importantes limitaciones (resultados inconsistentes, defectos metodológicos indirectos o imprecisos) o pruebas excepcionalmente fuertes a partir de estudios observacionales.Puede aplicarse a la mayoría de los pacientes, en la mayoría de las circunstancias sin reservas.1.CFuerteBaja o muy bajaSuperan ampliamente los riesgos y cargas (o viceversa)Estudios observacionales o series de casos.Puede cambiar cuando se disponga de mayor evidencia de calidad.2.ADébilAltaEstrechamente equilibradosEC sin importantes limitaciones o evidencia abrumadora de estudios observacionales.La mejor acción puede variar dependiendo de las circunstancias de los pacientes o de los valores de la sociedad.2.BDébilModeradaEstrechamente equilibradosEC con importantes limitaciones (resultados inconsistentes, defectos metodológicos indirectos o imprecisos) o pruebas excepcionalmente fuertes a partir de estudios observacionales.La mejor acción puede variar dependiendo de las circunstancias de los pacientes o de los valores de la sociedad.2.CDébilBaja o muy bajaIncertidumbre en las estimaciones de beneficios, riesgos y cargaEstudios observacionales o series de casos.Otras alternativas pueden ser igual de razonables.",
+    "crumbs": [
+      "Unidad 2",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Estudios epidemiológicos</span>"
+    ]
+  },
+  {
+    "objectID": "unidad_2/01_est_epidemiologicos.html#planificación-y-análisis-de-los-estudios-epidemiológicos",
+    "href": "unidad_2/01_est_epidemiologicos.html#planificación-y-análisis-de-los-estudios-epidemiológicos",
+    "title": "10  Estudios epidemiológicos",
+    "section": "10.2 Planificación y análisis de los estudios epidemiológicos",
+    "text": "10.2 Planificación y análisis de los estudios epidemiológicos\nUna vez definidos los objetivos y el diseño, es fundamental planificar detalladamente el estudio: seleccionar la población, estimar el tamaño muestral, establecer criterios de inclusión y exclusión, definir las variables, las fuentes de datos y los métodos de recolección, procesamiento y análisis.\nMientras que la definición del problema y la elección del diseño ya han sido abordadas en instancias previas, en este curso nos centraremos en la fase analítica, haciendo especial énfasis en el tratamiento de los datos derivados de distintos tipos de estudios.\nDado que una gran proporción de la investigación en salud es observacional, comenzaremos por los análisis correspondientes a estudios transversales, de casos y controles, y de cohortes. En todos los casos, la comunicación de los resultados debe ser clara y estructurada, para facilitar la comprensión del proceso, desde la planificación hasta las conclusiones.\nLa formulación de recomendaciones en torno a la comunicación de la investigación puede contribuir a mejorar su calidad.\n\nDeclaración STROBE\nLa Declaración STROBE (Strengthening the Reporting of Observational Studies in Epidemiology) (Elm et al. 2008) es una guía internacional destinada a estandarizar y mejorar la calidad del reporte de estudios observacionales, incluyendo estudios transversales, de casos y controles, y de cohortes.\nSe trata de una iniciativa colaborativa que reúne a epidemiólogos, metodólogos, estadísticos, investigadores y editores de revistas científicas, comprometidos con la realización y difusión de investigaciones observacionales rigurosas.\nSTROBE incluye una lista de 22 ítems, organizados en secciones del manuscrito (título, resumen, introducción, métodos, resultados, discusión y otra información relevante), que especifican lo que debe informarse para asegurar la transparencia y reproducibilidad de los hallazgos. Esta guía también es una herramienta útil para investigadores, ya que indica claramente los elementos esenciales que deben estar presentes en un artículo científico basado en estudios observacionales. El respaldo de STROBE en revistas biomédicas es creciente, siendo requisito editorial en gran parte de ellas.\nPuede descargarse desde el sitio oficial de STROBE:\n➡️Guía completa y checklist\n➡️ Versión en español\nLa declaración STROBE ha sido adaptada para contextos específicos mediante extensiones temáticas:\n\nSTROME-ID\nSTROME-ID (Strengthening the Reporting of Molecular Epidemiology for Infectious Diseases), tiene como objetivo establecer recomendaciones que respalden un adecuado informe científico de estudios en epidemiología molecular de enfermedades infecciosas. Incentiva un reporte adecuado que considere amenazas específicas a la validez, como errores de clasificación, contaminación cruzada, o sesgos derivados de los métodos de laboratorio y análisis genético.\n➡️Descargar STROME-ID\n\n\nSTROBE-VET\nSTROBE-VET (STROBE - Veterinary Extension), orienta el reporte de estudios observacionales en medicina veterinaria, salud pública, zoonosis y seguridad alimentaria. Facilita la evaluación crítica y reproducibilidad en investigaciones con poblaciones animales.\n➡️ Descargar STROBE-VET\n\n\nRECORD\nRECORD (Reporting of studies Conducted using Observational Routinely-collected health Data) fue creada para estudios que utilizan datos rutinarios, como registros electrónicos de salud, bases de datos administrativas o registros poblacionales.\n➡️ Descargar RECORD\n\n\n\nDeclaración CONSORT\nEn cuanto a estudios experimentales, la Declaración CONSORT (Consolidated Standards of Reporting Trials) (Schulz et al. 2010) es una guía internacional destinada a mejorar la calidad del reporte de los ensayos clínicos aleatorizados (ECA). Fue desarrollada en 1996 y revisada por primera vez en 2001, con actualizaciones posteriores (la última versión es de 2010).\nMuchas revistas biomédicas la han adoptado como requisito editorial, lo que ha contribuido significativamente a la mejora en la calidad, transparencia y reproducibilidad de los informes sobre ECA.\nCONSORT establece un conjunto mínimo de 25 ítems organizados en secciones del artículo científico (título, resumen, introducción, métodos, resultados, discusión y otros), complementados por un diagrama de flujo que muestra el número de participantes en cada fase del estudio (asignación, intervención, seguimiento y análisis). Esta herramienta ofrece un formato estándar para que los autores preparen informes completos y transparentes de los resultados de los ensayos, facilitando su evaluación e interpretación crítica.\nPuede descargarse desde el sitio oficial de CONSORT:\n➡️ https://www.consort-spirit.org/\n\n\n\n\n\n\nEn este curso nos centraremos en los aspectos metodológicos y en el análisis de datos según el diseño del estudio. Para ello, utilizaremos el lenguaje R, un entorno especializado en análisis estadístico que permitirá explorar diferentes enfoques adaptados a cada tipo de diseño epidemiológico. Partiremos de cada diseño y discutiremos posibles caminos de análisis, reconociendo que dichos caminos no siempre son únicos y que ciertos elementos del análisis pueden ser comunes a varios diseños.",
+    "crumbs": [
+      "Unidad 2",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Estudios epidemiológicos</span>"
+    ]
+  },
+  {
+    "objectID": "unidad_2/01_est_epidemiologicos.html#referencias",
+    "href": "unidad_2/01_est_epidemiologicos.html#referencias",
+    "title": "10  Estudios epidemiológicos",
+    "section": "Referencias",
+    "text": "Referencias\n\n\n\n\nElm, Erik von, Douglas G. Altman, Matthias Egger, Stuart J. Pocock, Peter C. Gøtzsche, y Jan P. Vandenbroucke. 2008. «The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) Statement: Guidelines for Reporting Observational Studies». Journal of Clinical Epidemiology 61 (4): 344-49. https://doi.org/10.1016/j.jclinepi.2007.11.008.\n\n\nHernández-Ávila, Mauricio. 2011. Epidemiología: diseño y análisis de estudios. Editorial Médica Panamericana.\n\n\nSchulz, K. F, D. G Altman, y D. Moher. 2010. «CONSORT 2010 Statement: Updated Guidelines for Reporting Parallel Group Randomised Trials». BMJ 340 (mar23 1): c332-32. https://doi.org/10.1136/bmj.c332.",
+    "crumbs": [
+      "Unidad 2",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Estudios epidemiológicos</span>"
+    ]
+  },
+  {
+    "objectID": "unidad_2/02_est_transversales.html",
+    "href": "unidad_2/02_est_transversales.html",
+    "title": "11  Estudios de corte transversal",
+    "section": "",
+    "text": "11.1 Introducción\nLos estudios transversales se caracterizan por realizar mediciones en un único momento en el tiempo, sin llevar a cabo un seguimiento de los participantes. En este diseño, el investigador mide de forma simultánea la exposición y el evento en los sujetos seleccionados mediante criterios de inclusión y exclusión predefinidos.\nSe trata de un diseño observacional de base individual, que puede tener un propósito descriptivo, analítico, o ambos. También se los conoce como estudios de prevalencia o encuestas transversales. Los estudios transversales entonces pueden dividirse en:\nEn los estudios transversales, la medida de frecuencia más utilizada es la prevalencia. Para evaluar asociaciones se pueden calcular dos medidas principales:\nA continuación se resumen las ventajas y desventajas de este diseño:\nVentajasDesventajasEficientes para estudiar la prevalencia de enfermedades en la poblaciónProblemas para definir y medir exposiciónSe pueden estudiar varias exposiciones al mismo tiempoSesgos de selecciónPoco costosos y se pueden realizar en poco tiempoSesgos por casos prevalentesSe puede estimar la prevalencia del eventoLa relación causa efecto no siempre es verificableSobrerrepresentación de enfermos con tiempos prolongados de sobrevida o con manifestaciones con mejor curso clínicoSe puede presentar causalidad débil",
+    "crumbs": [
+      "Unidad 2",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Estudios de corte transversal</span>"
+    ]
+  },
+  {
+    "objectID": "unidad_2/02_est_transversales.html#introducción",
+    "href": "unidad_2/02_est_transversales.html#introducción",
+    "title": "11  Estudios de corte transversal",
+    "section": "",
+    "text": "Descriptivos: se enfocan en determinar la frecuencia y distribución de eventos de salud y enfermedad en un momento determinado, midiendo una o más variables o condiciones.\nAnalíticos: se orientan a explorar asociaciones y generar hipótesis de investigación. Algunos autores ubican este diseño en el límite entre los estudios descriptivos y los analíticos.\n\n\n\nRazón de prevalencia (prevalence ratio): que aproxima el riesgo relativo observado en estudios de cohortes.\nOdds ratio de prevalencia (prevalence odds ratio): que se utiliza como aproximación al odds ratio calculado en estudios de casos y controles.\n\n\n\n\nNota: Los aspectos metodológicos esenciales para el reporte de estudios transversales pueden consultarse en la Declaración STROBE, sección Métodos.",
+    "crumbs": [
+      "Unidad 2",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Estudios de corte transversal</span>"
+    ]
+  },
+  {
+    "objectID": "unidad_2/02_est_transversales.html#análisis-de-estudios-transversales",
+    "href": "unidad_2/02_est_transversales.html#análisis-de-estudios-transversales",
+    "title": "11  Estudios de corte transversal",
+    "section": "11.2 Análisis de estudios transversales",
+    "text": "11.2 Análisis de estudios transversales\nAl planificar un estudio transversal, es fundamental definir con precisión la población de estudio. La selección de los sujetos depende directamente de la pregunta de investigación y los objetivos planteados. Una identificación adecuada de la población garantiza la validez externa de los resultados y su potencial generalización.\nEn la práctica, estos estudios rara vez incluyen a todos los miembros de la población objetivo, sino que se trabaja con una muestra. Solo una muestra representativa, que refleje las características de la población base, permite desarrollar el componente analítico y exploratorio del diseño transversal, de modo que las conclusiones sean relevantes y aplicables.\nUna vez obtenidos los datos, éstos pueden representarse gráficamente, resumirse mediante estadísticas descriptivas (como medidas de tendencia central y dispersión) e incluso utilizarse para modelar relaciones entre variables.\n\nSi el objetivo es describir los resultados en la muestra, las herramientas descriptivas pueden ser suficientes.\nSi se busca extrapolar a la población general, es necesario aplicar métodos de inferencia estadística, fundamentados en la teoría de la probabilidad.",
+    "crumbs": [
+      "Unidad 2",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Estudios de corte transversal</span>"
+    ]
+  },
+  {
+    "objectID": "unidad_2/02_est_transversales.html#section",
+    "href": "unidad_2/02_est_transversales.html#section",
+    "title": "11  Estudios de corte transversal",
+    "section": "",
+    "text": "Hernández-Ávila, Mauricio. 2011. Epidemiología: diseño y análisis de estudios. Editorial Médica Panamericana.\n\n\nRodríguez, Milena, y Fredy Mendivelso. 2018. «Diseño de investigación de corte transversal». Revista Médica Sanitas 21 (3): 141-47. https://revistas.unisanitas.edu.co/index.php/rms/article/view/368.",
+    "crumbs": [
+      "Unidad 2",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Estudios de corte transversal</span>"
+    ]
   }
 ]

@@ -65,11 +65,11 @@ book:
       - "unidad_1/09_hoja_estilo.qmd"
       
 
-  # - part: "Unidad 2"
-  #   icon: file-earmark-bar-graph
-  #   chapters: 
-  #       - "unidad_2/01_est_epidemiologicos.qmd"
-  #       - "unidad_2/02_est_transversales.qmd"
+  - part: "Unidad 2"
+    icon: file-earmark-bar-graph
+    chapters: 
+        - "unidad_2/01_est_epidemiologicos.qmd"
+        - "unidad_2/02_est_transversales.qmd"
   #       - "unidad_2/03_inferencia.qmd"
   #       - "unidad_2/04_norm_het.qmd"
   #       - "unidad_2/05_muestreo.qmd"
