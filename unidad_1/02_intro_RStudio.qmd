@@ -19,87 +19,94 @@ source("unidad_1/setup_unidad1.R")
 
 ![](/bg_images/rstudio.png){fig-align="center" width="250"}
 
-RStudio Desktop [(2027, Posit Software)](https://posit.co/products/open-source/rstudio/) es un **entorno de desarrollo integrado** (*IDE*, por sus siglas en inglés) diseñado específicamente para trabajar con el lenguaje R.
+RStudio Desktop [(Posit Software)](https://posit.co/products/open-source/rstudio/) es un **entorno de desarrollo integrado** (IDE, por sus siglas en inglés) diseñado específicamente para trabajar con el lenguaje R. Es una herramienta multiplataforma y de código abierto que facilita la programación, el análisis de datos y la elaboración de informes científicos.
 
-Es una herramienta **multiplataforma y de código abierto** que facilita la programación, el análisis de datos y la elaboración de informes científicos. Ofrece una integración fluida con otros componentes del ecosistema de R, como R Markdown, Quarto, control de versiones (por ejemplo, Git) y la gestión de proyectos.
-
-RStudio presenta una interfaz unificada compuesta por cuatro paneles, lo que permite organizar el trabajo de forma clara y eficiente:
+RStudio presenta una interfaz unificada compuesta por cuatro paneles, lo que permite organizar el trabajo de forma clara y eficiente. Además, ofrece una integración fluida con otros componentes del ecosistema de R, como R Markdown, Quarto, control de versiones (por ejemplo, Git) y la gestión de proyectos.
 
 ![](img/paneles_rstudio.png){fig-align="center"}
 
-1.  **Editor de scripts** (*Source*): permite crear, editar y ejecutar scripts de R, documentos de R Markdown o Quarto.
+* **Editor de scripts** (*Source)*: permite crear, editar y ejecutar scripts de R, documentos de R Markdown o Quarto. El sistema de colores permite distinguir los distintos tipos de valores y elementos del código.
 
-2.  **Consola de R** (*Console*): contiene el "motor" de R, muestra la salida del código ejecutado y ejecuta código de R de forma inmediata.
+```{r}
+#| id: rstudio1
+# Número
+1111
 
-3.  **Entorno** (*Environment*): muestra los objetos creados durante la sesión, como vectores, *dataframes* o funciones. Presenta además la pestaña *History*, en la que se guarda el historial de comandos ejecutados.
+# Carácter
+"Esto es una cadena de texto"
 
-4.  **Files, Plots, Packages, Viewer, Help**: incluye un explorador de archivos, las salidas de gráficos (*Plots*), contenido HTML (*Viewer*), gestor de paquetes (*Packages*) y panel de ayuda (*Help*).
+# Lógico
+TRUE
 
-Para garantizar la reproducibilidad de los resultados, es recomendable evitar el guardado automático del historial de objetos entre sesiones, ya que puede generar confusión. Para desactivar esta opción, ir a `Tools > Global Options` y desmarcar las casillas de las opciones **Workspace** y **History** como se muestra en la siguiente imagen:
+# Objeto
+a <- 1
+```
+
+* **Consola de R** (*Console*): contiene el "motor" de R, que ejecuta el código de forma inmediata. También muestra la salida del código ejecutado.
+
+* **Entorno** (*Environment*): muestra los objetos creados durante la sesión, como vectores, dataframes o funciones. Presenta además la pestaña History, en la que se guarda el historial de comandos ejecutados.
+
+* **Panel de resultados**: reúne varias pestañas en un mismo panel. Incluye un explorador de archivos (*Files*), las salidas de gráficos (*Plots*), un visor de contenido HTML (*Viewer*), un gestor de paquetes (*Packages*) y un panel de ayuda (*Help*).
+
+::: {.callout-warning style="basic"}
+Para favorecer la reproducibilidad de los resultados, es recomendable no guardar ni restaurar automáticamente los objetos entre sesiones, ya que puede generar confusión. Para configurarlo, ir a `Tools > Global Options > General`, desmarcar `Restore .RData into workspace at startup`, elegir `Never` en `Save workspace to .RData on exit` y desmarcar `Always save history`, como se muestra en la siguiente imagen:
 
 ![](img/rstudio_hist.png){fig-align="center"}
+:::
 
 ## Proyectos de RStudio
 
-Los proyectos de RStudio permiten organizar de forma estructurada todo el material asociado a un análisis: scripts, informes, bases de datos, imágenes, etc. Cada proyecto se vincula a una carpeta específica del sistema de archivos, y RStudio la utiliza como directorio de trabajo por defecto. Esta carpeta puede estar ubicada en cualquier parte del sistema de almacenamiento que deseemos (disco rígido, pendrive, disco externo, etc).
-
-Trabajar con proyectos facilita la importación de datos y evita errores relacionados con rutas relativas o absolutas.
+Los proyectos de RStudio permiten organizar de forma estructurada todo el material asociado a un análisis: scripts, informes, bases de datos, imágenes, etc. Cada proyecto se vincula a una carpeta específica del sistema de archivos, y RStudio la utiliza como directorio de trabajo por defecto. Esta carpeta puede estar ubicada en cualquier parte del sistema de almacenamiento que deseemos (disco rígido, pendrive, disco externo, etc.). Trabajar con proyectos facilita la importación de datos, porque permite usar rutas relativas. De este modo se evitan los errores propios de las rutas absolutas cuando el proyecto cambia de ubicación o de computadora.
 
 ### Crear un proyecto
 
-Para crear un nuevo proyecto, se puede utilizar el menú `File > New Project...`. También accedemos a generar un proyecto nuevo a partir de pulsar el acceso directo `New Project...` ubicado en la esquina superior derecha de la interfaz:
+Para crear un nuevo proyecto, se puede utilizar el menú `File > New Project...`. También podemos crearlo mediante el acceso directo `New Project...` ubicado en la esquina superior derecha de la interfaz:
 
 ![](img/newproj_1.png){fig-align="center"}
 
-En cualquiera de los dos casos aparecerá un cuadro de diálogo que presenta tres opciones para crear el **nuevo proyecto** de RStudio:
+En cualquiera de los dos casos aparecerá un cuadro de diálogo que presenta tres opciones para crear el nuevo proyecto de RStudio.
 
 ![](img/newproj_2.png){fig-align="center"}
 
-- **New Directory**: crea una nueva carpeta para el proyecto a la que deberemos asignarle un nombre, es la opción más habitual. Todos los archivos de configuración aparecerán asociados a esta nueva carpeta.
+* **New Directory**: crea una nueva carpeta para el proyecto a la que deberemos asignarle un nombre. Es la opción más habitual. Todos los archivos de configuración aparecerán asociados a esta nueva carpeta.
 
-- **Existing Directory**: vincula el proyecto a una *carpeta ya existente* que contenga archivos previos con los que deseamos trabajar.
+* **Existing Directory**: vincula el proyecto a una carpeta ya existente, que contenga archivos previos con los que deseamos trabajar.
 
-- **Version Control**: permite clonar un repositorio (Git o SVN). Esta opción no se utilizará durante el curso.
+* **Version Control**: permite clonar un repositorio (Git o SVN). Esta opción requiere conocimientos más avanzados y no se utilizará durante el curso.
 
-Una vez que creamos un nuevo proyecto con la opción **New Directory**, aparecerá una pantalla con una lista de tipos de proyectos que se pueden crear en RStudio:
+Una vez que creamos un nuevo proyecto con la opción `New Directory`, aparecerá una pantalla con una lista de tipos de proyectos que se pueden crear en RStudio. Se muestra a continuación:
 
 ![](img/newproj_3.png){fig-align="center"}
 
-Durante este curso utilizaremos siempre la **primera opción** (**New Project**). Las demás opciones están pensadas para usos más específicos, como el desarrollo de paquetes de R, sitios web o documentos con Quarto o R Markdown.
+Durante este curso utilizaremos siempre la primera opción (`New Project`). Las demás opciones están pensadas para usos más específicos, como el desarrollo de paquetes de R, sitios web o documentos con Quarto o R Markdown.
 
-Al seleccionar **New Project**, se abrirá una nueva ventana con los siguientes campos:
+Al seleccionar `New Project`, se abrirá una nueva ventana con dos campos principales. Son los siguientes:
 
-- **Directory name:** aquí debemos escribir el nombre del nuevo directorio (carpeta) que también será el nombre del proyecto. Por ejemplo, podemos llamarlo `epi_avanzada`.
+* **Directory name**: aquí debemos escribir el nombre del nuevo directorio (carpeta) que también será el nombre del proyecto. Por ejemplo, podemos llamarlo `epi_avanzada`.
 
-- **Create project as subdirectory of:** este campo permite definir en qué ubicación del sistema de archivos se guardará el proyecto. Podemos hacer clic en el botón **Browse...** para abrir el explorador de archivos y seleccionar la carpeta contenedora. En nuestro ejemplo, lo ubicaremos dentro de **Mis Documentos**.
+* **Create project as subdirectory of**: este campo permite definir en qué ubicación del sistema de archivos se guardará el proyecto. Podemos hacer clic en el botón `Browse...` para abrir el explorador de archivos y seleccionar la carpeta contenedora. En nuestro ejemplo, lo ubicaremos dentro de Mis Documentos.
 
 ![](img/newproj_4.png){fig-align="center"}
 
-Una vez completados estos campos, hacemos clic en **Create Project**.
+Una vez completados estos campos, hacemos clic en `Create Project`. RStudio creará la carpeta y abrirá el proyecto.
 
-Los proyectos en RStudio tienen entornos independientes, lo que significa que si cerramos un proyecto o cambiamos a otro, la configuración de cada uno se mantendrá inalterable sin interferir con los demás.
+Los proyectos en RStudio tienen entornos independientes, lo que significa que si cerramos un proyecto o cambiamos a otro, la configuración de cada uno se mantendrá inalterable sin interferir con los demás. Esto incluye los scripts abiertos, el directorio de trabajo, las pestañas que dejamos activas y otros elementos del entorno que puedan ser necesarios para continuar con un análisis. Este sistema permite mantener organizados los distintos trabajos que llevamos adelante.
 
-Esto incluye los scripts abiertos, el directorio de trabajo, las pestañas que dejamos activas y otros elementos del entorno que puedan ser necesarios para continuar con un análisis. Este sistema permite mantener organizados los distintos trabajos que llevamos adelante.
+Echemos un vistazo a lo que RStudio realizó. Podemos observar dos cambios principales:
 
-Echemos un vistazo a lo que RStudio realizó:
+* En primer lugar, el panel `Files` (pantalla inferior derecha) apunta a la nueva carpeta `epi_avanzada` y dentro de ella vemos un nuevo archivo con el nombre del proyecto y la extensión `.Rproj`. Este archivo contiene todas las configuraciones para el proyecto.
 
-- En primer lugar el panel **Files** (pantalla inferior derecha) apunta a la nueva carpeta **epi_avanzada** y dentro de ella vemos un nuevo archivo el nombre del proyecto y la extensión `.Rproj`. Este archivo contiene todas las configuraciones para su proyecto.
-
-- El otro cambio se observa en la parte superior derecha, que muestra el nombre del proyecto. Si hacemos click en él, se desplegará el menú de proyectos. Desde aquí se puede abrir y cerrar proyectos, navegar rápidamente a proyectos que se han abierto recientemente y configurar las opciones de RStudio para cada uno de ellos.
+* El otro cambio se observa en la parte superior derecha, que muestra el nombre del proyecto. Si hacemos clic en él, se desplegará el menú de proyectos. Desde aquí se puede abrir y cerrar proyectos, navegar rápidamente a proyectos que se han abierto recientemente y configurar las opciones de RStudio para cada uno de ellos.
 
 ![](img/newproj_5.png){fig-align="center"}
 
 ### Abrir un proyecto existente
 
-Cuando el proyecto ya existe, sea porque lo creamos nosotros o porque alguien nos pasó una carpeta con un proyecto de RStudio creado vamos a visualizar dentro de esa carpeta un archivo con extensión `.Rproj`.
+Cuando el proyecto ya existe, sea porque lo creamos nosotros o porque alguien nos pasó una carpeta con un proyecto de RStudio creado vamos a visualizar dentro de esa carpeta un archivo con extensión `.Rproj`. La forma más veloz para abrir el proyecto es ejecutar este archivo (debería abrir una sesión de RStudio con el proyecto activo). La otra forma es desde el menú superior derecho de RStudio en la opción **Open project...** y luego buscando en nuestro directorio el mismo archivo `.Rproj`.
 
-La forma más veloz para abrir el proyecto es ejecutar este archivo (debería abrir una sesión de RStudio con el proyecto activo). La otra forma es desde el menú superior derecho de RStudio en la opción **Open project...** y luego buscando en nuestro directorio el mismo archivo `.Rproj`.
-
-::: {.callout-warning appearance="minimal"}
-#### Nota
 
 El menú de proyectos del área superior derecha va guardando como elementos recientes los proyectos que se van abriendo y también es una forma rápida de acceder a ellos pulsando sobre estos atajos.
-:::
+
 
 ## Scripts en RStudio
 
